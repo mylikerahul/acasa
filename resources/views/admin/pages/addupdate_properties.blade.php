@@ -1,0 +1,2992 @@
+@extends("admin.admin_app")
+@section("content")
+<script src="{{ URL::asset('public/admin_assets/js/tagify.min.js') }}"></script>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="{{ URL::asset('public/admin_assets/css/new-scope.css') }}">
+<style>
+.select2-container--open .select2-dropdown--below {
+  min-width: 262.25px !important;
+}
+.save_all{position: absolute;bottom: 33px;right: 10px;padding: 8px 55px;font-size: 15px;border-radius: 24px;background: #03034c !important;}
+.p-5{padding: 2px !important;}
+.u_media_img{margin:0px;}
+</style>
+<div id="main" class="relative">
+    <?php 
+    $_country = get_country_id($property->country); 
+    $_city = get_city_data($property->state_id); 
+    $_community = get_community_data($property->city_id); 
+    $_sub_community = get_sub_community_data($property->community_id);
+    $_project = get_project_data($property->sub_community_id); 
+    $pn = (!empty($_project->name))? $_project->name: '';
+    $pname = (!empty($_project->name))? ' > '.$_project->name: '';
+    $proj_name = '';
+    if(!empty($pn)){
+        $proj_name = $pn;
+    }else if(!empty($property->building)){
+        $proj_name = $property->building;
+    }else if(!empty($_sub_community->name)){
+        $proj_name = $_sub_community->name;
+    }else if(!empty($_community->name)){
+        $proj_name = $_community->name;
+    }
+    if(!empty($proj_name)){
+        $proj_name = $proj_name;
+    }else{
+        $proj_name = $property->property_name;
+    }
+    $listing_type1 = (!empty($property->listing_type))? $property->listing_type : ''; 
+    $project_type1 = '';
+    if($listing_type1 =='Rental'){
+        $project_type1 = 'LR';
+    }
+    if($listing_type1 =='Resale'){
+        $project_type1 = 'LS';
+    }
+    if($listing_type1 =='Off plan'){
+        $project_type1 = 'LN';
+    }
+    if(!empty($property->created_at)){
+        $c_date =  date("y", strtotime($property->created_at));
+        $project_type1 = $project_type1.''.$c_date;
+    }
+	$previous_url = '#';
+	if(!empty($previous->id)){
+		$previous_url = url('admin/properties/edit/'.Crypt::encryptString($previous->id));
+	}
+	
+    ?>
+    <h5>Listing ID #{{$project_type1}}{{$property->id}} . {{$property->property_name}}</h5>
+    <div class="btn-group pull-left">
+        <a class="btn btn-secondary" style="color:#000;" href="{{$previous_url}}"> <svg style="transform: rotate(180deg);" version="1.0" xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 512.000000 512.000000"  preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none"><path d="M2909 4677 c-64 -24 -102 -53 -211 -165 -126 -127 -151 -172 -151 -272 0 -124 -14 -106 601 -722 l557 -558 -1737 0 c-1722 0 -1738 0 -1792 -20 -74 -28 -139 -98 -161 -174 -13 -45 -16 -91 -13 -224 3 -145 6 -173 25 -213 25 -56 84 -118 138 -144 39 -20 75 -20 1793 -25 l1752 -5 -560 -560 c-617 -617 -604 -601 -603 -722 1 -96 31 -148 165 -279 140 -138 176 -159 278 -159 62 1 84 5 125 27 67 36 1953 1923 1981 1983 28 60 26 176 -5 236 -32 64 -1928 1958 -1985 1984 -52 23 -151 29 -197 12z"/></g></svg></a>
+        <a class="btn btn-secondary" style="color:#000;" href="<?php if(!empty($next->id)){ ?> {{ url('admin/properties/edit/'.Crypt::encryptString($next->id)) }}<?php }else{ echo '#'; } ?>"> <svg version="1.0" xmlns="http://www.w3.org/2000/svg" width="18" height="20" viewBox="0 0 512.000000 512.000000"  preserveAspectRatio="xMidYMid meet"><g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#fff" stroke="none"><path d="M2909 4677 c-64 -24 -102 -53 -211 -165 -126 -127 -151 -172 -151 -272 0 -124 -14 -106 601 -722 l557 -558 -1737 0 c-1722 0 -1738 0 -1792 -20 -74 -28 -139 -98 -161 -174 -13 -45 -16 -91 -13 -224 3 -145 6 -173 25 -213 25 -56 84 -118 138 -144 39 -20 75 -20 1793 -25 l1752 -5 -560 -560 c-617 -617 -604 -601 -603 -722 1 -96 31 -148 165 -279 140 -138 176 -159 278 -159 62 1 84 5 125 27 67 36 1953 1923 1981 1983 28 60 26 176 -5 236 -32 64 -1928 1958 -1985 1984 -52 23 -151 29 -197 12z"/></g></svg> </a>
+    </div>
+    <div id="noti_text" style="width: 90%;padding-top: 8px;"></div>
+    <div class="clearfix"></div>
+    <?php
+     $publish_class = '';$done = '';$unpublish_class = '';$content_class='';$archive_class='';$seo_class='';$draft_class='';$sold_class='';$lost_class='';$rent_class='';
+     $status = (!empty($property->status))? $property->status : 0;
+     
+     if($status == 1){$publish_class = 'current done'; $done = 'done';}
+     if($status == 2){$draft_class = 'current done';}
+     if($status == 3){$content_class = 'current done';}
+     if($status == 4){$seo_class = 'current done';}
+     if($status == 5){$archive_class = 'current done';}
+     if($status == 6){$unpublish_class = 'current done';}
+     if($status == 7){$sold_class = 'current done';}
+     if($status == 8){$lost_class = 'current done';}
+     if($status == 9){$rent_class = 'current done';}
+    ?>
+    <div class="wrapper">	
+        <div class="arrow-steps clearfix mb-20">
+			<div class="step step1 {{$draft_class}} {{$done}}" data-id="2"> <span> Draft</span> </div>
+			<div class="step step2 {{$content_class}} {{$done}}" data-id="3"> <span>Content</span> </div>
+			<div class="step step2 {{$seo_class}} {{$done}}" data-id="4"> <span>Seo</span> </div>
+			<?php $listing_type = (!empty($property->listing_type))? $property->listing_type : old('listing_type'); ?>
+			@if($listing_type =='Rental')
+			<div class="step step2 {{$rent_class}} {{$done}}" data-id="9"> <span>Rented</span> </div>
+			@else
+			<div class="step step2 {{$sold_class}} {{$done}}" data-id="7"> <span>Sold</span> </div>
+			@endif
+			<div class="step step3 {{$archive_class}} {{$done}}" data-id="5"> <span>Archive</span> </div>
+			<div class="step step4 {{$lost_class}} {{$done}}" data-id="8"> <span>Lost</span> </div>
+			<div class="step step6 {{$unpublish_class}} {{$done}}" data-id="6"> <span>Unpublish</span> </div>
+			<div class="step step6 {{$publish_class}}" data-id="1"> <span>Publish</span> </div>
+		</div>
+		@if(iupcheck('publish', 'property') == 1 && (session()->get('tab') == '' || session()->get('tab') == 'details_info'))
+		<button id="save_all" type="button" class="btn blue_btn go_btn save_all"> Save All </button>
+		@endif
+			<!-- Button trigger modal -->
+			<button type="button" id="save_all_alert" class="hidden" data-toggle="modal" data-target="#save_alert">Save all</button>
+			<!-- Modal -->
+			<div class="modal fade" id="save_alert" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+			  <div class="modal-dialog" role="document">
+				<div class="modal-content">
+				  <div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">Save and continue</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+					  <span aria-hidden="true">&times;</span>
+					</button>
+				  </div>
+				  <div class="modal-body">
+					Do you want to save your changes ?
+				  </div>
+				  <div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+					<button type="button" id="save_all_changes" class="btn btn-primary">Save changes</button>
+				  </div>
+				</div>
+			  </div>
+			</div>
+    
+    </div>
+
+    <div class="clearfix"></div>
+    <div id="lost" class="hidden" style="font-size: 12px;">
+        <dl>
+            <dd>
+                <label class="radio-inline">
+                  <input type="radio" name="lost_reson" value="Client Cancelled">Client Cancelled
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="lost_reson" value="reduce-price">Client wont reduce the price
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="lost_reson" value="form_a_expired">FORM A expired
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="lost_reson" value="sold_by_competing">Sold by competing agency
+                </label>
+            </dd>
+        </dl>
+    </div>
+    <div id="rent" class="hidden" style="font-size: 12px;">
+        <dl>
+            <dd>
+                <label class="radio-inline">
+                  <input type="radio" name="rent_reson" value="Client Cancelled">Client Cancelled
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="rent_reson" value="reduce-price">Client wont reduce the price
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="rent_reson" value="form_a_expired">FORM A expired
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="rent_reson" value="rent_by_competing">Rented by competing agency
+                </label>
+                <label class="radio-inline">
+                  <input type="radio" name="rent_reson" value="rent_by_direct_landlord">Rented by Direct landlord
+                </label>
+            </dd>
+        </dl>
+    </div>
+           <div class="clearfix mt-20"></div>
+	<div class="row">
+		<div class="col-sm-6">
+		@if ($errors->any())
+			@foreach ($errors->all() as $error)
+				<div class="alert alert-danger fade in alert-dismissible" style="margin-bottom: 4px;"><a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>{{$error}}</div>
+			@endforeach
+		@endif
+		</div>
+	</div>
+	<div class="clearfix mt-20"></div>
+  <ul class="nav nav-tabs">
+    <li class="@if(session()->has('tab')){{ (session()->get('tab') == 'details_info')? 'active'  : '' }}@else {{'active'}}@endif"><a data-toggle="tab" href="#details_info">Details | info</a></li>
+    <li class="@if(session()->has('tab')){{ (session()->get('tab') == 'pricing')? 'active'  : '' }}@endif"><a data-toggle="tab" href="#pricing">Pricing</a></li>
+    <li class="@if(session()->has('tab')){{ (session()->get('tab') == 'assignment')? 'active'  : '' }}@endif"><a data-toggle="tab" href="#assignment">Assignment</a></li>
+    <li class="@if(session()->has('tab')){{ (session()->get('tab') == 'locations')? 'active'  : '' }}@endif"><a data-toggle="tab" href="#locations">Location</a></li>
+    <li class="@if(session()->has('tab')){{ (session()->get('tab') == 'facilities')? 'active'  : '' }}@endif"><a data-toggle="tab" href="#facilities">Facilities</a></li>
+  </ul>
+  <div class="tab-content w-100 p-0 border">
+    <div id="details_info" class="tab-pane p-10 fade @if(session()->has('tab')){{ (session()->get('tab') == 'details_info')? 'active'  : '' }}@else {{'in active'}}@endif">
+        {!! Form::open(array('role'=>'form','enctype' => 'multipart/form-data')) !!}
+        <div class="col-sm-12 p-0 pt-10">
+            <div class="col-sm-3 pl-0 mb-20">
+                <div class="border">
+                    
+                    <div class="clearfix"></div>
+                    <div class="col-sm-12 pt-10 pb-20" style="background:#ff6c0029;">
+                        <!--<div class="btn-group btn-group-toggle w-100" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($property->status)){ echo ($property->status == 1)? 'active': 'no-color'; } ?> w-50">
+                            <input type="radio" name="status" value="1" class="toggle_click_blue" autocomplete="off"> Active
+                          </label>
+                          <label class="btn <?php if(!empty($property->status)){ echo ($property->status == 0)? 'red': 'no-color'; } ?> w-50">
+                            <input type="radio" name="status" value="0" class="toggle_click_red" id="option3" autocomplete="off"> Not Started
+                          </label>
+                        </div>-->
+                        <div class="w-100 pt-10">
+                        <div class="btn-group btn-group-toggle col-sm-12 p-0" data-toggle="buttons">
+                          <label style="border-right: 1px solid #979595;" class="btn btn-outline-secondary w-100 <?php if(!empty($property->featured_property)){ echo ($property->featured_property == 1)? 'active': 'no-color'; } ?>">
+                            <input type="checkbox" name="featured_property" value="1" class="toggle_click_blue" <?php if(!empty($property->featured_property)){ echo ($property->featured_property == 1)? 'checked="checkend"': ''; } ?>> Featured
+                          </label>
+                        </div>
+                        
+                        <input type="hidden" name="status" id="project_status" value="{{$status}}" />
+                        <div class="clearfix"></div>
+                        <hr />
+                        <a href="{{url($property->property_slug)}}" target="_blank" style="color:#000;" class="btn btn-outline-secondary w-100 color-white">View on web</a>
+                        <p id="texttocopy" style="display:none;">{{url($property->property_slug)}}</p>
+                        </div>
+                        
+                        <div class="input-group w-100 pt-10">
+                            <input type="text" class="form-control web_link" placeholder="web URL" id="web_link" aria-label="{{url($property->property_slug)}}" value="{{ url($property->property_slug)}}" aria-describedby="basic-addon2">
+                            <div class="input-group-append copy_icon" style="cursor: pointer;" onclick="copyToClipboard('#texttocopy')">
+                                    <span class="input-group-text" id="basic-addon2"><i class="fa fa-files-o" aria-hidden="true"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border mt-20 pb-20">
+                    <div class="col-sm-12 pt-10"><strong>Video link</strong></div>
+                    <div class="col-sm-12 pt-10">
+                        <div class="col-sm-12 p-0"><input type="text" class="w-100 record-count" name="video_url" record-count="{{(!empty($property->video_url))? 1 : 0}}" value="{{(!empty($property->video_url))? $property->video_url : old('video_url')}}"></div>
+                    </div>
+                </div>
+				<div class="border mt-20 pb-20">
+                    <div class="col-sm-12 pt-10"><strong>Whatsapp Text</strong></div>
+                    <div class="col-sm-12 pt-10">
+                        <div class="col-sm-12 p-0"><input type="text" class="w-100 record-count" name="whatsapp_url" record-count="{{(!empty($property->whatsapp_url))? 1 : 0}}" value="{{(!empty($property->whatsapp_url))? $property->whatsapp_url : old('whatsapp_url')}}"></div>
+                    </div>
+                </div> 
+                <div class="border mt-20 pb-20">
+                    <div class="col-sm-6 pt-10"><strong>Details</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <a style="color:#000;" id="details_edit" href="javascript:void(0)"><i class="fa fa-pencil pull-right" aria-hidden="true"></i></a>
+                        <a id="details_view" style="color:#000;display:none;" href="javascript:void(0)"><i class="fa fa-eye pull-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-sm-12 pt-10 details">
+                        <div id="view_details">
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Published on</label>
+                            <div class="col-sm-8">{{$property->created_at}}</div>
+                          </div>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Updated on</label>
+                            <div class="col-sm-8">{{$property->updated_at}}</div>
+                         </div>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">DLD Permit</label>
+                            <div class="col-sm-8">{{$property->dld_permit}}</div>
+                          </div>
+                          
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Bathrooms</label>
+                            <div class="col-sm-8">{{(!empty($property->bathrooms))? $property->bathrooms : ''}}</div>
+                          </div>
+                          <?php 
+                          $askprice = (!empty($property->askprice))? $property->askprice : ''; 
+                          if($askprice != 'yes'){
+                          ?>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Starting From</label>
+                            <div class="col-sm-8">
+                            <?php $cur= get_currency_id($property->currency_id); ?>{{(!empty($cur->code))? $cur->code : '' }} {{$property->price}}</div>
+                          </div>
+                          <?php } ?>
+                          @if(!empty($property->askprice))
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Ask For Price</label>
+                            <div class="col-sm-8">{{(!empty($property->askprice))? $property->askprice : ''}}</div>
+                          </div>
+                          @endif
+                          <!------------------- New Fields - May 16 2021 --------------------->
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Listing Duration</label>
+                            <div class="col-sm-8">{{(!empty($property->from_duration))? $property->from_duration : '-'}} To {{(!empty($property->to_duration))? $property->to_duration : '-'}}</div>
+                          </div>
+                          <!------------------------ End New Fields  ------------>
+                          <!--
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Availability Type</label>
+                            <div class="col-sm-8">
+                            {{(!empty($property->availability_type))? $property->availability_type : ''}}
+                            </div>
+                          </div>-->
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Location</label>
+                            <div class="col-sm-8">{{(!empty($_country->name))? $_country->name : '' }}{{(!empty($_city->name))? ' > '.$_city->name : '' }}{{(!empty($_community->name))? ' > '.$_community->name : '' }}{{(!empty($_sub_community->name))? ' > '.$_sub_community->name : '' }} {{$pname}}<?php if($pn ==''){ echo (!empty($property->building))? ' > '.$property->building : ''; } ?></div>
+                          </div>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Unit number</label>
+                            <div class="col-sm-8">{{$property->unit}}</div>
+                          </div>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Bedrooms</label>
+                            <div class="col-sm-8">{{$property->bedroom}}</div>
+                          </div>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Built up Area From</label>
+                            <?php 
+                            $_barea =  (!empty($property->area))? $property->area : '';
+                            $asize_id = get_area_size_id($property->area_size); 
+                            $asize = (!empty($asize_id->name))? $asize_id->name : ''; 
+                            $barea = $_barea.''.$asize;
+                            ?>
+                            <div class="col-sm-8">{{$barea}}</div>
+                          </div>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Built up Area Ends At</label>
+                            <div class="col-sm-8">{{$property->area_end}} <?php $asize_id = get_area_size_id($property->area_size); ?>{{(!empty($asize_id->name))? $asize_id->name : '' }}</div>
+                          </div>
+                        </div>
+                        <div id="edit_details" style="display:none;">
+                          <div class="form-group w-100 pb-10">
+                            <label class="col-sm-4 col-form-label">DLD Permit</label>
+                            <div class="col-sm-8"><input typle="text" class="w-100 record-count" record-count="{{(!empty($property->dld_permit))? 1 : 0}}" value="{{(!empty($property->dld_permit))? $property->dld_permit : old('dld_permit')}}" name="dld_permit" /></div>
+                          </div>
+                          <div class="form-group w-100 pb-10" style="display:none;">
+                            <label class="col-sm-4 col-form-label">View</label>
+                            <div class="col-sm-8"><input type="text" class="w-100" value="{{(!empty($property->views))? $property->views : old('views')}}" name="views" /></div>
+                          </div>
+                          <div class="form-group w-100 pb-10">
+                            <label class="col-sm-4 col-form-label">Bathrooms</label>
+                            <div class="col-sm-8"><input type="text" class="w-100" value="{{(!empty($property->bathrooms))? $property->bathrooms : old('bathrooms')}}" name="bathrooms" /></div>
+                          </div>
+                          <div class="form-group w-100 pb-10">
+                            <label class="col-sm-4 col-form-label">Starting From</label>
+                            <div class="col-sm-8">
+                                <input type="text" class="col-sm-6 p-0 record-count number_only" record-count="{{(!empty($property->price))? 1 : 0}}" value="{{(!empty($property->price))? $property->price : old('price')}}" name="price">
+                                <select name="currency_id" class="ml-15">
+                                    <?php $currency = \App\Currency::all(); ?>
+                                    @foreach($currency as $c)
+                                    <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
+                                    <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                          </div>
+                          <div class="form-group w-100 pb-10" style="display:none;">
+                            <label class="col-sm-4 col-form-label">Price Ends At</label>
+                            <div class="col-sm-8">
+                                <input type="text" class="col-sm-6 p-0 record-count number_only" value="{{(!empty($property->price_end))? $property->price_end : old('price_end')}}" record-count="{{(!empty($property->price_end))? 1 : 0}}" name="price_end">
+                                <select name="currency_id" class="ml-15">
+                                    <?php $currency = \App\Currency::all(); ?>
+                                    @foreach($currency as $c)
+                                    <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
+                                    <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                          </div>
+                          <div class="form-group w-100 pb-10">
+                            <label class="col-sm-4 col-form-label">Ask to Price</label>
+                            <div class="col-sm-8">
+                                <label class="radio-inline">
+                                    <?php $askprice =(!empty($property->askprice))? $property->askprice :NULL; ?>
+                                  <input type="radio" name="askprice" value="yes" {{($askprice == 'yes')? 'checked' : ''}}>Yes
+                                </label>
+                                <label class="radio-inline">
+                                  <input type="radio" name="askprice" value="yes" {{($askprice == 'no')? 'checked' : ''}}>No
+                                </label>
+                            </div>
+                            </div>
+                          <!------------- Feedback May 16-2021 ------------>
+                          <div class="form-group w-100 pb-10" style="display:none;">
+                            <label class="col-sm-4 col-form-label">Title deed </label>
+                            <div class="col-sm-8"><input type="text" class="w-100 record-count" record-count="{{(!empty($property->title_deep))? 1 : 0}}" value="{{(!empty($property->title_deep))? $property->title_deep : old('title_deep')}}" name="title_deep" /></div>
+                          </div>
+                          <div class="form-group w-100" style="display:none;">
+                            <label class="col-sm-4 col-form-label">SPA number </label>
+                            <div class="col-sm-8"><input type="text" class="w-100 record-count" record-count="{{(!empty($property->Spa_number))? 1 : 0}}" value="{{(!empty($property->Spa_number))? $property->Spa_number : old('Spa_number')}}" name="Spa_number" /></div>
+                          </div>
+                          <div class="form-group w-100 pb-10">
+                            <label class="col-sm-4 col-form-label">Listing Duration </label>
+                            <div class="col-sm-8">
+                                <div class="col-sm-12 p-0">
+                                    From : <input type="date" class="date_input pull-right record-count" record-count="{{(!empty($property->from_duration))? 1 : 0}}" value="{{(!empty($property->from_duration))? $property->from_duration : date('yy-m-d')}}" name="from_duration" />
+                                </div>
+                                <div class="col-sm-12 p-0">
+                                    To : <input type="date" class="date_input pull-right record-count" record-count="{{(!empty($property->to_duration))? 1 : 0}}" value="{{(!empty($property->to_duration))? $property->from_duration : date('Y-m-d', strtotime('+5 years'))}}" name="to_duration" />
+                                </div>
+                            </div>
+                          </div>
+                          <div class="form-group row">
+                            <label class="col-sm-4 col-form-label">Availability Type</label>
+                            <div class="col-sm-8">
+                                <?php $availability_type = (!empty($property->availability_type))? $property->availability_type : old('availability_type'); ?>
+                                <select  name="availability_type" class="w-100 mb-10  record-count" record-count="{{(!empty($availability_type))? 1 : 0}}">
+                                    <option value="Ready" {{($availability_type == 'Ready')? 'selected' : '' }}>Ready</option>
+                                    <option value="Off Ready" {{($availability_type == 'Off Ready')? 'selected' : '' }}>Off Ready</option>
+                                </select>
+                            </div>
+                          </div>
+                          <!--------- End May Feedback ------------->
+                          
+                        <div class="form-group w-100">
+                            <label class="col-sm-4 col-form-label p-0"></label>
+                            <div class="col-sm-8">
+                                <a href="https://www.luxiador.com/admin/project_lists" target="_blank">Get ID's</a>
+        				    </div>
+        				</div>
+                          <!--------- End May Feedback ------------->
+                        <div class="form-group w-100">
+                            <label class="col-sm-4 col-form-label p-0">Location</label>
+                            <div class="col-sm-8">
+                                <select  name="country_id" onchange="get_state(this.value)" class="w-100 mb-10 record-count" record-count="{{(!empty($property->country))? 1 : 0}}">
+        					      <option value="">Select Country</option>
+        					      @foreach(get_country() as $country)
+        					        <option value="{{ $country->id}}" <?php if($country->id ==$property->country || $country->id ==old('country_id')){ echo 'selected'; } ?> > {{$country->name}}</option>
+        					      @endforeach
+        					    </select>
+        				    </div>
+        				</div>
+        				<div class="form-group w-100">
+                            <label class="col-sm-4 col-form-label p-0">City</label>
+                            <div class="col-sm-8">
+        					    <?php $country_id =  (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250; ?>
+        					    <select name="state_id" id="state_list" onchange="get_cities(this.value)" class="w-100 mb-10 record-count" record-count="{{(!empty($property->state_id))? 1 : 0}}">
+        					      <option value=""> Select</option>
+        					      <?php 
+        					      $cid = (!empty($property->country))? $property->country : old('country_id');
+        					      $get_city_data = get_city_d($cid);?>
+        					      @foreach($get_city_data as $city)
+        					        <option value="{{ $city->id}}" <?php if($city->id == $property->state_id || $city->id == old('state_id')){ echo 'selected'; } ?> > {{$city->name}}</option>
+        					      @endforeach
+        					    </select>
+        					</div>
+        				</div>
+        				<div class="form-group w-100">
+                            <label class="col-sm-4 col-form-label p-0">Community</label>
+                            <div class="col-sm-8">
+        					    <select  name="city_id" id="city_list" onchange="get_community(this.value)" class="w-100 mb-10 record-count" record-count="{{(!empty($property->city_id))? 1 : 0}}">
+            					      <option value="">Select</option>
+            					      <?php 
+            					      $sid = (!empty($property->state_id))? $property->state_id : old('state_id');
+            					      $get_community_data = get_community_d($sid);?>
+        					      @foreach($get_community_data as $community)
+        					        <option value="{{ $community->id}}" <?php if($community->id == $property->city_id || $community->id == old('city_id')){ echo 'selected'; } ?> > {{$community->name}}</option>
+        					      @endforeach
+            					</select>
+            				</div>
+            			</div>
+            			<div class="form-group w-100">
+                            <label class="col-sm-4 col-form-label p-0">Sub Community</label>
+                            <div class="col-sm-8">
+                                <select name="community_id" id="community_list" onchange="get_sub_community(this.value)" class="w-100 mb-10 record-count" record-count="{{(!empty($property->community_id))? 1 : 0}}">
+            					      <option value="">Select Sub Community</option>
+            					      <?php 
+            					      $cumid = (!empty($property->city_id))? $property->city_id : old('city_id');
+            					      $get_sub_community_data = get_sub_community_d($cumid);?>
+        					      @foreach($get_sub_community_data as $scommunity)
+        					        <option value="{{ $scommunity->id}}" <?php if($scommunity->id == $property->community_id || $scommunity->id == old('community_id')){ echo 'selected'; } ?> > {{$scommunity->name}}</option>
+        					      @endforeach
+            					</select>
+            			    </div>
+            			</div>
+            			<div class="form-group w-100">
+                            <label class="col-sm-4 col-form-label p-0">Project</label>
+                            <div class="col-sm-8">
+					            <select name="sub_community_id" id="sub_community_list" class="w-100 mb-10 record-count" record-count="<?php if(!empty($property->sub_community_id)){ echo 1;}else if(!empty($property->building)){ echo 1;}else{ echo 0; } ?>">
+            					      <option value="">Select Project</option>
+            					      <?php 
+            					      $scuid = (!empty($property->community_id))? $property->community_id : old('community_id');
+            					      $get_project_data = get_project_d($scuid); ?>
+        					      @foreach($get_project_data as $pd)
+        					        <option value="{{ $pd->id}}" <?php if($pd->id == $property->sub_community_id || $pd->id == old('sub_community_id')){ echo 'selected'; } ?> > {{$pd->name}}</option>
+        					      @endforeach
+            					</select>
+                                <input type="text" style="<?php 
+                                if(!empty($property->building)){ echo 'display:block';}else if(!empty($property->sub_community_id)){ echo 'display:none';}else{ echo ''; } ?>" id="new_project_name" placeholder="Enter Project Name" value="{{(!empty($property->building))? $property->building : old('building')}}" name="building" class="w-100 mb-10">
+                            </div>
+                          </div>
+                          
+                          <div class="form-group w-100 pb-10">
+                            <label class="col-sm-4 col-form-label">Unit number</label>
+                            <div class="col-sm-8">
+                                <input type="text" placeholder="Unit number" value="{{(!empty($property->unit))? $property->unit : old('old')}}" name="unit" class="w-100" />
+                                </div>
+                          </div>
+                          <div class="form-group w-100 pb-10">
+                            <label class="col-sm-4 col-form-label p-0">Bedrooms</label>
+                            <div class="col-sm-12 p-0">
+                                <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                                   <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, 'Studios'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="Studios" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, 'Studios'); } ?>> Studios
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '1 Bedroom'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="1 Bedroom" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '1 Bedroom'); } ?>> 1 Bedroom
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '2 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="2 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '2 Bedrooms'); } ?>> 2 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '3 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="3 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '3 Bedrooms'); } ?>> 3 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '4 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="4 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '4 Bedrooms'); } ?>> 4 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '5 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="5 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '5 Bedrooms'); } ?>> 5 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '6 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="6 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '6 Bedrooms'); } ?>> 6 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '7 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="7 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '7 Bedrooms'); } ?>> 7 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '8 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="8 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '8 Bedrooms'); } ?>> 8 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '9 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="9 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '9 Bedrooms'); } ?>> 9 Bedrooms
+                                    </label>
+                                    <label class="btn <?php if(!empty($property->bedroom)){ m_active($property->bedroom, '10 Bedrooms'); } ?>">
+                                        <input type="checkbox" name="bedrooms[]" value="10 Bedrooms" class="toggle_click_blue" <?php if(!empty($property->bedroom)){ compair_check($property->bedroom, '10 Bedrooms'); } ?>> 10 Bedrooms
+                                    </label>
+                                </div>
+                            </div>
+                          </div>
+                            <div class="form-group w-100 pb-10">
+                                <label class="col-sm-4 col-form-label">Built up Area From</label>
+                                <div class="col-sm-8">
+                                    <input type="text" placeholder="Build up Area" value="{{(!empty($property->area))? $property->area : old('area')}}" name="area" class="col-sm-6 record-count number_only" record-count="{{(!empty($property->area))? 1 : 0}}">
+                                    <select name="area_size" style="margin-left:6px;" class="col-sm-5 ml-4">
+                                        <?php $unit = \App\Minareaunit::all(); ?>
+                                        @foreach($unit as $u)
+                                        <option value="{{$u->id}}" <?php if($u->id == $property->unit || $u->id == old('area_size')){ echo 'selected';}else{ echo ''; } ?>>{{$u->name}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group w-100 pb-10">
+                                <label class="col-sm-4 col-form-label p-0">Built up Area Ends At</label>
+                                <div class="col-sm-8">
+                                    <input type="text" placeholder="Build up Area Ends At" value="{{(!empty($property->area_end))? $property->area_end : old('area_end')}}" name="area_end" class="col-sm-6 record-count number_only" record-count="{{(!empty($property->area_end))? 1 : 0}}">
+                                    <select name="area_size" style="margin-left:6px;" class="col-sm-5 ml-4">
+                                        <?php $unit = \App\Minareaunit::all(); ?>
+                                        @foreach($unit as $u)
+                                        <option value="{{$u->id}}" <?php if($u->id == $property->unit || $u->id == old('area_size')){ echo 'selected';}else{ echo ''; } ?>>{{$u->name}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="border mt-20 mb-20 pb-20">
+                    <div class="col-sm-6 pt-10"><strong>Agent</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <a style="color:#000;" id="agent_edit" href="javascript:void(0)"><i class="fa fa-pencil pull-right" aria-hidden="true"></i></a>
+                        <a id="agent_view" style="color:#000;display:none;" href="javascript:void(0)"><i class="fa fa-eye pull-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="clearfix"></div>
+                    <?php $agent= getUserInfo($property->agent_id); ?>
+                    <div class="col-sm-12 pt-10 details" id="view_agent">
+                        <?php if(!empty($agent->image_icon)){ $agent_img = 'members/'.$agent->image_icon.'-s.webp'; }else{ $agent_img = 'no-image.png'; } ?>
+                        <div class="col-sm-5"><img class="img-responsive img-circle" src="{{ url('/')}}/public/upload/{{$agent_img}}" /></div>
+                        <div class="col-sm-7 p-0">
+                            <span class="w-100">{{(!empty($agent->full_name))? $agent->full_name: ''}}</span>
+                            <span class="w-100">{{(!empty($agent->mobile_phone))? $agent->mobile_phone: ''}}</span>
+                            <a class="pt-10 w-100" href="mailto:{{(!empty($agent->email))? $agent->email : ''}}">{{(!empty($agent->email))? $agent->email :''}}</a>
+                            <span class="pt-10 w-100">RERA Brn. {{(!empty($agent->rera_brn))? $agent->rera_brn : ''}}</span></div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-sm-12 pt-10 details" id="edit_agent" style="display:none;">
+                        <select name="agent_id" class="w-100 record-count" record-count="{{(!empty($property->agent_id))? 1 : 0}}">
+                            @foreach($agents as $agent)
+                                <option value="{{$agent->id}}" <?php if($agent->id == $property->agent_id || $agent->id == old('agent_id')){ echo 'selected'; }else{ echo ''; } ?>>{{$agent->full_name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+				<div class="border mb-20 pb-20" style="overflow: hidden;">
+                    <div class="col-sm-12 pt-10"><strong>Project</strong></div>
+                    <div class="clearfix"></div>
+                    <div class="col-sm-12 pt-10 details">
+                        <select name="project_id" class="w-100 record-count" record-count="{{(!empty($property->project_id))? 1 : 0}}">
+                            <?php 
+                            $devs = \App\Projects::all();
+                            ?>
+                            @foreach($devs as $dev)
+                                <option value="{{$dev->id}}" <?php if($dev->id == $property->project_id || $dev->id == old('project_id')){ echo 'selected'; }else{ echo ''; } ?>>{{$dev->ProjectName}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                
+				<div class="border mb-20 pb-20" style="overflow: hidden;">
+                    <div class="col-sm-6 pt-10"><strong>Developer</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <a style="color:#000;" id="developer_edit" href="javascript:void(0)"><i class="fa fa-pencil pull-right" aria-hidden="true"></i></a>
+                        <a id="developer_view" style="color:#000;display:none;" href="javascript:void(0)"><i class="fa fa-eye pull-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="clearfix"></div>
+                    <?php 
+                        $s_country = (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250;
+                        if($s_country == 250){
+                            $developer = \App\Internationaldevelopers::where('id', $property->developer_id)->first();   
+                        }else{
+                            $developer = \App\Developers::where('status','1')->where('id', $property->developer_id)->first();  
+                        }
+                    ?>
+                    <div class="col-sm-12 pt-10 details" id="view_developer">
+                        <?php if(!empty($developer->image)){ $developer_img = 'developers/'.$developer->image.'.jpg'; }else{ $developer_img = 'no-image.png'; } ?>
+                        <div class="col-sm-5"><img class="img-responsive img-circle" src="{{ url('/')}}/public/upload/{{$developer_img}}" /></div>
+                        <div class="col-sm-7 p-0">
+                            <span class="w-100">{{(!empty($developer->name))? $developer->name: ''}}</span>
+                            <span class="w-100">{{(!empty($developer->mobile))? $developer->mobile: ''}}</span>
+                            @if(!empty($developer->email))
+                                <a class="pt-10 w-100" href="mailto:{{$developer->email}}">{{$developer->email}}</a>
+                            @endif
+                            @if(!empty($developer->ceo_name))
+                            <span class="pt-10 w-100">CEO Name : {{$developer->ceo_name}}</span>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-sm-12 pt-10 details" id="edit_developer" style="display:none;">
+                        <select name="developer_id" class="w-100 record-count" record-count="{{(!empty($property->developer_id))? 1 : 0}}">
+                            <?php 
+                            $s_country = (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250;
+                            if($s_country == 250){
+                             $devs = \App\Internationaldevelopers::all();   
+                            }else{
+                              $devs = \App\Developers::where('status','1')->get();  
+                            }
+                            ?>
+                            @foreach($devs as $dev)
+                                <option value="{{$dev->id}}" <?php if($dev->id == $property->developer_id || $dev->id == old('developer_id')){ echo 'selected'; }else{ echo ''; } ?>>{{$dev->name}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-9 p-0">
+                <div class="border">
+                    @php $media_data = \App\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('media_order', 'ASC')->get(); 
+                    $mc = count($media_data);
+                    @endphp
+                    <div class="col-sm-6 pt-10"><strong>Media Files (W:790 H:444)</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <button type="button" data-toggle="modal" data-for="property_gallery" data-selected="{{$property->gallery_media_ids}}" data-target="#myModal" 
+                        class="btn btn-outline-secondary color-white pull-right open_media record-count" record-count="{{($mc > 0)? 1 : 0}}"><i class="fa fa-plus" aria-hidden="true"></i> Add / Update</button>
+                    </div>
+                    <div class="col-sm-12 form-group gallery">
+            			@if(!empty($property->gallery_media_ids))
+            			<ul class="reorder_ul reorder-photos-list">
+        			      @foreach($media_data as $item)
+        			            @if(!empty($item->path))
+        			            <li id="image_li_{{$item->id}}" class="ui-sortable-handle">
+        			                <a href="#" class="md_id" data-id="{{$item->id}}"><i class="fa fa-trash" aria-hidden="true"></i></a>
+        			                <a href="#" class="f_id" module-id="{{$property->id}}" <?php if(!empty($item->featured)){ echo ($item->featured == 1)? 'style="color:green"':''; } ?> data-id="{{$item->id}}"><i class="fa fa-star" aria-hidden="true"></i></a>
+        			                <a download="{{ url('/')}}/public/upload/media/{{ $item->path}}" href="{{ url('/')}}/public/upload/media/{{ $item->path}}" style="float:none;" class="image_link">
+        					            <img src="{{ url('/')}}/public/upload/media/{{ $item->path}}" class="img-responsive border property_media_img">
+        					        </a>
+        					   </li>
+        					    @endif
+        			      @endforeach
+        			    </ul>
+        			      <div class="clearfix"></div>
+        			      <hr style="margin-bottom:10px" />
+        			      <em>{{$mc}} Media items</em>
+        			    @endif
+        			</div>
+                </div>
+                <div class="border mt-20">
+                    @php 
+                    $fmedia = \App\Media::whereIn('id',explode(',',$property->floor_media_ids))->orderBy('id', 'DESC')->get(); 
+                    $fmc = count($fmedia);
+                    @endphp
+                    <div class="col-sm-6 pt-10"><strong>Floor Plan</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <button type="button" data-toggle="modal" data-for="property_floor_plan" data-selected="{{$property->floor_media_ids}}" data-target="#myModal_floor_plan" 
+                        class="btn btn-outline-secondary color-white pull-right open_floor_plan record-count" record-count="{{($fmc > 0)? 1 : 0}}"><i class="fa fa-plus" aria-hidden="true"></i> Add / Update</button>
+                    </div>
+                    <div class="col-sm-12 form-group">
+        			@if(!empty($property->floor_media_ids))
+    			      @foreach($fmedia as $item)
+    			         <div class="field-row col-sm-3" style="padding:4px;">
+    			            @if(!empty($item->path))
+    					        <img src="{{ url('/')}}/public/upload/media/{{ $item->path}}" class="img-responsive border property_media_img"> 
+    					    @endif
+    				    </div>
+    			      @endforeach
+    			      <div class="clearfix"></div>
+    			      <hr style="margin-bottom:10px" />
+    			      <em>{{$fmc}} Floor Media items</em>
+    			    @endif
+        			</div>
+                </div>
+                <div class="border mt-20">
+                    <div class="col-sm-12 pt-10">
+                        <?php $listing_type = (!empty($property->listing_type))? $property->listing_type : old('listing_type'); ?>
+                        @php $project_type = '';@endphp
+                        @if($listing_type =='Rental')
+                        @php $project_type = 'For Rent';@endphp
+                        @endif
+                        @if($listing_type =='Resale')
+                        @php $project_type = 'For Sale';@endphp
+                        @endif
+                        @if($listing_type =='Off plan')
+                        @php $project_type = 'New Project';@endphp
+                        @endif
+                        <dl class="record-count" record-count="{{(!empty($property->listing_type))? 1 : 0}}">
+                            <dt>Listing type</dt>
+                            <dd>
+                                <label class="radio-inline">
+                                  <input type="radio" name="listing_type" value="Rental" {{($listing_type == 'Rental')? 'checked' : '' }}>For Rent
+                                </label>
+                                <label class="radio-inline">
+                                  <input type="radio" name="listing_type" value="Resale" {{($listing_type == 'Resale')? 'checked' : '' }}>For Sale
+                                </label>
+                                <label class="radio-inline">
+                                      <input type="radio" name="listing_type" value="Off plan" {{($listing_type == 'Off plan')? 'checked' : '' }}>New Project
+                                </label>
+                            </dd>
+                        </dl>
+                        <?php $occupancy = (!empty($property->occupancy))? $property->occupancy : old('occupancy'); ?>
+                        <dl class="record-count" id="ltype_subcat" record-count="{{(!empty($property->occupancy))? 1 : 0}}">
+                            <!--<dt>Occupancy</dt>-->
+                            <dd>
+                                <label class="radio-inline hidden" id="occ_vacant">
+                                  <input type="radio" name="occupancy" value="Vacant" {{($occupancy == 'Vacant')? 'checked' : '' }}>Vacant
+                                </label>
+                                <label class="radio-inline hidden" id="occ_tenanted">
+                                  <input type="radio" name="occupancy" value="Tenanted" {{($occupancy == 'Tenanted')? 'checked' : '' }}>Tenanted
+                                </label>
+                                <label class="radio-inline hidden" id="occ_tenanted_with_date">
+                                  <input type="radio" name="occupancy" value="Tenanted" {{($occupancy == 'Tenanted')? 'checked' : '' }}>Tenanted &nbsp; <input type="month" name="vacating_date" value="{{(!empty($property->vacating_date))? date('Y-m', strtotime($property->vacating_date)) : date('Y-m')}}">
+                                </label>
+                                <label class="radio-inline hidden" id="occ_owner_occupied">
+                                  <input type="radio" name="occupancy" value="Owner Occupied" {{($occupancy == 'Owner Occupied')? 'checked' : '' }}>Owner Occupied
+                                </label>
+                                <label class="radio-inline hidden" id="occ_under_construct">
+                                  <input type="radio" name="occupancy" value="under construction" {{($occupancy == 'under construction')? 'checked' : '' }}>under construction &nbsp; <input type="month" name="completion_date" value="{{(!empty($property->completion_date))? date('Y-m', strtotime($property->completion_date)) : date('Y-m')}}">
+                                </label>
+                                <label class="radio-inline hidden" id="occ_ready_to_move">
+                                  <input type="radio" name="occupancy" value="Ready to move" {{($occupancy == 'Ready to move')? 'checked' : '' }}>Ready to move-in
+                                </label>
+                            </dd>
+                        </dl>
+                        <?php $exclusive_status = (!empty($property->exclusive_status))? $property->exclusive_status : old('exclusive_status'); ?>
+                        <dl class="record-count" record-count="{{(!empty($property->exclusive_status))? 1 : 0}}">
+                            <dt>Exclusive status</dt>
+                            <dd>
+                                <label class="radio-inline">
+                                  <input type="radio" name="exclusive_status" value="Exclusive" {{($exclusive_status == 'Exclusive')? 'checked' : '' }}>Exclusive
+                                </label>
+                                <label class="radio-inline">
+                                  <input type="radio" name="exclusive_status" value="Non-Exclusive" {{($exclusive_status == 'Non-Exclusive')? 'checked' : '' }}>Non- Exclusive
+                                </label>
+                                <label class="radio-inline">
+                                  <input type="radio" name="exclusive_status" value="Pocket listing" {{($exclusive_status == 'Pocket listing')? 'checked' : '' }}>Pocket listing
+                                </label>
+                                <label class="radio-inline">
+                                  <input type="radio" name="exclusive_status" value="Off Market" {{($exclusive_status == 'Off Market')? 'checked' : '' }}>Off Market
+                                </label>
+                            </dd>
+                        </dl>
+                    </div>
+                    
+                </div>
+                <div class="border mt-20 mb-20 pb-20">
+                    <div class="col-sm-6 pt-10"><strong>Title & Description</strong></div>
+                    <div class="col-sm-12 pt-10">
+                        <div class="col-sm-2 pl-0">Title</div>
+                        <div class="col-sm-10 p-0"><input type="text" class="w-100 record-count" record-count="{{(!empty($property->property_name))? 1 : 0}}" name="property_name" value="{{(!empty($property->property_name))? $property->property_name : old('property_name')}}" /></div>
+                    </div>
+                    <div class="col-sm-12 pt-10">
+                        <div class="col-sm-2 pl-0">Description</div>
+                        <div class="col-sm-10 p-0"><textarea id="content_description" name="description" class="form-control record-count" record-count="{{(!empty($property->Description))? 1 : 0}}">{{(!empty($property->description))? $property->description : old('description')}}</textarea></div>
+                    </div>
+                </div>
+				 <div class="border mb-20 pb-20" style="overflow: hidden;">
+                    <div class="col-sm-6 pt-10"><strong>Seo</strong></div>
+                    <div class="clearfix"></div>
+                    <div class="col-sm-12 pt-10 details">
+					<?php
+					if(!empty(old('keyword'))){
+					$keyword = old('keyword');
+					}elseif(!empty($property->keyword)){
+					 $keyword = $property->keyword;
+					}else{
+						$keyword = '';
+					}
+					
+					if(!empty(old('seo_title'))){
+					$stitle = old('seo_title');
+					}elseif(!empty($property->seo_title)){
+					$stitle = $property->seo_title;
+					}else{
+						$stitle = '';
+					}
+					
+					if(!empty(old('meta_description'))){
+					$sdesc = old('meta_description');
+					}elseif(!empty($property->meta_description)){
+					$sdesc = $property->meta_description;
+					}else{
+						$sdesc = '';
+					}
+					?>
+                    <!--- Rank Math seo -->
+					<div class="rank-math-editor">
+						<div class="form-group field-group">
+							<label class="control-label" for="rank-math-editor-title">Title</label>
+							<span class="length-indicator-wrapper" id="title_indicator"><span class="length-count"><span class="current_count">0</span> / <span class="expected_cont">60</span></span><span class="length-indicator"><span style="left: 100%;"></span></span></span>
+							<input name="seo_title" id="seo_title" value="{{(!empty($stitle))? $stitle : ''}}" type="text" class="form-control" />
+							<p class="small">This is what will appear in the first line when this shows up in the search results.</p>
+						</div>
+						<div class="form-group field-group">
+							<label class="control-label" for="rank-math-editor-permalink">Permalink</label>
+							<span class="length-indicator-wrapper" id="slug_indicator"><span class="length-count"><span class="current_count">0</span> / <span class="expected_cont">75</span></span><span class="length-indicator"><span style="left: 100%;"></span></span></span>
+							<input type="text" id="slug" name="property_slug" placeholder="permalink & Slug" value="{{(!empty($property->property_slug))? $property->property_slug : old('property_slug')}}" class="form-control">
+							<p class="small">This is the unique URL of this page, displayed below the title in the search results.</p>
+						</div>
+						<div class="form-group field-group">
+						  <label class="control-label" for="pwd">Description</label>
+						  <span class="length-indicator-wrapper" id="desc_indicator"><span class="length-count"><span class="current_count">0</span> / <span class="expected_cont">160</span></span><span class="length-indicator"><span style="left: 100%;"></span></span></span>
+						  <textarea class="form-control" id="seo_description" name="meta_description">{{(!empty($sdesc))? $sdesc : ''}}</textarea>
+							<p class="small">This is what will appear as the description when this shows up in the search results.</p>
+						</div> 
+						<div class="form-group field-group">
+							<label class="control-label" for="rank-math-editor-keyword">Focus Keyword</label>
+							<span class="length-indicator-wrapper" id="keword_indicator"><span class="length-count"><span class="current_count">0</span> / <span class="expected_cont">100</span></span><span class="length-indicator"><span style="left: 100%;"></span></span></span>
+							<div class="tags_contains">
+								<input name="keyword" id="seo_keywork" data-role="tagsinput" value="{{(!empty($keyword))? $keyword : ''}}" type="text" class="form-control" />
+							</div>
+							<div class="rank-math-checklist">
+								<ul>
+									<li class="check_title">
+										<div class="check-fail">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#f29c96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Add Focus Keyword to the SEO title.</span>
+										</div>
+										<div class="check-pass hidden">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999M22 3.99999L12 14.01L9.00001 11.01" stroke="#79c979" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Hurray! You're using Focus Keyword in the SEO Title.</span>
+										</div>
+									</li>
+									<li class="check-desc">
+										<div class="check-fail">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#f29c96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Add Focus Keyword to your SEO Meta Description.</span>
+										</div>
+										<div class="check-pass hidden">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999M22 3.99999L12 14.01L9.00001 11.01" stroke="#79c979" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Focus Keyword in the SEO Meta Description.</span>
+										</div>
+									</li>
+									<li class="check-url">
+										<div class="check-fail">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#f29c96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Use Focus Keyword in the URL.</span>
+										</div>
+										<div class="check-pass hidden">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999M22 3.99999L12 14.01L9.00001 11.01" stroke="#79c979" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Focus Keyword used in the URL.</span>
+										</div>
+									</li>
+									<li class="check-content">
+										<div class="check-fail">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#f29c96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Use Focus Keyword in the content.</span>
+										</div>
+										<div class="check-pass hidden">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999M22 3.99999L12 14.01L9.00001 11.01" stroke="#79c979" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Focus Keyword used in the content.</span>
+										</div>
+									</li>
+									<li class="check-content-count">
+										<div class="check-fail">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 9L9 15M9 9L15 15M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="#f29c96" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Content is <span class="desc_cou"></span> words long. Consider using at least 300 words.</span>
+										</div>
+										<div class="check-pass hidden">
+											<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 11.08V12C21.9988 14.1564 21.3005 16.2547 20.0093 17.9818C18.7182 19.709 16.9033 20.9725 14.8354 21.5839C12.7674 22.1953 10.5573 22.1219 8.53447 21.3746C6.51168 20.6273 4.78465 19.2461 3.61096 17.4371C2.43727 15.628 1.87979 13.4881 2.02168 11.3363C2.16356 9.18455 2.99721 7.13631 4.39828 5.49706C5.79935 3.85781 7.69279 2.71537 9.79619 2.24013C11.8996 1.7649 14.1003 1.98232 16.07 2.85999M22 3.99999L12 14.01L9.00001 11.01" stroke="#79c979" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+											<span>Content is <span class="desc_cou"></span> words long. Good job!</span>
+										</div>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<!--
+						<div class="form-group field-group">
+							<label class="control-label" for="rank-math-editor-title">Conalical</label>
+							<input name="canonical_tags" id="canonical_tags" value="{{(!empty($property->canonical_tags))? $property->canonical_tags : old('canonical_tags')}}" type="text" placeholder="Canonical tags" class="form-control" />
+							<p class="small">This is a Conalical Tags.</p>
+						</div>-->
+					</div>
+					<!--- End Rank Math seo  -->         
+                    </div>
+                </div>
+            
+            </div>
+
+        </div>
+        <div class="clearfix"></div>
+        <div class="gray_bg">
+		@if(iupcheck('publish', 'property') == 1)
+		<button type="submit" class="btn color-gray go_btn">Save and continue</button> 
+		@endif
+		&nbsp;<button type="reset" class="btn color-gray go_btn">Cancel</button></div>
+        <div class="clearfix"></div>
+        </form>
+    </div>
+    <div id="pricing" class="tab-pane fade @if(session()->has('tab')){{ (session()->get('tab') == 'pricing')? 'in active'  : '' }}@endif">
+        {!! Form::open(array('url' => array('admin/properties/pricing'),'role'=>'form','enctype' => 'multipart/form-data')) !!}
+        <input type="hidden" name="id" value="{{ Crypt::encryptString($property->id) }}" />
+        <input type="hidden" name="type" value="property" />
+		<input type="hidden" name="status" id="project_status1" value="{{$status}}" />
+        <div class="t_box">
+            <strong class="w-100 p-10">Select Pricing Details</strong>
+            @if($listing_type == 'Rental')
+            <?php 
+            $rental_period = (!empty($pricing->rental_period))? $pricing->rental_period : old('rental_period'); 
+            $rentalperiod = (!empty($rental_period))? $rental_period : '';
+            ?>
+               <dl>
+                <dt>Rental period</dt>
+                <dd><select name="rental_period" class="record-count" record-count="{{(!empty($pricing->rental_period))? 1 : 0}}">
+                    <option value="3_months" <?php if($rentalperiod == '3_months'){ echo 'selected="selected"'; }else{ echo ''; } ?>>3 Months</option>
+                    <option value="6_months" <?php if($rentalperiod == '6_months'){ echo 'selected="selected"'; }else{ echo ''; } ?>>6 Months</option>
+                    <option value="9_months" <?php if($rentalperiod == '9_months'){ echo 'selected="selected"'; }else{ echo ''; } ?>>9 Months</option>
+                    <option value="12_months" <?php if($rentalperiod == '12_months'){ echo 'selected="selected"'; }else{ echo ''; } ?>>12 Months</option>
+                </select>
+                </dd>
+               </dl>
+               <dl>
+                <dt>Rental per Year</dt>
+                <dd>
+                <input class="input_small m-0 record-count" record-count="{{(!empty($pricing->rental_per_year))? 1 : 0}}" name="rental_per_year" id="rental_per_year" value="{{(!empty($pricing->rental_per_year))? $pricing->rental_per_year : old('rental_per_year')}}" />
+                </dd>
+                </dl>
+               <dl>
+                <dt>Number of Cheques</dt>
+                <?php $num_chk = (!empty($pricing->number_of_cheques))? $pricing->number_of_cheques : old('number_of_cheques'); ?>
+                <dd><select name="number_of_cheques" class="record-count" record-count="{{(!empty($pricing->number_of_cheques))? 1 : 0}}">
+                    @for($c=1;$c<=4;$c++)
+                        <option value="{{$c}}" <?php echo ($num_chk == $c) ? 'selected="selected"' : ''; ?>>{{$c}}</option>
+                      @endfor
+                </select>
+                </dd>
+               </dl>
+               <dl>
+                <dt>Deposit Amount</dt>
+                <dd>
+                <?php 
+                $ccid = (!empty($pricing->currency_id))? $pricing->currency_id : 0;
+                $cur= get_currency_id($ccid); ?>
+                <input class="input_small number_only record-count" record-count="{{(!empty($pricing->diposit_amount))? 1 : 0}}" name="diposit_amount" id="diposit_amount" value="{{(!empty($pricing->diposit_amount))? $pricing->diposit_amount : old('diposit_amount')}}" style="border-right:0;" />
+                <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
+                    <?php $currency = \App\Currency::all(); ?>
+                    @foreach($currency as $c)
+                    <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
+                    <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
+                    @endforeach
+                </select>
+                </dd>
+            </dl>
+               <dl>
+                <dt>Agency Fees</dt>
+                <dd>
+                <input class="input_small number_only record-count" record-count="{{(!empty($pricing->agency_fee))? 1 : 0}}" name="agency_fee" id="agency_fee" value="{{(!empty($pricing->agency_fee))? $pricing->agency_fee : old('agency_fee')}}" style="border-right:0;" />
+                </dd>
+                </dl>
+               <dl>
+                <dt>Viewing time</dt>
+                <?php $view_time = (!empty($pricing->viewing_time))? $pricing->viewing_time : old('viewing_time'); ?>
+                <dd><select name="viewing_time" class="record-count" record-count="{{(!empty($pricing->viewing_time))? 1 : 0}}">
+                        <option value="Weekdays" <?php echo ($view_time == 'Weekdays') ? 'selected="selected"' : ''; ?>>Weekdays</option>
+                        <option value="Weekends" <?php echo ($view_time == 'Weekends') ? 'selected="selected"' : ''; ?>>Weekdays</option>
+                        <option value="All days" <?php echo ($view_time == 'All days') ? 'selected="selected"' : ''; ?>>Weekdays</option>
+                </select>
+                </dd>
+                </dl>
+               <dl class="record-count" record-count="{{(!empty($pricing->viewing_possible_rental))? 1 : 0}}">
+                    <dt>Viewing Possible</dt>
+                    <dd>
+                        <?php $viewing_possible_rental = (!empty($pricing->viewing_possible_rental))? $pricing->viewing_possible_rental : old('viewing_possible_rental'); ?>
+                        <label class="radio-inline">
+                          <input type="radio" name="viewing_possible_rental" value="Yes" {{($viewing_possible_rental == 'Yes')? 'checked' : '' }}>Yes
+                        </label>
+                        <label class="radio-inline">
+                          <input type="radio" name="viewing_possible_rental" value="No" {{($viewing_possible_rental == 'No')? 'checked' : '' }}>No
+                        </label>
+                    </dd>
+                </dl>
+            @endif
+            @if($listing_type == 'Resale')
+            <dl>
+                <dt>Sale Price</dt>
+                <dd>
+                <?php 
+                $ccid = (!empty($pricing->currency_id))? $pricing->currency_id : 0;
+                $cur= get_currency_id($ccid); ?>
+                <input class="input_small number_only" name="sale_price" id="sale_price" value="{{(!empty($pricing->sale_price))? $pricing->sale_price : $property->price}}" style="border-right:0;" />
+                <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
+                    <?php $currency = \App\Currency::all(); ?>
+                    @foreach($currency as $c)
+                    <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
+                    <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
+                    @endforeach
+                </select>
+                </dd>
+            </dl>
+            <dl class="record-count" record-count="{{(!empty($pricing->viewing_possible_sale))? 1 : 0}}">
+                    <dt>Viewing Possible</dt>
+                    <dd>
+                        <?php $viewing_possible_sale = (!empty($pricing->viewing_possible_sale))? $pricing->viewing_possible_sale : old('viewing_possible_sale'); ?>
+                        <label class="radio-inline">
+                          <input type="radio" name="viewing_possible_sale" value="Yes" {{($viewing_possible_sale == 'Yes')? 'checked' : '' }}>Yes
+                        </label>
+                        <label class="radio-inline">
+                          <input type="radio" name="viewing_possible_sale" value="No" {{($viewing_possible_sale == 'No')? 'checked' : '' }}>No
+                        </label>
+                    </dd>
+                </dl>
+            @endif
+            @if($listing_type == 'Off plan')
+                <dl class="record-count" record-count="{{(!empty($pricing->viewing_possible_sale))? 1 : 0}}">
+                    <dt>Show unit available</dt>
+                    <dd>
+                        <?php $viewing_possible_sale = (!empty($pricing->viewing_possible_sale))? $pricing->viewing_possible_sale : old('viewing_possible_sale'); ?>
+                        <label class="radio-inline">
+                          <input type="radio" name="viewing_possible_sale" value="Yes" {{($viewing_possible_sale == 'Yes')? 'checked' : '' }}>Yes
+                        </label>
+                        <label class="radio-inline">
+                          <input type="radio" name="viewing_possible_sale" value="No" {{($viewing_possible_sale == 'No')? 'checked' : '' }}>No
+                        </label>
+                    </dd>
+                </dl>
+                <!--
+                <dl>
+                    <dt>Project Price</dt>
+                    <dd>
+                    <?php 
+                    $ccid = (!empty($pricing->currency_id))? $pricing->currency_id : 0;
+                    $cur= get_currency_id($ccid); ?>
+                    <input class="input_small number_only" name="rental_price" id="rental_price" value="{{(!empty($pricing->rental_price))? $pricing->rental_price : $property->price}}" style="border-right:0;" />
+                    <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
+                        <?php $currency = \App\Currency::all(); ?>
+                        @foreach($currency as $c)
+                        <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
+                        <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
+                        @endforeach
+                    </select>
+                    </dd>
+                </dl> -->
+                <div class="p-10" style="max-width:600px;">
+                    <strong>Select Payment Plan</strong>
+                    <button type="button" data-toggle="modal" data-target="#modal_add_plan" class="btn btn-outline-secondary color-white pull-right">Add New Payment Plan</button>
+                    <div class="modal fade" id="modal_add_plan" tabindex="-1" role="dialog" aria-labelledby="modal_add_plan" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title pull-left" id="exampleModalLongTitle">Add New Payment Plan</h5>
+                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                      <span aria-hidden="true">&times;</span>
+                                    </button>
+                                    <div class="clearfix"></div>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="form-group w-100">
+                                        <label class="col-sm-4 col-form-label p-0">	Plan Title</label>
+                                        <div class="col-sm-8">
+                                            <input type="text" class="w-100 mb-10" id="add_plan_title" placeholder="Plan Title" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group w-100">
+                                        <label class="col-sm-4 col-form-label p-0">Plan % with Description</label>
+                                        <div class="col-sm-8">
+                                            <textarea class="w-100 mb-10" id="add_plan_desc" placeholder="Plan % with Description"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer" style="border-top: 0px;">
+                                    <button type="button" id="add_new_plan_save" class="btn btn-info">Save</button>
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-100 p-10">
+                <table class="table table-bordered table-striped record-count" record-count="{{(!empty($pricing->payment_plan_ids))? 1 : 0}}" style="width:600px;">
+                  <thead>
+                    <tr>
+                      <th valign="center" scope="col">&nbsp;</th>
+                      <th valign="center" scope="col">Plan Title</th>
+                      <th valign="center" scope="col">%</th>
+                      <th valign="center" scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <?php 
+                    $id_plans= array();
+                    $pp_ids = (!empty($pricing->payment_plan_ids))? $pricing->payment_plan_ids : '';
+                    
+                    if (strpos($pp_ids, ',') !== false) {
+                        $id_plans = explode(",",$pp_ids);
+                    }else{
+                       $id_plans[] = $pp_ids; 
+                    }
+                    
+                    $p_plans = \App\Payment_plan::whereIn('id', $id_plans)->orWhere('item_id',$property->id)->orderby('id', 'DESC')->get(); 
+                    $pp_ids = (!empty($pricing->payment_plan_ids))? $pricing->payment_plan_ids : '';
+                    $p_ids = array();
+                    if (strpos($pp_ids, ',') !== false) {
+                        $p_ids = explode(",",$pp_ids);
+                    }else{
+                       $p_ids[] = $pp_ids; 
+                    }
+                    ?>
+                    @foreach($p_plans as $plan)
+                    <tr id="plan_del_{{$plan->id}}">
+                      <td align="center"><input type="checkbox" <?php if (in_array($plan->id, $p_ids)){ echo 'checked="checked"';}else{ echo '';} ?> name="payment_plan_ids[]" value="{{$plan->id}}" /></td>  
+                      <td align="center">
+                          <div id="plan_view_name_{{$plan->id}}">{{$plan->name}}</div>
+                          <div style="display:none;" id="plan_edit_name_{{$plan->id}}"><input id="plan_name_{{$plan->id}}" value="{{$plan->name}}" /></div>
+                      </td>
+                      <td align="center">
+                            <div id="plan_view_percent_{{$plan->id}}">{{$plan->percentage}}</div>
+                            <div style="display:none;" id="plan_edit_percent_{{$plan->id}}">
+                                <input id="plan_percent_{{$plan->id}}" value="{{$plan->percentage}}" />
+                                <button type="button" onclick="payment_plan_save({{$plan->id}})" class="btn color-gray go_btn">Save</button>
+                            </div>
+                      </td>
+                      <td align="center">
+                          <a href="javascript:void(0)" onclick="payment_plan_edit({{$plan->id}})">Edit</a> | 
+                          <a href="javascript:void(0)" onclick="payment_plan_delete({{$plan->id}})">Delete</a>
+                      </td>
+                    </tr>
+                    @endforeach
+                  </tbody>
+                </table>
+                </div>
+                <div class="clearfix"></div>
+            @endif
+            <?php /* ?>
+            <dl>
+                <dt>Rental Price</dt>
+                <dd>
+                <?php 
+                $ccid = (!empty($pricing->currency_id))? $pricing->currency_id : 0;
+                $cur= get_currency_id($ccid); ?>
+                <input class="input_small" name="rental_price" id="rental_price" value="{{(!empty($pricing->rental_price))? $pricing->rental_price : ''}}" style="border-right:0;" />
+                <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
+                    <?php $currency = \App\Currency::all(); ?>
+                    @foreach($currency as $c)
+                    <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
+                    <option value="{{$c->id}}" <?php if($c->id == $cu_id){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
+                    @endforeach
+                </select>
+                </dd>
+            </dl>
+            <dl>
+                <dt>Price on application</dt>
+                <dd><input name="price_on_application" value="{{(!empty($pricing->price_on_application))? $pricing->price_on_application : ''}}" type="checkbox">
+                </dd>
+            </dl>
+            <strong class="w-100 pl-10 border-bottom mb-20">Price History</strong>
+            <table class="table table-bordered table-striped" style="width:300px;">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Agent</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>15-06-2020</td>
+                  <td>AED 1,050,00</td>
+                  <td>Conny Mathei</td>
+                </tr>
+                <tr>
+                  <td>10-06-2020</td>
+                  <td>AED 1,100,000</td>
+                  <td>Annie Bagni</td>
+                </tr>
+              </tbody>
+            </table>
+            <strong class="w-100 pl-10 border-bottom mb-20">Commission</strong>
+            <dl>
+                <dt>Rentals commision</dt>
+                <dd></dd>
+            </dl>
+            <dl>
+                <dt>From Landlord</dt>
+                <dd><input class="input_small text-center" style="width:30px;" id="commision_from_landlord" name="commision_from_landlord" 
+                value="{{(!empty($pricing->commision_from_landlord))? $pricing->commision_from_landlord :''}}" /> % <input class="input_small readonly" style="width:100px; background:#e3e3e3;" id="street_leaf" readonly name="street_leaf" value="" />
+                </dd>
+            </dl>
+            <?php */ ?>
+        </div>
+        <div class="gray_bg"><button id="pricing_save_btn" type="submit" class="btn color-gray go_btn">Save and continue</button> &nbsp;<button type="reset" class="btn color-gray go_btn">Cancel</button></div>
+        </form>
+    </div>
+    <div id="assignment" class="tab-pane p-10 fade @if(session()->has('tab')){{ (session()->get('tab') == 'assignment')? 'in active'  : '' }}@endif">
+        <input type="hidden" name="pro_id" id="pro_id" value="{{ Crypt::encryptString($property->id) }}" />
+        <input type="hidden" name="pro_type" id="pro_type" value="property" />
+		<input type="hidden" name="status" id="project_status2" value="{{$status}}" />
+      <div class="col-sm-12 p-0">
+          <div class="col-sm-3 pl-0 marketing_box b_box">
+              <?php /*
+              <div class="border mb-20 pb-20">
+                    <div class="col-sm-6 pt-10"><strong>Marketing</strong></div>
+                    <div class="col-sm-6 pull-right pt-10"><i class="fa fa-pencil pull-right" aria-hidden="true"></i></div>
+                    <div class="clearfix mt-20"></div>
+                    <div class="col-sm-12 pt-10 details">
+                        
+                        <button class="btn w-100 color-green pull-right open_media">DLD Permit Number 123432123</button>
+                        
+                        <strong>featured</strong>
+                        <dl><dt>By Agent</dt><dd><i style="font-size:22px" class="fa fa-star-o" aria-hidden="true"></i></dd></dl>
+                        <dl><dt>By Luxiador</dt><dd><button class="btn color-red">No</button></dd></dl>
+                        <strong>Luxiador Website</strong>
+                        <dl><dt>full Listing</dt><dd><button class="btn color-green">Yes</button></dd></dl>
+                        <dl><dt>Show Tag (price reduction..)</dt><dd><button class="btn color-green">Yes</button></dd></dl>
+                        
+                        <strong>Online Marketing</strong>
+                        <dl><dt>Social Media</dt><dd><button class="btn color-green">Yes</button></dd></dl>
+                        <dl><dt>The Journal</dt><dd><button class="btn color-green">Yes</button></dd></dl>
+                        <dl><dt>PropertyFinder</dt><dd><button class="no-btn">Yes</button><button class="btn btn-blue">Edit</button></dd></dl>
+                        <dl><dt>Dublzzle</dt><dd><button class="btn color-green">No</button></dd></dl>
+                        
+                        <strong>Offline Marketing</strong>
+                        <dl><dt>The Private Collection</dt><dd><button class="btn color-green">No</button></dd></dl>
+                        <dl><dt>The Journal</dt><dd><button class="btn color-green">Yes</button></dd></dl>
+                        <dl><dt>Private Events</dt><dd><button class="btn color-green">Yes</button></dd></dl>
+                        <dl><dt>Print Advertsing</dt><dd><button class="btn color-green">Yes</button></dd></dl>
+                        
+                    </div>
+                </div>
+              */ ?>  
+                <div class="border mb-20 pb-20 document_box">
+                    <div class="col-sm-6 pt-10"><strong>Documents</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <a style="color:#000;" id="document_edit" href="javascript:void(0)"><i class="fa fa-pencil pull-right" aria-hidden="true"></i></a>
+                        <a id="document_view" style="color:#000;display:none;" href="javascript:void(0)"><i class="fa fa-eye pull-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="clearfix mt-20"></div>
+                    <div class="col-sm-12 pt-10 details" id="view_document">
+                        <?php 
+                            $media = \App\Media::where(['module_id'=>$property->id, 'module_type'=>'document'])->get(); 
+                        ?>
+                        @foreach($media as $me)
+                        <?php
+                            if(!empty($me->title)){
+                                if($me->title == 'identify_proof'){
+                                    $title = 'Identify Proof';
+                                }elseif($me->title == 'property_proof_POA'){
+                                    $title = 'Property Proof & POA';
+                                }elseif($me->title == 'doc_company_based_in_uae'){
+                                    $title = 'Documents for company based in U.A.E';
+                                }elseif($me->title == 'doc_company_based_outside_uae'){
+                                    $title = 'Documents for company based outside U.A.E';
+                                }else{$title = 'Untitled';}
+                            }else{
+                                $title = 'Untitled';
+                            }
+                            if(!empty($me->module_sub_type)){
+                                if($me->module_sub_type == 'owners_passport'){
+                                    $sub_title = 'Owners passport';
+                                }elseif($me->module_sub_type == 'visa_page'){
+                                    $sub_title = 'visa page';
+                                }elseif($me->module_sub_type == 'emirates_id'){
+                                    $sub_title = 'Emirates ID';
+                                }elseif($me->module_sub_type == 'title_deed'){
+                                    $sub_title = 'Title Deed (completed)';
+                                }elseif($me->module_sub_type == 'pre_registration_title_deed'){
+                                    $sub_title = 'Pre-Registration Title Deed';
+                                }elseif($me->module_sub_type == 'developers_contract'){
+                                    $sub_title = 'Developers contract';
+                                }elseif($me->module_sub_type == 'noc_from-developer'){
+                                    $sub_title = 'NOC from Developer';
+                                }elseif($me->module_sub_type == 'affection_plan'){
+                                    $sub_title = 'Affection Plan';
+                                }elseif($me->module_sub_type == 'power_of_attorney'){
+                                    $sub_title = 'Power of Attorney';
+                                }elseif($me->module_sub_type == 'passport_copy_poa'){
+                                    $sub_title = 'Passport copy of POA holder POA must be in Arabic and English';
+                                }elseif($me->module_sub_type == 'floor_plan_available'){
+                                    $sub_title = 'Floor plan/floor plate/plot plan, if available';
+                                }elseif($me->module_sub_type == 'tenancy_contract'){
+                                    $sub_title = 'Tenancy Contract';
+                                }elseif($me->module_sub_type == 'additional_document_leasing'){
+                                    $sub_title = 'Additional Documents for Leasing';
+                                }elseif($me->module_sub_type == 'warranty_documents'){
+                                    $sub_title = 'Warranty documents';
+                                }elseif($me->module_sub_type == 'maintenance_agreements'){
+                                    $sub_title = 'Maintenance agreements';
+                                }elseif($me->module_sub_type == 'copy_of_trade_license'){
+                                    $sub_title = 'Copy of Trade License';
+                                }elseif($me->module_sub_type == 'passport_copy'){
+                                    $sub_title = 'Passport copy';
+                                }elseif($me->module_sub_type == 'proof_signatory_authorized_company'){
+                                    $sub_title = 'Proof that signatory is authorized to represent Company';
+                                }elseif($me->module_sub_type == 'copy_of_certificate_incorporation'){
+                                    $sub_title = 'Copy of Certificate of Incorporation';
+                                }elseif($me->module_sub_type == 'copy_of_memorandum_and_articles_association'){
+                                    $sub_title = 'Copy of Memorandum and Articles of Association';
+                                }elseif($me->module_sub_type == 'copy_of_board_resolution'){
+                                    $sub_title = 'Copy of Board Resolution';
+                                }elseif($me->module_sub_type == 'power_of_attorney_and_signatory_passport_copy'){
+                                    $sub_title = 'Power of Attorney and signatory\'s passport copy';
+                                }else{$sub_title = 'Untitled';}
+                            }else{
+                                $sub_title = 'Untitled';
+                            }
+                        
+                        ?>
+                        <dl id="media_item_{{$me->id}}">
+                            <dt class="col-sm-1 p-0">
+                                <a target="_blank" href="{{ url('/').'/public/upload/'.$me->path}}">
+                                <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                                </a>
+                            </dt>
+                            <dd class="col-sm-11 p-0">
+                                <?php 
+                                $m_title ='';
+                                $sub_title = (!empty($sub_title))? '('.$sub_title.')' : '';
+                                $m_title = $title.' '.$sub_title;
+                                $mn_title = substr($m_title, 0, 30).'..';
+                                ?>
+                                <a data-toggle="tooltip" data-placement="top" title="{{$m_title}}" class="pull-left" target="_blank" href="{{ url('/').'/public/upload/'.$me->path}}">{{$mn_title}}</a>
+                                <a class="pull-right" href="javascript:void(0)" onclick="delete_media_item({{$me->id}})"><i class="md md-delete del_icon"></i></a>
+                            </dd>
+                        </dl>
+                        @endforeach
+                    </div>
+                    <div class="col-sm-12 pt-10 details" id="edit_document" style="display:none;">
+                        {!! Form::open(array('url' => array('admin/upload_document'),'role'=>'form','enctype' => 'multipart/form-data')) !!}
+                        <input type="hidden" name="module_id" value="{{ $property->id }}" />
+                        <input type="hidden" name="module_type" value="document" />
+                    	<p class="mb-20 w-100">
+                    	    @php $doc_title = (!empty($doc->title))? $doc->title : ''; @endphp
+                    	    <select name="title" id="document_entry" placeholder="document Title" class="w-100">
+                    	        <option>Choose Document</option>
+                    	        <option value="identify_proof" {{($doc_title == 'identify_proof')? 'selected="selected"' : ''}}>Identify Proof</option>
+                    	        <option value="property_proof_POA" {{($doc_title == 'property_proof_POA')? 'selected="selected"' : ''}}>Property Proof & POA</option>
+                    	        <option value="doc_company_based_in_uae" {{($doc_title == 'doc_company_based_in_uae')? 'selected="selected"' : ''}}>Documents for company based in U.A.E</option>
+                    	        <option value="doc_company_based_outside_uae" {{($doc_title == 'doc_company_based_outside_uae')? 'selected="selected"' : ''}}>Documents for company based outside U.A.E</option>
+                    	   </select>
+                    	</p>
+                    	<p class="mb-20 w-100">
+                    		<select id="document_type_1" class="w-100 document_type" style="display:none">
+                    		    <option>Choose Document Type</option>
+                    		    <option value="owners_passport">Owners passport</option>
+                    		    <option value="visa_page">visa page </option>
+                    		    <option value="emirates_id">Emirates ID </option>
+                    		</select>
+                    		<select id="document_type_2" class="w-100 document_type" style="display:none">
+                    		    <option>Choose Document Type</option>
+                    		    <option value="title_deed">Title Deed (completed)</option>
+                    		    <option value="pre_registration_title_deed"> Pre-Registration Title Deed</option>
+                    		    <option value="developers_contract">Developers contract</option>
+                    		    <option value="noc_from-developer">NOC from Developer </option>
+                    		    <option value="affection_plan">Affection Plan</option>
+                    		    <option value="power_of_attorney">Power of Attorney </option>
+                    		    <option value="passport_copy_poa">Passport copy of POA holder POA must be in Arabic and English</option>
+                    		    <option value="floor_plan_available">Floor plan/floor plate/plot plan, if available</option>
+                    		    <option value="tenancy_contract">Tenancy Contract</option>
+                    		    <option value="additional_document_leasing">Additional Documents for Leasing</option>
+                    		    <option value="warranty_documents">Warranty documents</option>
+                    		    <option value="maintenance_agreements">Maintenance agreements</option>
+                    		</select>
+                    		<select id="document_type_3" class="w-100 document_type" style="display:none">
+                    		    <option>Choose Document Type</option>
+                    		    <option value="copy_of_trade_license">Copy of Trade License</option>
+                    		    <option value="passport_copy">Passport copy</option>
+                    		    <option value="power_of_attorney">Power of Attorney</option>
+                    		</select>
+                    		<select id="document_type_4" class="w-100 document_type" style="display:none">
+                    		    <option>Choose Document Type</option>
+                    		    <option value="proof_signatory_authorized_company">Proof that signatory is authorized to represent Company</option>
+                    		    <option value="copy_of_certificate_incorporation">Copy of Certificate of Incorporation</option>
+                    		    <option value="copy_of_memorandum_and_articles_association">Copy of Memorandum and Articles of Association</option>
+                    		    <option value="copy_of_board_resolution">Copy of Board Resolution</option>
+                    		    <option value="power_of_attorney_and_signatory_passport_copy">Power of Attorney and signatory's passport copy</option>
+                    		</select>
+                    		<input type="hidden" name="document_type" id="document_type" value="" />
+                    	</p>
+                    	<p class="w-100">
+                    	    <input type="file" placeholder="Upload Document" value="{{(!empty($doc->path))? $doc->path : ''}}" name="file" class="w-100" />
+                    	</p>
+                    	<div class="clearfix"></div>
+                        <div class="gray_bg"><button type="submit" class="btn color-gray go_btn">Save and continue</button> &nbsp;<button type="reset" class="btn color-gray go_btn">Cancel</button></div>
+                        <div class="clearfix"></div>
+                        </form>
+                    </div>
+            </div>
+        </div>
+          <div class="col-sm-6 pl-0">
+                <div class="border col-sm-12 pt-10 pb-10">
+                    <div class="col-sm-1 p-0"><img class="img-responsive img-circle" src="https://www.luxiador.com/public/upload/no-image.png" style="height: 40px;"></div>
+                    <div class="col-sm-11 pr-0">
+                        <textarea name="comment" class="w-100 no-design" id="comment_content" placeholder="What's happening?"></textarea>
+                        <button id="post_comments" class="btn btn-outline-secondary pull-right blue_btn">Post Comments</button>
+                    </div>
+                </div>
+                
+                <div id="comment_msg_contaion"></div>
+                
+                <div class="border col-sm-12 p-0 mt-20">
+                    <div class="panel-group" id="accordion_comments" role="tablist" aria-multiselectable="false">
+                        <?php
+                        $comments = \App\Comments::where('p_id', $property->id)->get();
+                        foreach($comments as $c){ 
+                            $cu = \App\User::where('id', $c->send_by)->first();
+                            $u_img =(!empty($cu->image_icon))? 'public/upload/members/'.$cu->image_icon.'-s.jpg' : 'public/upload/no-image.png';
+                        ?>
+                        <div class="panel panel-default">
+                          <div class="panel-heading" role="tab" id="heading_{{$c->id}}">
+                             <h5 class="panel-title">
+                                 <img class="img-responsive img-circle pull-left u_pic" src="{{url('/').'/'.$u_img}}" />
+                                 <a href="javascript:void(0)" class="disc_user">{{$cu->full_name}}</a><span> . {{date("M d", strtotime($cu->send_date))}}</span>
+                                <a role="button" data-toggle="collapse" class="accordion-plus-toggle pull-right mb-20 collapsed pannel_arrow" data-parent="#accordion7401210" href="#collapse_{{$c->id}}" aria-expanded="false" aria-controls="collapse_{{$c->id}}"><i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                             <p class="u_ac">{{$cu->full_name}} has commented.</p>
+                             </h5>
+                          </div>
+                          <div id="collapse_{{$c->id}}" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading_{{$c->id}}">
+                             <div class="panel-body">{{$c->comment}}</div>
+                          </div>
+                        </div>
+                       <?php } ?>
+                    </div>
+                </div>
+          </div>
+          <div class="col-sm-3 listing-agent">
+              <div class="border mb-20 pb-20">
+                    <div class="col-sm-6 pt-10"><strong>Listing Agent</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <a style="color:#000;" id="listing_agent_edit" href="javascript:void(0)"><i class="fa fa-pencil pull-right" aria-hidden="true"></i></a>
+	                    <a id="listing_agent_view" style="color:#000;display:none;" href="javascript:void(0)"><i class="fa fa-eye pull-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="clearfix"></div>
+					<?php
+						$l_id_agents= array();
+						$l_agent_ids = (!empty($property->listing_agent_id))? $property->listing_agent_id : '';
+
+						if(strpos($l_agent_ids, ',') !== false){
+							$l_id_agents = explode(",",$l_agent_ids);
+						}else{
+						   $l_id_agents[] = $l_agent_ids; 
+						}
+					?>
+                    <div class="col-sm-12 pt-10 details" id="view_listing_agent">
+                        <?php 
+						foreach($l_id_agents as $lia){
+                            $agent= getUserInfo($lia); 
+                            if(!empty($agent->image_icon)){ $agent_img = 'members/'.$agent->image_icon.'-s.webp'; }else{ $agent_img = 'no-image.png'; } 
+							$email = (!empty($agent->email))? $agent->email : '';
+					   ?>
+                        <a target="_blank" href="{{url('/user/'.$email)}}" class="btn bt-with-img"><img class="img-responsive img-circle small-pick pull-left" src="{{ url('/')}}/public/upload/{{$agent_img}}" /> <span class="p-10">{{(!empty($agent->full_name))? $agent->full_name : ''}}</span> <i class="fa fa-link" aria-hidden="true"></i></a>
+                        <?php } ?>
+						<div class="clearfix mt-20"></div>
+						<!--
+                        <strong>Identifying channel</strong>
+                        <p class="mb-5">{{$property->identifying_channel}}</p>
+                        <strong>Marketing channel</strong>
+                        <p class="mb-5">{{$property->marketing_channel}}</p>
+                        <strong>Contact channel</strong>
+                        <p class="mb-5">{{$property->contact_channel}}</p>
+						-->
+                    </div>
+                    <div class="col-sm-12 pt-10 details" id="edit_listing_agent" style="display:none;">
+                        {!! Form::open(array('role'=>'form','enctype' => 'multipart/form-data')) !!}
+							<p class="mb-5">
+								<select name="listing_agent_id[]" class="mb-20 w-100 record-count" record-count="{{(!empty($property->listing_agent_id))? 1 : 0}}" multiple>
+									<option>Select Agent</option>
+									@foreach($agents as $agent)
+										<option value="{{$agent->id}}" <?php if (in_array($agent->id, $l_id_agents)){ echo 'selected';}else{ echo '';} ?>>{{$agent->full_name}}</option>
+									@endforeach
+								</select>
+							</p>
+							<!--
+							<p class="mb-20 w-100">
+								<input type="text" placeholder="Identifying Channel" value="{{$property->identifying_channel}}" name="identifying_channel" class="w-100 record-count" record-count="{{(!empty($property->identifying_channel))? 1 : 0}}" />
+							</p>
+							<p class="mb_20 w-100">
+								<input type="text" placeholder="Marketing Channel" value="{{$property->marketing_channel}}" name="marketing_channel" class="w-100 record-count" record-count="{{(!empty($property->identifying_channel))? 1 : 0}}" />
+							</p>
+							<p class="mb-20 w-100">
+								<input type="text" placeholder="Contact Channel" value="{{$property->contact_channel}}" name="contact_channel" class="w-100 record-count" record-count="{{(!empty($property->contact_channel))? 1 : 0}}" />
+							</p>
+							-->
+							<div class="clearfix"></div>
+							<div class="gray_bg"><button type="submit" name="assignment_submit" class="btn color-gray go_btn">Save and continue</button> &nbsp;<button type="reset" class="btn color-gray go_btn">Cancel</button></div>
+							<div class="clearfix"></div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="border mb-20 pb-20">
+                    <div class="col-sm-6 pt-10"><strong>Contact</strong></div>
+                    <div class="col-sm-6 pull-right pt-10">
+                        <a style="color:#000;" id="listing_owner_edit" href="javascript:void(0)"><i class="fa fa-pencil pull-right" aria-hidden="true"></i></a>
+                        <a id="listing_owner_view" style="color:#000;display:none;" href="javascript:void(0)"><i class="fa fa-eye pull-right" aria-hidden="true"></i></a>
+                    </div>
+                    <div class="clearfix"></div>
+                    <div class="col-sm-12 pt-10 details" id="view_listing_owner">
+						<?php
+							$owner_ids = (!empty($property->owner_id))? $property->owner_id : '';
+							$ownerids = array();
+							if (strpos($owner_ids, ',') !== false) {
+								$ownerids = explode(",",$owner_ids);
+							}else{
+							   $ownerids[] = $owner_ids; 
+							}
+							$wcontacts = \App\ContactUs::whereIn('id', $ownerids)->get(); 
+							foreach($wcontacts as $wcontact){
+								$owner_img = 'no-image.png';
+						?>
+								<a target="_blank" href="{{url('/admin/contact/edit/'.$wcontact->id)}}" class="btn bt-with-img">
+									<img class="img-responsive img-circle small-pick pull-left" src="{{ url('/')}}/public/upload/{{$owner_img}}" /> 
+									<span class="p-10">{{(!empty($wcontact->name))? $wcontact->name : ''}}</span> 
+									<i class="fa fa-link" aria-hidden="true"></i>
+								</a>
+								<div class="clearfix mt-20"></div>
+							<?php } ?>
+						<?php
+							$dev_ids = (!empty($property->owner_developer_id))? $property->owner_developer_id : '';
+							$devids = array();
+							if (strpos($dev_ids, ',') !== false) {
+								$devids = explode(",",$dev_ids);
+							}else{
+							   $devids[] = $dev_ids; 
+							}
+							$devcontacts = \App\Internationaldevelopers::whereIn('id', $devids)->get(); 
+							foreach($devcontacts as $devcontact){
+								if(!empty($devcontact->image)){
+									$owner_img = $devcontact->image.'.jpg';
+								}else{
+									$owner_img = 'no-image.png';
+								}
+						?>
+								<a target="_blank" href="{{url('/developers/'.$devcontact->seo_slug)}}" class="btn bt-with-img">
+									<img class="img-responsive img-circle small-pick pull-left" src="{{ url('/')}}/public/upload/developers/{{$owner_img}}" /> 
+									<span class="p-10">{{(!empty($devcontact->name))? $devcontact->name : ''}}</span> 
+									<i class="fa fa-link" aria-hidden="true"></i>
+								</a>
+								<div class="clearfix mt-20"></div>
+							<?php } ?>	
+						@if(!empty($property->owner_agreement))
+                        <strong>Agreement</strong>
+                        <p class="mb-5">{{$property->owner_agreement}}</p>
+						@endif
+						@if(!empty($property->owner_commision))
+                        <strong>Commision</strong>
+                        <p class="mb-5">{{$property->owner_commision}}</p>
+						@endif
+						@if(!empty($property->owner_creation_date))
+                        <strong>Creation Date</strong>
+                        <p class="mb-5">{{$property->owner_creation_date}}</p>
+						@endif
+						@if(!empty($property->owner_listing_date))
+                        <strong>Listing Date</strong>
+                        <p class="mb-5">{{$property->owner_listing_date}}</p>
+						@endif
+                    </div>
+                    <div class="col-sm-12 pt-10 details" id="edit_listing_owner" style="display:none;">
+                        {!! Form::open(array('role'=>'form','enctype' => 'multipart/form-data')) !!}
+                        <p class="mb-5 w-100">
+                        	<select name="owner_id[]" id="add_contact" multiple class="mb-20 w-100 record-count" record-count="{{(!empty($property->owner_id))? 1 : 0}}">
+                        	    <option {{(!empty($wcontact->name))? 'selected' : ''}}>{{(!empty($wcontact->name))? $wcontact->name : 'Select Contact'}}</option>
+                        	</select>
+                    	</p>
+						<p class="mb-5 w-100">
+						<strong>Developer</strong>
+                        	<select name="owner_developer_id" id="add_developer" class="mb-20 w-100 record-count" record-count="{{(!empty($property->owner_developer_id))? 1 : 0}}">
+                        	    <option>{{(!empty($devcontact->name))? $devcontact->name : 'Select Developer'}}</option>
+                        	</select>
+                    	</p>
+                    	<p class="mb-20 w-100">
+                    	    <input type="text" placeholder="Contact Agreement" value="{{$property->owner_agreement}}" name="owner_agreement" class="w-100 record-count" record-count="{{(!empty($property->owner_agreement))? 1 : 0}}" />
+                    	</p>
+                    	<p class="mb_20 w-100">
+                    	    <input type="text" placeholder="Contact Commision" value="{{$property->owner_commision}}" name="owner_commision" class="w-100 record-count" record-count="{{(!empty($property->owner_commision))? 1 : 0}}" />
+                    	</p>
+                    	<p class="mb-20 w-100">
+                    	    <input type="date" placeholder="Contact Creation Date" value="{{$property->owner_creation_date}}" name="owner_creation_date" class="w-100 record-count" record-count="{{(!empty($property->owner_creation_date))? 1 : 0}}" />
+                    	</p>
+                    	<p class="mb-20 w-100">
+                    	    <input type="date" placeholder="Contact Listing Date" value="{{$property->owner_listing_date}}" name="owner_listing_date" class="w-100 record-count" record-count="{{(!empty($property->owner_listing_date))? 1 : 0}}" />
+                    	</p>
+                    	<div class="clearfix"></div>
+                        <div class="gray_bg"><button type="submit" name="add_contact" class="btn color-gray go_btn">Save and continue</button> &nbsp;<button type="reset" class="btn color-gray go_btn">Cancel</button></div>
+                        <div class="clearfix"></div>
+                        </form>
+                    </div>
+                </div>
+                
+          </div>
+      </div>
+    </div>
+    <div id="locations" class="tab-pane fade @if(session()->has('tab')){{ (session()->get('tab') == 'locations')? 'in active'  : '' }}@endif">
+        {!! Form::open(array('url' => array('admin/properties/locations'),'role'=>'form','enctype' => 'multipart/form-data')) !!}
+            <input type="hidden" name="id" value="{{ Crypt::encryptString($property->id) }}" />
+            <input type="hidden" name="type" value="property" />
+			<input type="hidden" name="status" id="project_status3" value="{{$status}}" />
+            <!--<div class="gray_bg"><span>Copy information from another Listing</span><input type="text" placeholder="Introduce the Listing ID" class="input_small" /><button class="btn color-gray go_btn">Go</button></div>-->
+            <div class="t_box">
+                <strong class="w-100 p-10">Select Operation, Property type and Location</strong>
+                <dl class="record-count" record-count="{{(!empty($location->available_from))? 1 : 0}}">
+                    <dt>Available from</dt>
+                    <dd><input type="date" class="input_small" name="available_from" value="{{(!empty($location->available_from))? $location->available_from : old('available_from')}}" />
+                    </dd>
+                </dl>
+                <strong class="w-100 pl-10 border-bottom mb-20">Address</strong>
+                <dl>
+                    <dt>Select Address for Latitude/Longitude</dt>
+                    <dd>
+                        <input type="text" class="input_small record-count" record-count="{{(!empty($location->ownPlaces))? 1 : 0}}" id="ownPlaces" placeholder="Enter address.." name="ownPlaces" value="{{(!empty($location->ownPlaces))? $location->ownPlaces : old('ownPlaces')}}" />
+                        <strong>&nbsp;&nbsp;&nbsp;</strong>&nbsp;<span>Latitude</span>
+                        <input type="text" class="input_small readonly" name="latitude" readonly id="latitude" value="{{(!empty($location->latitude))? $location->latitude : old('latitude')}}" />
+                        <span>Longitude</span>
+                        <input type="text" class="input_small readonly" name="longitude" readonly id="longitude" value="{{(!empty($location->longitude))? $location->longitude : old('longitude')}}" />
+                    </dd>
+                </dl>
+                <dl style="display:none;">
+                    <dt>Street/Leaf</dt>
+                    <dd><input type="text" class="input_small record-count" record-count="{{(!empty($location->address))? 1 : 0}}" name="address" value="{{(!empty($location->address))? $location->address : old('address')}}" />
+                    </dd>
+                </dl>
+                <dl style="display:none;">
+                    <dt>Floor number</dt>
+                    <dd><input type="text" class="input_small record-count" record-count="{{(!empty($location->floor_number))? 1 : 0}}" name="floor_number" value="{{(!empty($location->floor_number))? $location->floor_number: old('floor_number')}}" />
+                    </dd>
+                </dl>
+                <strong class="w-100 pl-10 border-bottom">Lifestyle</strong>
+                <strong class="w-100 p-10">Select lifestyle(s)</strong>
+                <?php
+                    $ls_ids = (!empty($location->lifestyle_id))? $location->lifestyle_id : '';
+                    $life_styles = array();
+                    if (strpos($ls_ids, ',') !== false) {
+                        $life_styles = explode(",",$ls_ids);
+                    }else{
+                       $life_styles[] = $ls_ids; 
+                    }
+                ?>
+                @foreach($lifestyles as $lifestyle)
+                <dl class="record-count" record-count="{{(!empty($location->lifestyle_id))? 1 : 0}}">
+                    <dt>{{$lifestyle->name}}</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if (in_array($lifestyle->id, $life_styles)){ echo 'active';}else{ echo ''; } ?>">
+                            <input type="radio" name="lifestyle_id[{{$lifestyle->id}}]" value="{{$lifestyle->id}}" class="toggle_click_blue" <?php if (in_array($lifestyle->id, $life_styles)){ echo 'checked';}else{ echo ''; } ?>> Yes
+                          </label>
+                          <label class="btn no-color <?php if (!in_array($lifestyle->id, $life_styles)){ echo 'active';}else{ echo ''; } ?>">
+                            <input type="radio" class="toggle_click_red" id="option3" <?php if (!in_array($lifestyle->id, $life_styles)){ echo 'checked';}else{ echo ''; } ?>> No
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                @endforeach
+                <strong class="w-100 pl-10 border-bottom">Unit Type</strong>
+                <strong class="w-100 p-10">End users</strong>
+                <dl  class="record-count" record-count="{{(!empty($location->apartment))? 1 : 0}}">
+                    <dt>Apartment</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                            <?php
+                            function compair_check($column, $string){
+                                $apartment = (!empty($column))? $column : '';
+                                if (strpos($apartment, ',') !== false) {
+                                    $arr = explode(",",$apartment);
+                                    if (in_array($string, $arr)){
+                                        echo 'checked="checked"';
+                                    }else{
+                                        echo '';
+                                    }
+                                }else{
+                                   if($apartment == $string){
+                                       echo 'checked="checked"';
+                                   }else{
+                                       echo '';
+                                   } 
+                                }
+                            }
+                            function m_active($column, $string){
+                                $apartment = (!empty($column))? $column : '';
+                                if (strpos($apartment, ',') !== false) {
+                                    $arr = explode(",",$apartment);
+                                    if (in_array($string, $arr)){
+                                        echo 'active';
+                                    }else{
+                                        echo '';
+                                    }
+                                }else{
+                                   if($apartment == $string){
+                                       echo 'active';
+                                   }else{
+                                       echo '';
+                                   } 
+                                }
+                            }
+                            ?>
+                          <!--<label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Studio'); } ?>">
+                            <input type="checkbox" name="apartment" value="Studio" class="toggle_click_blue" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Studio'); } ?>> Studio
+                          </label>-->
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Simplex'); } ?>">
+                            <input type="checkbox" name="apartment" value="Simplex" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Simplex'); } ?>> Simplex
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Apartment'); } ?>">
+                            <input type="checkbox" name="apartment" value="Apartment" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Apartment'); } ?>> Apartment
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){  m_active($location->apartment, 'Penthouse'); } ?>">
+                            <input type="checkbox" name="apartment" value="Penthouse" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Penthouse'); } ?>> Penthouse
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Duplex'); } ?>">
+                            <input type="checkbox" name="apartment" value="Duplex" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Duplex'); } ?>> Duplex
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Serviced Apartments'); } ?>">
+                            <input type="checkbox" name="apartment" value="Serviced Apartments" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Serviced Apartments'); } ?>> Serviced Apartments
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Multi-unit'); } ?>">
+                            <input type="checkbox" name="apartment" value="Multi-unit" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Multi-unit'); } ?>> Multi-unit
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Lofts'); } ?>">
+                            <input type="checkbox" name="apartment" value="Lofts" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Lofts'); } ?>> Lofts
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Triplex'); } ?>">
+                            <input type="checkbox" name="apartment" value="Triplex" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Triplex'); } ?>> Triplex
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Bulk units'); } ?>">
+                            <input type="checkbox" name="apartment" value="Bulk units" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Bulk units'); } ?>> Bulk units
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Full Floor'); } ?>">
+                            <input type="checkbox" name="apartment" value="Full Floor" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Full Floor'); } ?>> Full Floor
+                          </label>
+                          <label class="btn <?php if(!empty($location->apartment)){ m_active($location->apartment, 'Half Floor'); } ?>">
+                            <input type="checkbox" name="apartment" value="Half Floor" class="toggle_click_red" <?php if(!empty($location->apartment)){ compair_check($location->apartment, 'Half Floor'); } ?>> Half Floor
+                          </label>
+                        </div>
+                        
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Villa</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->villa)){ m_active($location->villa, 'Villas'); } ?>">
+                            <input type="checkbox" name="villa" value="Villas" class="toggle_click_blue" <?php if(!empty($location->villa)){ compair_check($location->villa, 'Villas'); } ?>> Villa
+                          </label>
+                          <label class="btn <?php if(!empty($location->villa)){ m_active($location->villa, 'Semi-detached Townhouse'); } ?>">
+                            <input type="checkbox" name="villa" value="Semi-detached Townhouse" class="toggle_click_red" <?php if(!empty($location->villa)){ compair_check($location->villa, 'Semi-detached Townhouse'); } ?>> Semi-detached Townhouse
+                          </label>
+                          <label class="btn <?php if(!empty($location->villa)){ m_active($location->villa, 'Attached Townhouse'); } ?>">
+                            <input type="checkbox" name="villa" value="Attached Townhouse" class="toggle_click_red" <?php if(!empty($location->villa)){ compair_check($location->villa, 'Attached Townhouse'); } ?>> Attached Townhouse
+                          </label>
+                          <label class="btn <?php if(!empty($location->villa)){ m_active($location->villa, 'Serviced Villa'); } ?>">
+                            <input type="checkbox" name="villa" value="Serviced Villa" class="toggle_click_red" <?php if(!empty($location->villa)){ compair_check($location->villa, 'Serviced Villa'); } ?>> Serviced Villa
+                          </label>
+                          <label class="btn <?php if(!empty($location->villa)){ m_active($location->villa, 'Bungalow'); } ?>">
+                            <input type="checkbox" name="villa" value="Bungalow" class="toggle_click_red" <?php if(!empty($location->villa)){ compair_check($location->villa, 'Bungalow'); } ?>>Bungalow
+                          </label>
+                          <label class="btn <?php if(!empty($location->villa)){ m_active($location->villa, 'Townhouses'); } ?>">
+                            <input type="checkbox" name="villa" value="Townhouses" class="toggle_click_red" <?php if(!empty($location->villa)){ compair_check($location->villa, 'Townhouses'); } ?>>Townhouse
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Commercial</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->user_commercial)){ m_active($location->user_commercial, 'Retail'); } ?>">
+                            <input type="checkbox" name="user_commercial" value="Retail" class="toggle_click_blue" <?php if(!empty($location->user_commercial)){ compair_check($location->user_commercial, 'Retail'); } ?>> Retail
+                          </label>
+                          <label class="btn <?php if(!empty($location->user_commercial)){ m_active($location->user_commercial, 'Office'); } ?>">
+                            <input type="checkbox" name="user_commercial" value="Office" class="toggle_click_red" <?php if(!empty($location->user_commercial)){ compair_check($location->user_commercial, 'Office'); } ?>>Office
+                          </label>
+                          <label class="btn <?php if(!empty($location->user_commercial)){ m_active($location->user_commercial, 'Factory'); } ?>">
+                            <input type="checkbox" name="user_commercial" value="Factory" class="toggle_click_red" <?php if(!empty($location->user_commercial)){ compair_check($location->user_commercial, 'Factory'); } ?>>Factory
+                          </label>
+                          <label class="btn <?php if(!empty($location->user_commercial)){ m_active($location->user_commercial, 'Restaurants'); } ?>">
+                            <input type="checkbox" name="user_commercial" value="Restaurants" class="toggle_click_red" <?php if(!empty($location->user_commercial)){ compair_check($location->user_commercial, 'Restaurants'); } ?>>Restaurants
+                          </label>
+                          <label class="btn <?php if(!empty($location->user_commercial)){ m_active($location->user_commercial, 'Shop'); } ?>">
+                            <input type="checkbox" name="user_commercial" value="Shop" class="toggle_click_red" <?php if(!empty($location->user_commercial)){ compair_check($location->user_commercial, 'Shop'); } ?>>Shop
+                          </label>
+                          <label class="btn <?php if(!empty($location->user_commercial)){ m_active($location->user_commercial, 'Showrooms'); } ?>">
+                            <input type="checkbox" name="user_commercial" value="Showrooms" class="toggle_click_red" <?php if(!empty($location->user_commercial)){ compair_check($location->user_commercial, 'Showrooms'); } ?>>Showroom
+                          </label>
+                          
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Land</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->land)){ m_active($location->land, 'Plots'); } ?>">
+                            <input type="checkbox" name="land" value="Plots" class="toggle_click_blue" <?php if(!empty($location->land)){ compair_check($location->land, 'Plots'); } ?>> Plot
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                <strong class="w-100 p-10">Commercial</strong>
+                <dl>
+                    <dt>Residential</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->residential)){ m_active($location->residential, 'Residential'); } ?>">
+                            <input type="checkbox" name="residential" value="Residential" class="toggle_click_blue" <?php if(!empty($location->residential)){ compair_check($location->residential, 'Residential'); } ?>> Residential
+                          </label>
+                          <label class="btn <?php if(!empty($location->residential)){ m_active($location->residential, 'Residential Building'); } ?>">
+                            <input type="checkbox" name="residential" value="Residential Building" class="toggle_click_blue" <?php if(!empty($location->residential)){ compair_check($location->residential, 'Residential Building'); } ?>> Residential Building
+                          </label>
+                          <label class="btn <?php if(!empty($location->residential)){ m_active($location->residential, 'Commercial Building'); } ?>">
+                            <input type="checkbox" name="residential" value="Commercial Building" class="toggle_click_blue" <?php if(!empty($location->residential)){ compair_check($location->residential, 'Commercial Building'); } ?>> Commercial Building
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Commercial</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->commercial)){ m_active($location->commercial, 'Offices'); } ?>">
+                            <input type="checkbox" name="commercial" value="Offices" class="toggle_click_blue" <?php if(!empty($location->commercial)){ compair_check($location->commercial, 'Offices'); } ?>> Offices
+                          </label>
+                          <label class="btn <?php if(!empty($location->commercial)){ m_active($location->commercial, 'Car Park'); } ?>">
+                            <input type="checkbox" name="commercial" value="Car Park" class="toggle_click_blue" <?php if(!empty($location->commercial)){ compair_check($location->commercial, 'Car Park'); } ?>> Car Park
+                          </label>
+                          <label class="btn <?php if(!empty($location->commercial)){ m_active($location->commercial, 'Retail'); } ?>">
+                            <input type="checkbox" name="commercial" value="Retail" class="toggle_click_blue" <?php if(!empty($location->commercial)){ compair_check($location->commercial, 'Retail'); } ?>> Retail
+                          </label>
+                          <label class="btn <?php if(!empty($location->commercial)){ m_active($location->commercial, 'Hotel Apartment'); } ?>">
+                            <input type="checkbox" name="commercial" value="Hotel Apartment" class="toggle_click_blue" <?php if(!empty($location->commercial)){ compair_check($location->commercial, 'Hotel Apartment'); } ?>> Hotel Apartment
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Healthcare</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->healthcare)){ m_active($location->healthcare, 'Hospitals'); } ?>">
+                            <input type="checkbox" name="healthcare" value="Hospitals" class="toggle_click_blue" <?php if(!empty($location->healthcare)){ compair_check($location->healthcare, 'Hospitals'); } ?>> Hospital
+                          </label>
+                          <label class="btn <?php if(!empty($location->healthcare)){ m_active($location->healthcare, 'Clinics'); } ?>">
+                            <input type="checkbox" name="healthcare" value="Clinics" class="toggle_click_blue" <?php if(!empty($location->healthcare)){ compair_check($location->healthcare, 'Clinics'); } ?>> Clinic
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Educational</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->educational)){ m_active($location->educational, 'School'); } ?>">
+                            <input type="checkbox" name="educational" value="School" class="toggle_click_blue" <?php if(!empty($location->educational)){ compair_check($location->educational, 'School'); } ?>> School
+                          </label>
+                          <label class="btn <?php if(!empty($location->educational)){ m_active($location->educational, 'Nursery'); } ?>">
+                            <input type="checkbox" name="educational" value="Nursery" class="toggle_click_blue" <?php if(!empty($location->educational)){ compair_check($location->educational, 'Nursery'); } ?>> Nursery
+                          </label>
+                          <label class="btn <?php if(!empty($location->educational)){ m_active($location->educational, 'University'); } ?>">
+                            <input type="checkbox" name="educational" value="University" class="toggle_click_blue" <?php if(!empty($location->educational)){ compair_check($location->educational, 'University'); } ?>> University
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Hotel & Leisure</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->hotel_leisure)){ m_active($location->hotel_leisure, 'Hotel'); } ?>">
+                            <input type="checkbox" name="hotel_leisure" value="Hotel" class="toggle_click_blue" <?php if(!empty($location->hotel_leisure)){ compair_check($location->hotel_leisure, 'Hotel'); } ?>> Hotel
+                          </label>
+                          <label class="btn <?php if(!empty($location->hotel_leisure)){ m_active($location->hotel_leisure, 'Cinema'); } ?>">
+                            <input type="checkbox" name="hotel_leisure" value="Cinema" class="toggle_click_blue" <?php if(!empty($location->hotel_leisure)){ compair_check($location->hotel_leisure, 'Cinema'); } ?>> Cinema
+                          </label>
+                          <label class="btn <?php if(!empty($location->hotel_leisure)){ m_active($location->hotel_leisure, 'Restaurants'); } ?>">
+                            <input type="checkbox" name="hotel_leisure" value="Restaurants" class="toggle_click_blue" <?php if(!empty($location->hotel_leisure)){ compair_check($location->hotel_leisure, 'Restaurants'); } ?>> Restaurants
+                          </label>
+                          <label class="btn <?php if(!empty($location->hotel_leisure)){ m_active($location->hotel_leisure, 'Amusement Parks'); } ?>">
+                            <input type="checkbox" name="hotel_leisure" value="Amusement Parks" class="toggle_click_blue" <?php if(!empty($location->hotel_leisure)){ compair_check($location->hotel_leisure, 'Amusement Parks'); } ?>> Amusement Parks
+                          </label>
+                        </div>
+                        
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Industrial</dt>
+                    <dd>
+                    <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                      <label class="btn <?php if(!empty($location->industrial)){ m_active($location->industrial, 'Factory'); } ?>">
+                        <input type="checkbox" name="industrial" value="Factory" class="toggle_click_blue" <?php if(!empty($location->industrial)){ compair_check($location->industrial, 'Factory'); } ?>> Factory
+                      </label>
+                      <label class="btn <?php if(!empty($location->industrial)){ m_active($location->industrial, 'Warehouse'); } ?>">
+                        <input type="checkbox" name="industrial" value="Warehouse" class="toggle_click_blue" <?php if(!empty($location->industrial)){ compair_check($location->industrial, 'Warehouse'); } ?>> Warehouse
+                      </label>
+                    </div>
+                    </dd>
+                </dl>
+                <dl>
+                    <dt>Alternative Investment</dt>
+                    <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                          <label class="btn <?php if(!empty($location->alternative_investment)){ m_active($location->alternative_investment, 'Alternative Investment'); } ?>">
+                            <input type="checkbox" name="alternative_investment" value="Alternative Investment" class="toggle_click_blue" <?php if(!empty($location->alternative_investment)){ compair_check($location->alternative_investment, 'Alternative Investment'); } ?>> Alternative Investment
+                          </label>
+                        </div>
+                    </dd>
+                </dl>
+                <div class="gray_bg">
+				@if(iupcheck('publish', 'property') == 1)
+				<button class="btn color-gray go_btn">Save and continue</button> 
+				@endif
+				&nbsp;<button class="btn color-gray go_btn">Cancel</button></div>
+    </div>
+        </form>
+        </div>
+    <div id="facilities" class="tab-pane w-100 fade @if(session()->has('tab')){{ (session()->get('tab') == 'facilities')? 'in active'  : '' }}@endif">
+        {!! Form::open(array('url' => array('admin/properties/facilities'),'role'=>'form','enctype' => 'multipart/form-data')) !!}
+        <input type="hidden" name="id" value="{{ Crypt::encryptString($property->id) }}" />
+        <input type="hidden" name="type" value="property" />
+		<input type="hidden" name="status" id="project_status4" value="{{$status}}" />
+        <strong class="w-100 p-10">Select Additional Rooms & Facilities </strong>
+        <?php
+        function button_check($name,$value,$compaire, $btn_label, $open_close=null){
+            $style ='';
+            if($value == $compaire){ $active= 'active';}else{$active='';}
+            if($value == $compaire){ $selected= 'checked="checked"';}else{$selected = '';}
+            if($open_close =='o' || $open_close ==  'oc'){ $open = '<div class="btn-group btn-group-toggle" data-toggle="buttons">';}else{$open = '';}
+            if($open_close =='c' || $open_close ==  'oc'){$close = '</div>'; $style ='style="border-right:1px solid #bdbdbd;"'; }else{$close = '';}
+            
+            echo $open.'<label class="btn '.$active.'" '.$style.'><input type="checkbox" name="'.$name.'" value="'.$value.'" class="toggle_click_blue" '.$selected.'>'.$btn_label.'</label>'.$close;  
+        }
+        function button_radio($label,$name,$compaire,$plain=null){
+            if($compaire == 'yes'){ $active_yes= 'active';$selected_yes= 'checked="checked"';}else{$active_yes='';$selected_yes = '';}
+            if($compaire == 'no'){ $active_no= 'active';$selected_no= 'checked="checked"';}else{$active_no='';$selected_no = '';}
+            $html = '';
+            if($plain != 'plain'){ $html .= '<dl><dt>'.$label.'</dt><dd>'; }
+            $html .='<div class="btn-group btn-group-toggle" data-toggle="buttons">
+            <label class="btn '.$active_yes.'"><input type="radio" name="'.$name.'" value="yes" class="toggle_click_blue" '.$selected_yes.'>Yes</label>
+            <label class="btn '.$active_no.'"><input type="radio" name="'.$name.'" value="no" class="toggle_click_blue" '.$selected_no.'>No</label>
+            </div>'; 
+            if($plain != 'plain'){ $html .= '</dd></dl>'; }
+            echo $html;
+        }
+        ?>
+        <div class="mt-20 w-100 t_box faci_box">
+            <strong class="w-100 pl-10 border-bottom mb-20">Other Rooms</strong>    
+            <dl>
+                <dt>Kitchen</dt>
+                <dd>
+                    @php button_check('kitchen_open_plan','yes',(!empty($fac->kitchen_open_plan))? $fac->kitchen_open_plan : '','Open Plan','o'); @endphp
+                    @php button_check('kitchen_closed','yes',(!empty($fac->kitchen_closed))? $fac->kitchen_closed : '','Closed','c'); @endphp
+                </dd>
+            </dl>
+            @php button_radio('Back Kitchen','back_kitchen',(!empty($fac->back_kitchen))? $fac->back_kitchen: ''); @endphp
+            @php button_radio('Dry pantry','dry_pantry',(!empty($fac->dry_pantry))? $fac->dry_pantry : ''); @endphp
+            
+            <dl>
+                <dt>Maid's Quarters</dt>
+                <dd>
+                    @php button_radio('','maid_quarters',(!empty($fac->maid_quarters))? $fac->maid_quarters : '', 'plain'); @endphp
+                    <label class="radio-inline">
+                      <select name="maid_quarters_qty">
+                          @for($q=1;$q<=20;$q++)
+                            <option value="{{$q}}" <?php if(!empty($fac->maid_quarters_qty)){ echo ($fac->maid_quarters_qty == $q) ? 'selected="selected"' : ''; } ?>>{{$q}}</option>
+                          @endfor
+                      </select>
+                    </label>
+                </dd>
+            </dl>
+            @php button_radio('Driver\'s quarters','driver_quarters',(!empty($fac->driver_quarters))? $fac->driver_quarters : ''); @endphp
+            
+            <dl>
+                <dt>Storage Room</dt>
+                <dd>
+                    @php button_radio('','storage_room',(!empty($fac->storage_room))? $fac->storage_room : '', 'plain'); @endphp
+                    <label class="radio-inline">
+                      <select name="storage_room_qty">
+                          @for($q=1;$q<=20;$q++)
+                            <option value="{{$q}}" <?php if(!empty($fac->storage_room_qty)){ echo ($fac->storage_room_qty == $q) ? 'selected="selected"' : ''; } ?>>{{$q}}</option>
+                          @endfor
+                      </select>
+                    </label>
+                </dd>
+            </dl>
+            @php button_radio('Laundry Room','laundry_room',(!empty($fac->laundry_room))? $fac->laundry_room : ''); @endphp
+            
+            <dl>
+                <dt>Study Room</dt>
+                <dd>
+                    @php button_radio('','study_room',(!empty($fac->study_room))? $fac->study_room : '', 'plain'); @endphp
+                    <label class="radio-inline">
+                      <select name="study_room_qty">
+                          @for($q=1;$q<=20;$q++)
+                            <option value="{{$q}}" <?php if(!empty($fac->study_room_qty)){ echo ($fac->study_room_qty == $q) ? 'selected="selected"' : ''; } ?>>{{$q}}</option>
+                          @endfor
+                      </select>
+                    </label>
+                </dd>
+            </dl>
+            @php button_radio('Games Room','games_room',(!empty($fac->games_room))? $fac->games_room : ''); @endphp
+            @php button_radio('Library','library',(!empty($fac->library))? $fac->library :''); @endphp
+            @php button_radio('Cinema Room','cinema_room',(!empty($fac->cinema_room))? $fac->cinema_room :''); @endphp
+            @php button_radio('Landing Area','landing_area',(!empty($fac->landing_area))? $fac->landing_area : ''); @endphp
+            @php button_radio('Wine Cellar','wine_cellar',(!empty($fac->wine_cellar))? $fac->wine_cellar :''); @endphp
+            @php button_radio('Terraces','terraces',(!empty($fac->terraces))? $fac->terraces :''); @endphp
+            <dl>
+                <dt>Balconies</dt>
+                <dd>
+                    @php button_radio('','balconies',(!empty($fac->balconies))? $fac->balconies :'', 'plain'); @endphp
+                    <label class="radio-inline">
+                      <select name="balconies_qty">
+                          @for($q=1;$q<=20;$q++)
+                            <option value="{{$q}}" <?php if(!empty($fac->balconies_qty)){ echo ($fac->balconies_qty == $q) ? 'selected="selected"' : ''; } ?>>{{$q}}</option>
+                          @endfor
+                      </select>
+                    </label>
+                </dd>
+            </dl>
+            @php button_radio('Basement','basement',(!empty($fac->basement))? $fac->basement : ''); @endphp
+            
+            <strong class="w-100 pl-10 border-bottom mb-20">Fitting And Finishings</strong> 
+            <dl>
+                <dt>Furnished</dt>
+                <dd>
+                    <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                        <label class="btn <?php if(!empty($fac->furnished)){ m_active($fac->furnished, 'Yes'); } ?>">
+                            <input type="checkbox" name="furnished[]" value="Yes" class="toggle_click_blue" <?php if(!empty($fac->furnished)){ compair_check($fac->furnished, 'Yes'); } ?>> Yes
+                        </label>
+                        <label class="btn <?php if(!empty($fac->furnished)){ m_active($fac->furnished, 'No'); } ?>">
+                            <input type="checkbox" name="furnished[]" value="No" class="toggle_click_blue" <?php if(!empty($fac->furnished)){ compair_check($fac->furnished, 'No'); } ?>> No
+                        </label>
+                        <label class="btn <?php if(!empty($fac->furnished)){ m_active($fac->furnished, 'Furnished'); } ?>">
+                            <input type="checkbox" name="furnished[]" value="Furnished" class="toggle_click_blue" <?php if(!empty($fac->furnished)){ compair_check($fac->furnished, 'Furnished'); } ?>> Furnished
+                        </label>
+                        <label class="btn <?php if(!empty($fac->furnished)){ m_active($fac->furnished, 'Unfurnished'); } ?>">
+                            <input type="checkbox" name="furnished[]" value="Unfurnished" class="toggle_click_blue" <?php if(!empty($fac->furnished)){ compair_check($fac->furnished, 'Unfurnished'); } ?>> Unfurnished
+                        </label>
+                    </div>
+                </dd>
+            </dl>
+            <dl>
+                <dt>Built-in wardrobes</dt>
+                <dd>
+                    @php button_radio('','built_in_wardrobes',(!empty($fac->built_in_wardrobes))? $fac->built_in_wardrobes : '', 'plain'); @endphp
+                    <label class="radio-inline">
+                      <select name="built_in_wardrobes_qty">
+                          @for($q=1;$q<=20;$q++)
+                            <option value="{{$q}}" <?php if(!empty($fac->built_in_wardrobes_qty)){ echo ($fac->built_in_wardrobes_qty == $q) ? 'selected="selected"' : ''; } ?>>{{$q}}</option>
+                          @endfor
+                      </select>
+                    </label>
+                </dd>
+            </dl>
+            @php button_radio('Walk in closets','walk_in_closets',(!empty($fac->walk_in_closets))? $fac->walk_in_closets : ''); @endphp
+            @php button_radio('Smart home technology','smart_home_technology',(!empty($fac->smart_home_technology))? $fac->smart_home_technology :''); @endphp
+            <dl>
+                        <dt>Equipped kitchen</dt>
+                        <dd>
+                        <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                           <!-- <label class="btn <?php if(!empty($fac->equipped_kitchen)){ m_active($fac->equipped_kitchen, 'Yes'); } ?>">
+                                <input type="checkbox" name="equipped_kitchen[]" value="Yes" class="toggle_click_blue" <?php if(!empty($fac->equipped_kitchen)){ compair_check($fac->equipped_kitchen, 'Yes'); } ?>> Yes
+                            </label>-->
+                            <label class="btn <?php if(!empty($fac->equipped_kitchen)){ m_active($fac->equipped_kitchen, 'Stove'); } ?>">
+                                <input type="checkbox" name="equipped_kitchen[]" value="Stove" class="toggle_click_blue" <?php if(!empty($fac->equipped_kitchen)){ compair_check($fac->equipped_kitchen, 'Yes'); } ?>> Stove
+                            </label>
+                            <label class="btn <?php if(!empty($fac->equipped_kitchen)){ m_active($fac->equipped_kitchen, 'Fridge'); } ?>">
+                                <input type="checkbox" name="equipped_kitchen[]" value="Fridge" class="toggle_click_blue" <?php if(!empty($fac->equipped_kitchen)){ compair_check($fac->equipped_kitchen, 'Yes'); } ?>> Fridge
+                            </label>
+                            <label class="btn <?php if(!empty($fac->equipped_kitchen)){ m_active($fac->equipped_kitchen, 'Dishwasher'); } ?>">
+                                <input type="checkbox" name="equipped_kitchen[]" value="Dishwasher" class="toggle_click_blue" <?php if(!empty($fac->equipped_kitchen)){ compair_check($fac->equipped_kitchen, 'Dishwasher'); } ?>> Dishwasher
+                            </label>
+                        </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>Kitchen Countertops</dt>
+                        <dd>
+                            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                            <label class="btn <?php if(!empty($fac->kitchen_Countertops_tile)){ m_active($fac->kitchen_Countertops_tile, 'Tile'); } ?>">
+                                <input type="checkbox" name="kitchen_Countertops_tile[]" value="Tile" class="toggle_click_blue" <?php if(!empty($fac->kitchen_Countertops_tile)){ compair_check($fac->kitchen_Countertops_tile, 'Tile'); } ?>> Tile
+                            </label>
+                            <label class="btn <?php if(!empty($fac->kitchen_Countertops_tile)){ m_active($fac->kitchen_Countertops_tile, 'Wood'); } ?>">
+                                <input type="checkbox" name="kitchen_Countertops_tile[]" value="Wood" class="toggle_click_blue" <?php if(!empty($fac->kitchen_Countertops_tile)){ compair_check($fac->kitchen_Countertops_tile, 'Wood'); } ?>> Wood
+                            </label>
+                            <label class="btn <?php if(!empty($fac->kitchen_Countertops_tile)){ m_active($fac->kitchen_Countertops_tile, 'Cement'); } ?>">
+                                <input type="checkbox" name="kitchen_Countertops_tile[]" value="Cement" class="toggle_click_blue" <?php if(!empty($fac->kitchen_Countertops_tile)){ compair_check($fac->kitchen_Countertops_tile, 'Cement'); } ?>> Cement
+                            </label>
+                            <label class="btn <?php if(!empty($fac->kitchen_Countertops_tile)){ m_active($fac->kitchen_Countertops_tile, 'Marble'); } ?>">
+                                <input type="checkbox" name="kitchen_Countertops_tile[]" value="Marble" class="toggle_click_blue" <?php if(!empty($fac->kitchen_Countertops_tile)){ compair_check($fac->kitchen_Countertops_tile, 'Marble'); } ?>> Marble
+                            </label>
+                            <label class="btn <?php if(!empty($fac->kitchen_Countertops_tile)){ m_active($fac->kitchen_Countertops_tile, 'Granite'); } ?>">
+                                <input type="checkbox" name="kitchen_Countertops_tile[]" value="Granite" class="toggle_click_blue" <?php if(!empty($fac->kitchen_Countertops_tile)){ compair_check($fac->kitchen_Countertops_tile, 'Granite'); } ?>> Granite
+                            </label>
+                            <label class="btn <?php if(!empty($fac->kitchen_Countertops_tile)){ m_active($fac->kitchen_Countertops_tile, 'Composite'); } ?>">
+                                <input type="checkbox" name="kitchen_Countertops_tile[]" value="Composite" class="toggle_click_blue" <?php if(!empty($fac->kitchen_Countertops_tile)){ compair_check($fac->kitchen_Countertops_tile, 'Composite'); } ?>> Composite
+                            </label>
+                        </div>
+                        </dd>
+                    </dl>
+                    <dl>
+                        <dt>Flooring</dt>
+                        <dd>
+                            <div class="btn-group btn-group-toggle" data-toggle="buttons">
+                            <label class="btn <?php if(!empty($fac->flooring_tile)){ m_active($fac->flooring_tile, 'Tile'); } ?>">
+                                <input type="checkbox" name="flooring_tile[]" value="Tile" class="toggle_click_blue" <?php if(!empty($fac->flooring_tile)){ compair_check($fac->flooring_tile, 'Tile'); } ?>> Tile
+                            </label>
+                            <label class="btn <?php if(!empty($fac->flooring_tile)){ m_active($fac->flooring_tile, 'Wood'); } ?>">
+                                <input type="checkbox" name="flooring_tile[]" value="Wood" class="toggle_click_blue" <?php if(!empty($fac->flooring_tile)){ compair_check($fac->flooring_tile, 'Wood'); } ?>> Wood
+                            </label>
+                            <label class="btn <?php if(!empty($fac->flooring_tile)){ m_active($fac->flooring_tile, 'Carpet'); } ?>">
+                                <input type="checkbox" name="flooring_tile[]" value="Carpet" class="toggle_click_blue" <?php if(!empty($fac->flooring_tile)){ compair_check($fac->flooring_tile, 'Carpet'); } ?>> Carpet
+                            </label>
+                            <label class="btn <?php if(!empty($fac->flooring_tile)){ m_active($fac->flooring_tile, 'Stone'); } ?>">
+                                <input type="checkbox" name="flooring_tile[]" value="Stone" class="toggle_click_blue" <?php if(!empty($fac->flooring_tile)){ compair_check($fac->flooring_tile, 'Stone'); } ?>> Stone
+                            </label>
+                            <label class="btn <?php if(!empty($fac->flooring_tile)){ m_active($fac->flooring_tile, 'Marble'); } ?>">
+                                <input type="checkbox" name="flooring_tile[]" value="Marble" class="toggle_click_blue" <?php if(!empty($fac->flooring_tile)){ compair_check($fac->flooring_tile, 'Marble'); } ?>> Marble
+                            </label>
+                            <label class="btn <?php if(!empty($fac->flooring_tile)){ m_active($fac->flooring_tile, 'Granite'); } ?>">
+                                <input type="checkbox" name="flooring_tile[]" value="Granite" class="toggle_click_blue" <?php if(!empty($fac->flooring_tile)){ compair_check($fac->flooring_tile, 'Granite'); } ?>> Granite
+                            </label>
+                            </div>
+                        </dd>
+                    </dl>
+                    @php button_radio('Equipped Laundry','equipped_laundry',(!empty($fac->equipped_laundry))? $fac->equipped_laundry : ''); @endphp
+           
+            <strong class="w-100 pl-10 border-bottom mb-20">Private and communal Facilities</strong> 
+            @php button_radio('Reception Service','reception_service',(!empty($fac->reception_service))? $fac->reception_service : ''); @endphp
+            @php button_radio('Concierge Service','concierge_service',(!empty($fac->concierge_service))? $fac->concierge_service : ''); @endphp
+            @php button_radio('Valet parking','valet_parking',(!empty($fac->valet_parking))? $fac->valet_parking : ''); @endphp
+            
+            <dl>
+                <dt>Swimming Pool</dt>
+                <dd>
+                    <?php /* @php button_check('swimming_pool','yes',(!empty($fac->swimming_pool))? $fac->swimming_pool : '','Yes','o'); @endphp */ ?>
+                    @php button_check('swimming_pool_private','yes',(!empty($fac->swimming_pool_private))? $fac->swimming_pool_private : '','Private','o'); @endphp
+                    @php button_check('swimming_pool_communal','yes',(!empty($fac->swimming_pool_communal))? $fac->swimming_pool_communal : '','Communal','c'); @endphp
+                </dd>
+            </dl>
+            <dl>
+                <dt>&nbsp;</dt>
+                <dd>
+                    @php button_check('swimming_pool_overflow','yes',(!empty($fac->swimming_pool_overflow))? $fac->swimming_pool_overflow : '','Overflow','o'); @endphp
+                    @php button_check('swimming_pool_heated','yes',(!empty($fac->swimming_pool_heated))? $fac->swimming_pool_heated : '','Tempretature Controll'); @endphp
+                    @php button_check('swimming_pool_infinity','yes',(!empty($fac->swimming_pool_infinity))? $fac->swimming_pool_infinity : '','Infinity'); @endphp
+                    @php button_check('swimming_pool_standard','yes',(!empty($fac->swimming_pool_standard))? $fac->swimming_pool_standard : '','Standard','c'); @endphp
+                </dd>
+            </dl>
+            @php button_radio('Jacuzzi','Jacuzzi',(!empty($fac->Jacuzzi))? $fac->Jacuzzi : ''); @endphp
+            @php button_radio('Steam Room','steam_room',(!empty($fac->steam_room))? $fac->steam_room :''); @endphp
+            @php button_radio('Sauna','sauna',(!empty($fac->sauna))? $fac->sauna :''); @endphp
+            
+            <dl>
+                <dt>Gymnasium</dt>
+                <dd>
+                    <?php /* @php button_check('gymnasium','no',(!empty($fac->gymnasium))? $fac->gymnasium :'','No','o'); @endphp */ ?>
+                    @php button_check('gymnasium_private','yes',(!empty($fac->gymnasium_private))? $fac->gymnasium_private : '','Private', 'o'); @endphp
+                    @php button_check('gymnasium_communal','yes',(!empty($fac->gymnasium_communal))? $fac->gymnasium_communal :'','Communal'); @endphp
+                    @php button_check('gymnasium_both','yes',(!empty($fac->gymnasium_both))? $fac->gymnasium_both : '','Private & Communal','c'); @endphp
+                </dd>
+            </dl>
+            @php button_radio('Tennis Court','tennis_court',(!empty($fac->tennis_court))? $fac->tennis_court : ''); @endphp
+            @php button_radio('Squash Court','squash_court',(!empty($fac->squash_court))? $fac->squash_court : ''); @endphp
+            @php button_radio('Basketball Court','basketball_court',(!empty($fac->basketball_court))? $fac->basketball_court :''); @endphp
+            @php button_radio('Golf Course','golf_course',(!empty($fac->golf_course))? $fac->golf_course : ''); @endphp
+            @php button_radio('BBQ','bbo',(!empty($fac->bbo))? $fac->bbo : ''); @endphp
+            @php button_radio('Private Elevator','private_elevator',(!empty($fac->private_elevator))? $fac->private_elevator :''); @endphp
+            <dl>
+                <dt>Allocated Parking</dt>
+                <dd>
+                    @php button_radio('','allocated_parking',(!empty($fac->allocated_parking))? $fac->allocated_parking : '', 'plain'); @endphp
+                    <label class="radio-inline">
+                      <select name="allocated_parking_qty">
+                        @for($q=1;$q<=20;$q++)
+                            <option value="{{$q}}" <?php if(!empty($fac->allocated_parking_qty)){ echo ($fac->allocated_parking_qty == $q) ? 'selected="selected"' : ''; } ?>>{{$q}}</option>
+                          @endfor
+                      </select>
+                    </label>
+                </dd>
+            </dl>
+            <strong class="w-100 pl-10 border-bottom">Add any additional Amenties</strong> 
+            <textarea name="add_any_additional_amenties" style="width: 100%;margin: 20px 0px;height: 90px;border: 1px solid #ccc;"><?php echo (!empty($fac->add_any_additional_amenties))? $fac->add_any_additional_amenties : ''; ?></textarea>
+        </div>
+        <div class="clearfix"></div>
+        <div class="gray_bg w-100">
+		@if(iupcheck('publish', 'property') == 1)
+		<button type="submit" class="btn color-gray go_btn">Save and continue</button> 
+		@endif
+		&nbsp;<button type="reset" class="btn color-gray go_btn">Reset</button></div>
+        </form>
+    </div>
+    <!-- media Upload -->
+    <form id="upload_media" method="post" enctype="multipart/form-data">
+     {{ csrf_field() }}
+     <input type="hidden" name="module_id" id="module_id" value="{{ Crypt::encryptString($property->id) }}" />
+     <input type="hidden" name="module_type" id="module_type" value="property" />
+     <input type="hidden" name="media_title" id="media_title" value="{{$proj_name}}" />
+     <input type="hidden" name="data_id" id="data_id" value="" />
+     <input type="hidden" name="data_for" id="data_for" value="" />
+     <input type="hidden" name="selected_media_ids" id="selected_media_ids" value="" />
+     <input type="hidden" name="project_name_for_media" id="project_name_for_media" value="{{$proj_name}}" />
+    <div class="media">
+        <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+              <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title text-left" id="myModalLabel">Upload Images</h4>
+              </div>
+              <div class="modal-body" style=";height: 450px;">
+                  <div class="col-sm-9" style="padding:0;height: 420px;overflow:auto;" id="media_data">
+                    @foreach(\App\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=>'property'])->orderBy('id', 'DESC')->get() as $item)
+                        <a data-d="{{ $item->id }}" data-module_id="{{ Crypt::encryptString($item->module_id) }}" data-module_type="{{$item->module_type}}" data-id="{{ Crypt::encryptString($item->id) }}" data-title="{{(!empty($item->title))? $item->title : ''}}" data-sub_title="{{(!empty($item->sub_title))? $item->sub_title : ''}}" data-description="{{(!empty($item->description))? $item->description : ''}}" data-path="{{(!empty($item->path))? url('/').'/public/upload/media/'.$item->path : ''}}" class="p-5 col-sm-2 media_item">
+                            <img src="{{ url('/')}}/public/upload/media/{{$item->path}}" class="img-thumbnail u_media_img" />
+                        </a>
+                    @endforeach
+                  </div>
+                  <div class="col-sm-3 pr-0" style="height: 430px;color: #333;overflow: auto;">
+                      <div class="border w-100 p-10">
+                      <div id="err"></div>
+                      <div class="form-group">
+                                <div class="media">
+                                    <div class="media-body media-middle">
+                                        <input type="file" name="media_image[]" id="imgInp" class="filestyle" multiple accept="image/png, image/gif, image/jpeg" />
+                                        <em>Maximum Upload Size : 1 MB <br />Upload Type : JPG, PNG,webp, Jpeg</em><br />
+                                        Width:790px Height:444px
+                                        <br />
+                                        <img class="img-responsive" id="blah" src="{{ url('/')}}/public/upload/no-image.png" alt="your image" />
+                                    </div>
+                                </div>
+                                <div class="clearfix"></div>
+                                <a class="media_delete pull-right" id="media_item_delete" href="javascript:void(0)" style="display:none;"><span style="color:red; font-size:12px;"><i class="fa fa-trash" aria-hidden="true"></i> Delete</span></a>
+                        </div>
+                        <div class="field-row"> 
+        					    <div class="field-row">
+            					  <input type="text" class="color_black w-100 mb-10" placeholder="Title" name="title" id="media_title" value="" /> 
+            				   </div>
+        				</div>
+        				<div class="field-row"> 
+        					    <div class="field-row">
+            					  <input type="text" class="color_black w-100 mb-10" placeholder="Sub Title" name="sub_title" id="media_sub_title" value="" /> 
+            				   </div>
+        				</div>
+        				<div class="field-row"> 
+        					    <div class="field-row">
+            					  <textarea class="color_black w-100 mb-10" placeholder="Description" name="description" id="media_description"></textarea> 
+            				   </div>
+        				</div>
+        				<button type="submit" id="save_media_image" class="btn btn-primary btn-blue pull-right"><span class="hidden" id="media_uploading_icon"><i class="fa fa-refresh fa-spin" style="font-size: 13px;margin-right: 10px;"></i></span>Save Image</button>
+        				</div>
+                  </div>
+              </div>
+              <div class="modal-footer">
+                <em>Please upload more than 1 image for media gallery</em><button type="button" id="set_media_image" style="display:none" class="btn btn-primary btn-blue">Set Image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    </form>
+    <form id="upload_floor_plan" method="post" enctype="multipart/form-data">
+         {{ csrf_field() }}
+         <input type="hidden" name="module_id" id="floor_module_id" value="{{ Crypt::encryptString($property->id) }}" />
+         
+         <input type="hidden" name="product_type" id="product_type" value="property" />
+         <input type="hidden" name="module_type" id="floor_module_type" value="floor_plan" />
+         <input type="hidden" name="media_title" id="media_title" value="{{$proj_name}}" />
+         <input type="hidden" name="data_id" id="floor_data_id" value="" />
+         <input type="hidden" name="data_for" id="floor_data_for" value="property_floor_plan" />
+         <input type="hidden" name="selected_media_ids" id="selected_floor_plan_ids" value="" />
+        <div class="media">
+            <div class="modal fade" id="myModal_floor_plan" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+              <div class="modal-dialog modal-fullscreen">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                    <h4 class="modal-title text-left" id="myModalLabel">Upload Images</h4>
+                  </div>
+                  <div class="modal-body" style=";height: 450px;">
+                      <div class="col-sm-9" style="padding:0;height: 420px;overflow:auto;" id="floor_data">
+                        @foreach(\App\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=> 'floor_plan'])->orderBy('id', 'DESC')->get() as $item)
+                            <a data-d="{{ $item->id }}" data-module_id="{{ Crypt::encryptString($item->module_id) }}" data-module_type="{{$item->module_type}}" data-id="{{ Crypt::encryptString($item->id) }}" data-title="{{(!empty($item->title))? $item->title : ''}}" data-sub_title="{{(!empty($item->sub_title))? $item->sub_title : ''}}" data-description="{{(!empty($item->description))? $item->description : ''}}" data-path="{{(!empty($item->path))? url('/').'/public/upload/media/'.$item->path : ''}}" class="floor_item">
+                                  <img src="{{ url('/')}}/public/upload/media/{{$item->path}}" class="img-thumbnail media_img" />
+                            </a>
+                        @endforeach
+                      </div>
+                      <div class="col-sm-3 pr-0" style="height: 430px;color: #333;overflow: auto;">
+                          <div class="border w-100 p-10 text-center">
+                          <div id="err_plan"></div>
+                          <div class="form-group">
+                                    <div class="media">
+                                        <div class="media-body media-middle">
+                                            <input type="file" name="media_image[]" id="imgInp_plan" class="filestyle" multiple accept="image/png, image/gif, image/jpeg" />
+                                            <br />
+                                            <img class="img-responsive" id="blah_plan" src="{{ url('/')}}/public/upload/no-image.png" alt="your image" />
+                                        </div>
+                                    </div>
+                                    <div class="clearfix"></div>
+                                    <a class="media_delete pull-right" id="floor_item_delete" href="javascript:void(0)" style="display:none;"><span style="color:red; font-size:12px;"><i class="fa fa-trash" aria-hidden="true"></i> Delete</span></a>
+                            </div>
+                            <div class="field-row"> 
+            					    <div class="field-row">
+                					  <input type="text" class="color_black w-100 mb-10" placeholder="Title" name="title" id="floor_title" value="" /> 
+                				   </div>
+            				</div>
+            				<div class="field-row"> 
+            					    <div class="field-row">
+                					  <input type="text" class="color_black w-100 mb-10" placeholder="Sub Title" name="sub_title" id="floor_sub_title" value="" /> 
+                				   </div>
+            				</div>
+            				<div class="field-row"> 
+            					    <div class="field-row">
+                					  <textarea class="color_black w-100 mb-10" placeholder="Description" name="description" id="floor_description"></textarea> 
+                				   </div>
+            				</div>
+            				<button type="submit" id="save_floor_image" class="btn btn-primary btn-blue pull-right">Save Image</button>
+            				</div>
+                      </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" id="set_floor_image" style="display:none" class="btn btn-primary btn-blue">Set Image</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </div>
+    </form>
+    <!-- End Media Upload -->
+  </div>
+</div>
+@endsection
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+<script type="text/javascript" src="//maps.googleapis.com/maps/api/js?sensor=false&libraries=places&key=<?php echo getcong('google_map_key'); ?>"></script>
+<script type="text/javascript">
+     CKEDITOR.replace( 'content_description', {
+filebrowserUploadUrl: "{{route('ckeditor.upload', ['_token' => csrf_token() ])}}",
+filebrowserUploadMethod: 'form'
+});
+     google.maps.event.addDomListener(window, 'load', function (){
+        var places = new google.maps.places.Autocomplete(document.getElementById('ownPlaces'));
+        google.maps.event.addListener(places, 'place_changed', function (){
+            var place = places.getPlace();
+            document.getElementById('ownPlaces').value = place.name;
+            document.getElementById('latitude').value = place.geometry.location.lat();
+            document.getElementById('longitude').value = place.geometry.location.lng();
+        });
+    });
+</script>
+<script  type="text/javascript">
+    $('#agent_edit').on('click', function(){
+        $('#agent_edit').hide();
+        $('#view_agent').hide();
+        
+        $('#agent_view').show();
+        $('#edit_agent').show();
+    });
+    $('#agent_view').on('click', function(){
+        $('#agent_edit').show();
+        $('#view_agent').show();
+        
+        $('#agent_view').hide();
+        $('#edit_agent').hide();
+    });
+    
+    $('#developer_edit').on('click', function(){
+        $('#developer_edit').hide();
+        $('#view_developer').hide();
+        
+        $('#developer_view').show();
+        $('#edit_developer').show();
+    });
+    $('#developer_view').on('click', function(){
+        $('#developer_edit').show();
+        $('#view_developer').show();
+        
+        $('#developer_view').hide();
+        $('#edit_developer').hide();
+    });
+    
+    $('#listing_agent_edit').on('click', function(){
+        $('#listing_agent_edit').hide();
+        $('#view_listing_agent').hide();
+        
+        $('#listing_agent_view').show();
+        $('#edit_listing_agent').show();
+    });
+    $('#listing_agent_view').on('click', function(){
+        $('#listing_agent_edit').show();
+        $('#view_listing_agent').show();
+        
+        $('#listing_agent_view').hide();
+        $('#edit_listing_agent').hide();
+    });  
+    
+    $('#listing_owner_edit').on('click', function(){
+        $('#listing_owner_edit').hide();
+        $('#view_listing_owner').hide();
+        
+        $('#listing_owner_view').show();
+        $('#edit_listing_owner').show();
+    });
+    $('#listing_owner_view').on('click', function(){
+        $('#listing_owner_edit').show();
+        $('#view_listing_owner').show();
+        
+        $('#listing_owner_view').hide();
+        $('#edit_listing_owner').hide();
+    });
+    
+    $('#details_edit').on('click', function(){
+        $('#details_edit').hide();
+        $('#details_view').show();
+        $('#view_details').hide();
+        $('#edit_details').show();
+    });
+    $('#details_view').on('click', function(){
+        $('#details_view').hide();
+        $('#details_edit').show();
+       $('#view_details').show();
+       $('#edit_details').hide();
+    });
+    
+    $('#document_edit').on('click', function(){
+        $('#document_edit').hide();
+        $('#view_document').hide();
+        
+        $('#document_view').show();
+        $('#edit_document').show();
+    });
+    $('#document_view').on('click', function(){
+        $('#document_edit').show();
+        $('#view_document').show();
+        
+        $('#document_view').hide();
+        $('#edit_document').hide();
+    });
+</script>
+<script>
+    function get_state(pid){
+        //alert(pid);
+        $.ajax({
+               type:'POST',
+               url:'{{ url('/')}}/admin/getStateList',
+               data:{
+                   "pid" : pid,
+                   "_token": "{!! csrf_token() !!}"
+                   },
+             /*beforeSend: function(){
+                 $("#loading_overlay").css("display", "block");
+                    },*/
+               success:function(res) {
+                  console.log(res);
+                  $('#state_list').html(res);
+                  $('#state_list1').html(res);
+                  //$("#loading_overlay").css("display", "none");
+               }
+            });
+    }
+    function get_cities(pid){
+        //alert(pid);
+        $.ajax({
+               type:'POST',
+               url:'{{ url('/')}}/admin/getCommunityData',
+               data:{
+                   "pid" : pid,
+                   "_token": "{!! csrf_token() !!}"
+                   },
+             /*beforeSend: function(){
+                 $("#loading_overlay").css("display", "block");
+                    },*/
+               success:function(res) {
+                  console.log(res);
+                  $('#city_list').html(res);
+                  $('#city_list1').html(res);
+                  //$("#loading_overlay").css("display", "none");
+               }
+            });
+    }
+    function get_community(pid){
+        //alert(pid);
+        $.ajax({
+               type:'POST',
+               url:'{{ url('/')}}/admin/getSubcommunityData',
+               data:{
+                   "pid" : pid,
+                   "_token": "{!! csrf_token() !!}"
+                   },
+             /*beforeSend: function(){
+                 $("#loading_overlay").css("display", "block");
+                    },*/
+               success:function(res) {
+                  console.log(res);
+                  $('#community_list').html(res);
+                  $('#community_list1').html(res);
+                  //$("#loading_overlay").css("display", "none");
+               }
+            });
+    }
+    function get_sub_community(pid){
+        //alert(pid);
+        $.ajax({
+               type:'POST',
+               url:'{{ url('/')}}/admin/getproject_data',
+               data:{
+                   "pid" : pid,
+                   "_token": "{!! csrf_token() !!}"
+                   },
+             /*beforeSend: function(){
+                 $("#loading_overlay").css("display", "block");
+                    },*/
+               success:function(res) {
+                  console.log(res);
+                  if(res == 0){
+                      $('#sub_community_list').hide();
+                      $('#new_project_name').show();
+                  }else{
+                    $('#sub_community_list').html(res);
+                    $('#new_project_name').hide();
+                    $('#sub_community_list').show();
+                  }
+                  //$("#loading_overlay").css("display", "none");
+               }
+            });
+    }
+    function copyToClipboard(element) {
+         var $temp = $("<input>");
+         $("body").append($temp);
+         $temp.val($(element).html()).select();
+         document.execCommand("copy");
+         $temp.remove();
+    }
+    var price = $('#rental_price').val(), asANumber = +price;
+    var p_c = parseInt($('#commision_from_landlord').val(), 10);
+    var commision = (price * p_c) / 100;
+    $('#street_leaf').val(commision);
+    $("#commision_from_landlord").on("keyup change", function(e) {
+        var price = $('#rental_price').val().replace(/,/g, ''), asANumber = +price;
+        var p_c = parseInt($(this).val(), 10);
+        var commision = (price * p_c) / 100;
+        $('#street_leaf').val(commision);
+    });
+    $("#post_comments").on('click', function(e){
+        var comment_content = $('#comment_content').val();
+        var pro_id = $('#pro_id').val();
+        var pro_type = $('#pro_type').val();
+        $.ajax({
+           type:'POST',
+           url:'{{ url('/')}}/admin/create_comment',
+           data:{
+               "comment" : comment_content,
+               "pro_id" : pro_id,
+               "pro_type" : pro_type,
+               "_token": "{!! csrf_token() !!}"
+               },
+            beforeSend: function(){
+             $("#loading_overlay").css("display", "block");
+            },
+           success:function(res) {
+               console.log(res.msg);
+               $('#comment_msg_contaion').html('<div class="border w-100 p-10 blue-color">'+res.msg+'</div>');
+              $('#accordion_comments').prepend(res.html);
+              $('#comment_content').val('');
+             $("#loading_overlay").css("display", "none");
+           }
+        });
+    });
+    $('#document_entry').on('change', function(){
+       var item = this.value;
+       if(item == 'identify_proof'){
+           $('#document_type_1').show();
+           $('#document_type_2').hide();
+           $('#document_type_3').hide();
+           $('#document_type_4').hide();
+       }
+       if(item == 'property_proof_POA'){
+           $('#document_type_2').show();
+           $('#document_type_1').hide();
+           $('#document_type_3').hide();
+           $('#document_type_4').hide();
+       }
+       if(item == 'doc_company_based_in_uae'){
+           $('#document_type_3').show();
+           $('#document_type_1').hide();
+           $('#document_type_2').hide();
+           $('#document_type_4').hide();
+       }
+       if(item == 'doc_company_based_outside_uae'){
+           $('#document_type_4').show();
+           $('#document_type_1').hide();
+           $('#document_type_2').hide();
+           $('#document_type_3').hide();
+       }
+    });
+    
+    $('.document_type').on('change', function(){
+        var item = this.value;
+        $('#document_type').val(item);
+    });
+    function delete_media_item(pid){
+        //alert(pid);
+        $.ajax({
+               type:'POST',
+               url:'{{ url('/')}}/delete_media_item',
+               data:{
+                   "pid" : pid,
+                   "_token": "{!! csrf_token() !!}"
+                   },
+             /*beforeSend: function(){
+                 $("#loading_overlay").css("display", "block");
+                    },*/
+               success:function(res) {
+                  var data= $.parseJSON(res);
+                  if(data.item_status = 1){
+                      $('#media_item_'+pid).hide();
+                  }
+                  //$("#loading_overlay").css("display", "none");
+               }
+            });
+    }
+    function payment_plan_view(pid){
+        $('#plan_view_name_'+pid).show();
+        $('#plan_view_percent_'+pid).show();
+        
+        $('#plan_edit_name_'+pid).hide();
+        $('#plan_edit_percent_'+pid).hide();
+    }
+    function payment_plan_edit(pid){
+        $('#plan_view_name_'+pid).hide();
+        $('#plan_view_percent_'+pid).hide();
+        
+        $('#plan_edit_name_'+pid).show();
+        $('#plan_edit_percent_'+pid).show();
+    }
+	$('#add_new_plan_save').on('click', function(){
+        var id= $('#pro_id').val();
+        var name  = $('#add_plan_title').val();
+        var percent = $('#add_plan_desc').val();
+         $.ajax({
+           type:'POST',
+           url:'{{ url('/')}}/admin/properties/payment_plan_add',
+           data:{
+			   "item_type":'property',
+               "name":name,
+               "percent":percent,
+               "id":id,
+               "_token": "{!! csrf_token() !!}"
+               },success:function(res) {
+                   //alert('done');
+                   $('#pricing_save_btn').trigger('click');
+                }
+        });
+    });
+    
+    function payment_plan_save(pid){
+        var name = $('#plan_name_'+pid).val();
+        var percent = $('#plan_percent_'+pid).val();
+        
+        $.ajax({
+           type:'POST',
+           url:'{{ url('/')}}/admin/properties/payment_plan_edit',
+           data:{
+               "pid" : pid,
+               "name":name,
+               "percent":percent,
+               "_token": "{!! csrf_token() !!}"
+               },success:function(res) {
+                   $('#plan_edit_name_'+pid).hide();
+                   $('#plan_edit_percent_'+pid).hide();
+                   
+                   $('#plan_view_name_'+pid).html(name);
+                   $('#plan_view_percent_'+pid).html(percent);
+                   
+                   $('#plan_view_name_'+pid).show();
+                   $('#plan_view_percent_'+pid).show();
+                }
+        });
+    }
+    function payment_plan_delete(pid){
+        $.ajax({
+           type:'POST',
+           url:'{{ url('/')}}/admin/properties/payment_plan_delete',
+           data:{
+               "pid" : pid,
+               "_token": "{!! csrf_token() !!}"
+               },success:function(res) {
+                   $('#plan_del_'+pid).hide();
+                }
+        });
+    }
+////////////////////////////////////////////////////////////////////////////
+    jQuery( document ).ready(function() {
+		jQuery(".step").on("click", function() { 
+		    var se = jQuery(this).attr('data-id');
+		    jQuery('#project_status').val(se);
+			jQuery('#project_status1').val(se);
+		    jQuery('#project_status2').val(se);
+		    jQuery('#project_status3').val(se);
+		    jQuery('#project_status4').val(se);
+		    
+		if(!jQuery(this).hasClass('current')) {
+          jQuery('.step').removeClass('current').removeClass('done');
+          if(jQuery(this).hasClass('step2')){
+            jQuery('.step1').addClass('done');
+          }
+          if(jQuery(this).hasClass('step3')){
+            jQuery('.step1').addClass('done');
+            jQuery('.step2').addClass('done');
+          }
+          if(jQuery(this).hasClass('step4')){
+            jQuery('.step1').addClass('done');
+            jQuery('.step2').addClass('done');
+            jQuery('.step3').addClass('done');
+          }
+          if(jQuery(this).hasClass('step5')){
+            jQuery('.step1').addClass('done');
+            jQuery('.step2').addClass('done');
+            jQuery('.step3').addClass('done');
+            jQuery('.step4').addClass('done');
+          }
+          if(jQuery(this).hasClass('step6')){
+            jQuery('.step1').addClass('done');
+            jQuery('.step2').addClass('done');
+            jQuery('.step3').addClass('done');
+            jQuery('.step4').addClass('done');
+            jQuery('.step5').addClass('done');
+          }
+					jQuery(this).addClass('current').addClass('done');
+					return false;
+		}
+            if (jQuery(this).hasClass('current')) {
+			jQuery(this).removeClass('current').removeClass('done');
+			return false;
+		}		
+	    });
+		var tot_data = jQuery('.record-count').length;
+		var filled = 0;
+		var nonfilled = 0;
+		var counter;
+		jQuery('.record-count').each(function(index){
+		    counter = jQuery(this).attr('record-count');
+		    if(counter == '1'){
+		      //jQuery(this).css('border','1px solid red');
+		      filled++;  
+		    }
+		    if(counter == '0'){
+		        jQuery(this).css('border','1px solid red');
+		       nonfilled++; 
+		    }
+		});
+		//var add = (100 - tot_data);
+		//var total_d = (tot_data + add);
+		var completed = ((filled / tot_data)* 100).toFixed();
+		var remaining = ((nonfilled / tot_data)* 100).toFixed();
+		//alert(tot_data);
+		//var noti_text = completed+'% Completed and '+remaining+' % Data is Remaining';
+		var noti_text = '<div class="progress"><div class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: '+completed+'%;" aria-valuenow="'+completed+'" aria-valuemin="0" aria-valuemax="100">'+completed+'%</div></div>';
+		jQuery('#noti_text').html(noti_text);
+	});
+    ////////////////////////////////////////////////////////////////////////////
+    $(document).ready(function() {
+        if($("input[name='listing_type']:checked").val()){
+            var chkval = $("input[name='listing_type']:checked").val();
+            
+            if(chkval == 'Rental'){
+                $('#occ_vacant').show();
+                $('#occ_tenanted_with_date').show();
+                $('#occ_owner_occupied').show();
+            }
+            if(chkval == 'Resale'){
+                $('#occ_vacant').show();
+                $('#occ_tenanted').show();
+                $('#occ_owner_occupied').show();
+            }
+            if(chkval == 'Off plan'){
+                $('#occ_under_construct').show();
+                $('#occ_ready_to_move').show();
+            }
+        }else{
+            $('#ltype_subcat').hide();
+        }
+        $('input:radio[name="listing_type"]').change(function(){
+            $('#ltype_subcat').show();
+            var chkval = $(this).val();
+            if(chkval == 'Rental'){
+                $('#occ_tenanted').hide();
+                $('#occ_under_construct').hide();
+                $('#occ_ready_to_move').hide();
+                
+                $('#occ_vacant').show();
+                $('#occ_tenanted_with_date').show();
+                $('#occ_owner_occupied').show();
+            }
+            if(chkval == 'Resale'){
+                $('#occ_tenanted_with_date').hide();
+                $('#occ_under_construct').hide();
+                $('#occ_ready_to_move').hide();
+                
+                $('#occ_vacant').show();
+                $('#occ_tenanted').show();
+                $('#occ_owner_occupied').show();
+            }
+            if(chkval == 'Off plan'){
+                $('#occ_vacant').hide();
+                $('#occ_tenanted').hide();
+                $('#occ_owner_occupied').hide();
+                $('#occ_tenanted_with_date').hide();
+                
+                $('#occ_under_construct').show();
+                $('#occ_ready_to_move').show();
+            }
+    });
+        $('.step').on('click', function(){
+            if ($(this).hasClass("step4")) {
+                $('#rent').hide();
+                $('#lost').show();
+            }else if ($(this).hasClass("step3")) {
+              $('#lost').hide();
+              $('#rent').show();
+            }else{
+                $('#rent').hide();
+                $('#lost').hide();
+            }
+        });
+    });
+    //////////////////////////////////////////////////////////////////////////
+    $('.number_only').keyup(function(event) {
+      // skip for arrow keys
+      if(event.which >= 37 && event.which <= 40) return;
+    
+      // format number
+      $(this).val(function(index, value) {
+        return value
+        .replace(/\D/g, "")
+        .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+        ;
+      });
+    });
+    /////////////////////////////////////////////////////////////////////
+</script>
+<script>
+	    $(function() {
+	        $('.image_link').css("cursor","move");
+	        $(".reorder-photos-list").sortable({tolerance: 'pointer'});
+	        //setTimeout(function(){
+    	        $( ".reorder-photos-list li" ).droppable({
+                    drop: function() {
+                        setTimeout(function(){
+                            var h = [];
+                            $(".reorder-photos-list li").each(function(){
+                                var rec_li = $(this).attr('id');
+                                if(rec_li !=null){
+                                    h.push($(this).attr('id').substr(9));
+                                }
+                            });
+                            //alert(h+'hello');
+                            $.ajax({
+                               type:'POST',
+                               url:'{{ url('/')}}/media_reorder',
+                               data:{
+                                   "ids" : h,
+                                   "_token": "{!! csrf_token() !!}"
+                                   },success:function(res) {
+                                       // alert(res);
+                                   }
+                            });
+                            
+                          }, 1000);
+                    }
+                });
+	        //}, 5000);
+	        $('.md_id').on('click', function(){
+	            var id = $(this).attr('data-id');
+	            $.ajax({
+                   type:'POST',
+                   url:'{{ url('/')}}/delete_media_item',
+                   data:{
+                       "pid" : id,
+                       "_token": "{!! csrf_token() !!}"
+                       },success:function(res) {
+                           $('#image_li_'+id).remove();
+                       }
+                });
+	        });
+	        $('.f_id').on('click', function(){
+	            var id = $(this).attr('data-id');
+	            var mid = $(this).attr('module-id');
+	            $('.f_id').removeClass('active');
+	            $(this).addClass('active');
+	            $.ajax({
+                   type:'POST',
+                   url:'{{ url('/')}}/featured_media_item',
+                   data:{
+                       "pid" : id,
+                       "mid" : mid,"ptype" : 'property',
+                       "_token": "{!! csrf_token() !!}"
+                       },success:function(res) {
+                          $('.f_id').css('color', '#bdbdbd');  
+                       }
+                });
+	        });
+	        
+	        $('input.number_only').each(function(){
+                var num = $(this).val();
+                if(num !=''){
+                    var u_num = addCommas(num);
+                    $(this).val(u_num);
+                }
+            });
+	    });
+        function addCommas(nStr){
+        nStr += '';
+        x = nStr.split('.');
+        x1 = x[0];
+        x2 = x.length > 1 ? '.' + x[1] : '';
+        var rgx = /(\d+)(\d{3})/;
+        while (rgx.test(x1)) {
+            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+        }
+        return x1 + x2;
+    }
+	$(document).ready(function() {
+		$('select').select2();
+		//
+		$('#save_all').on('click', function(){
+			$('.tab-pane.active form').submit();
+		});
+		setInterval(function(){ 
+			$('#save_all_alert').trigger('click');
+		},720000);
+		$('#save_all_changes').on('click', function(){
+			$('#save_all').trigger('click');
+		});
+		// add_contact
+			$( "#add_contact" ).select2({
+				placeholder: "Add Contact",
+				ajax: {
+				  url:'{{ url('/')}}/getcontacts',
+				  type: "post",
+				  dataType: 'json',
+				  delay: 250,
+				  data: function (params) {
+					return {
+					   _token: "{!! csrf_token() !!}",
+					   search: params.term // search term
+					};
+				  },
+				  processResults: function (response) {
+					return {
+					  results: response
+					};
+				  },
+				  cache: true
+				}
+			 });
+			 //owner_developer_id
+			 $( "#add_developer" ).select2({
+				placeholder: "Add Developer",
+				ajax: {
+				  url:'{{ url('/')}}/getdeveloper',
+				  type: "post",
+				  dataType: 'json',
+				  delay: 250,
+				  data: function (params) {
+					return {
+					   _token: "{!! csrf_token() !!}",
+					   search: params.term // search term
+					};
+				  },
+				  processResults: function (response) {
+					return {
+					  results: response
+					};
+				  },
+				  cache: true
+				}
+			 });
+	$(".nav-tabs li a").click(function() {
+		var tabclicked = $(this).attr("href");
+		if(tabclicked == '#details_info'){
+			$('#save_all').show();
+		}else{
+			$('#save_all').hide();
+		}
+	  });	
+	});
+	</script>
+@endpush

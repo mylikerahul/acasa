@@ -1,0 +1,13 @@
+User-agent: *
+Disallow: /admin
+Disallow: /user/details/
+Disallow: /public/index.php/
+Disallow: /user/
+Disallow: /projects?page=
+Disallow: /compaired
+Disallow: /penthouse
+Disallow: /password/email
+Disallow: /journals
+Disallow: /login
+Disallow: /properties-for-sale-in-dubai?page=
+Disallow: /terms-conditions
