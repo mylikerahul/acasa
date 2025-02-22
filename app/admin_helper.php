@@ -1,14 +1,14 @@
 <?php
 use Illuminate\Support\Facades\DB;
-use App\Enquire;
-use App\ContactUs;
-use App\Projects;
-use App\Country;
-use App\Properties;
-use App\Internationaldevelopers;
-use App\Developers;
-use App\Media;
-use App\Permission_individual;
+use App\Models\Enquire;
+use App\Models\ContactUs;
+use App\Models\Projects;
+use App\Models\Country;
+use App\Models\Properties;
+use App\Models\Internationaldevelopers;
+use App\Models\Developers;
+use App\Models\Media;
+use App\Models\Permission_individual;
 function input_text($lable,$name,$placeholder,$value=null, $group = null, $attribute=null, $add_more = null, $type=null){
 	$id ='';$class='';$star='';
 	if($attribute == 'id'){

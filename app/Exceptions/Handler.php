@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use Throwable;
 use Exception;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
@@ -27,10 +28,10 @@ class Handler extends ExceptionHandler
      *
      * This is a great spot to send exceptions to Sentry, Bugsnag, etc.
      *
-     * @param  \Exception  $exception
+     * @param  \Throwable  $exception
      * @return void
      */
-    public function report(Exception $exception)
+    public function report(Throwable $exception)
     {
         if ($exception instanceof CustomException) {
             //
@@ -42,59 +43,21 @@ class Handler extends ExceptionHandler
      * Render an exception into an HTTP response.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \Exception  $exception
+     * @param  \Throwable  $exception
      * @return \Illuminate\Http\Response
      */
-     /*
-    public function render($request, Exception $exception)
-    {
-        return parent::render($request, $exception);
-    }
-    */
-
-    
-
-public function render($request, Exception $exception)
+    public function render($request, Throwable $exception)
     {
         if($exception instanceof CustomException) {
-            dd("If you see this message, then its working ok."); // The execution is not getting in to this level, ie, if condition is not true
-            //return response()->view('errors.custom', ['exception'], 500);
+            dd("If you see this message, then its working ok.");
         } else {
-            //echo $exception->getStatusCode(); die;
-            if($exception->getStatusCode()==500){
-                return response(view('errors.custom',compact('exception')), 500);
+            if(method_exists($exception, 'getStatusCode') && $exception->getStatusCode() == 500){
+                return response(view('errors.custom', compact('exception')), 500);
             }
-            //dd($exception); // trigger this. (Image of it's output included)
         }
 
         return parent::render($request, $exception);
     }
-    /*public function render($request, Exception $e)
-    {
-        if($this->isHttpException($e))
-        {
-            switch ($e->getStatusCode()) 
-                {
-                // not found
-                case 404:
-                return response(view('errors.404'), 404);
-                break;
-
-                // internal error
-                case '500':
-                return response(view('errors.404'), 404);
-                break;
-
-                default:
-                    return $this->renderHttpException($e);
-                break;
-            }
-        }
-        else
-        {
-                return parent::render($request, $e);
-        }
-    }*/
 
     /**
      * Convert an authentication exception into an unauthenticated response.

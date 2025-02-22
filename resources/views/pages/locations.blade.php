@@ -85,8 +85,8 @@ h1.heading{font-family: 'Playfair Display';letter-spacing: -0.02em;font-style: n
                     }
 					$comm = get_community_id($location->id);
 					$community_id = $comm->community_id;
-					$property_count = \App\Properties::where(['status'=> 1, 'city_id'=> $community_id])->count();
-					$project_count = \App\Projects::where(['status'=> 1, 'city_id'=> $community_id])->count();
+					$property_count = \App\Models\Properties::where(['status'=> 1, 'city_id'=> $community_id])->count();
+					$project_count = \App\Models\Projects::where(['status'=> 1, 'city_id'=> $community_id])->count();
 					$subcomm_count = count_community_by_community_id($community_id);
 					
                 ?>

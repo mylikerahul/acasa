@@ -301,7 +301,7 @@ if($contac != ''){
 							<select class="w-100 mb-10" name="property_id" id="property_id">
 								<option value="0">Select Property</option>
 								<?php
-								$properties = \App\Properties::where('status', 1)->get();
+								$properties = \App\Models\Properties::where('status', 1)->get();
 								if(!empty($properties)){
 									foreach($properties as $project){
 										$building ='';
@@ -317,7 +317,7 @@ if($contac != ''){
 							<select class="w-100 text" name="project_item_id" id="project_id">
 								<option value="0">Select Project</option>
 								<?php
-								$projects = \App\Projects::where('status', 1)->get();
+								$projects = \App\Models\Projects::where('status', 1)->get();
 								if(!empty($projects)){
 									foreach($projects as $project){
 										$building ='';
@@ -397,13 +397,13 @@ if($contac != ''){
                                     if(!empty($property_id)){
                                     	if(!empty($contact->item_type)){
                                     		if($contact->item_type == 'project'){
-                                    			$project = \App\Projects::where('id', $property_id)->first();
+                                    			$project = \App\Models\Projects::where('id', $property_id)->first();
                                     			$building ='';
                                     			if(!empty($project->BuildingName)){ $building = ' (Building : '.$project->BuildingName.')';}
                                     			echo '<a href="'.url('/new-project/in-dubai/'.$project->project_slug).' ">'.$project->ProjectName.' '.$building.' ID:'.$project->id.'</a>';
                                     		}
                                     		if($contact->item_type == 'property'){
-                                    			$property = \App\Properties::where('id', $property_id)->first();
+                                    			$property = \App\Models\Properties::where('id', $property_id)->first();
                                     			$building ='';
                                     			if(!empty($property->building)){ $building = ' (Building : '.$property->building.')';}
                                     			echo '<a href="'.url('/properties'.$property->property_slug).' ">'.$property->property_name.' '.$building.' ID:'.$property->id.'</a>';

@@ -4,11 +4,11 @@ use Illuminate\Http\Request;
 use DB;
 use App\Webcontrol;
 use App\City;
-use App\Media;
+use App\Models\Media;
 use App\Community;
 use App\SubCommunity;
-use App\Properties;
-use App\Projects;
+use App\Models\Properties;
+use App\Models\Projects;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Crypt; 
 

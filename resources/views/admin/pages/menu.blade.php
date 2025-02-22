@@ -309,14 +309,14 @@ left: 5px;}
                        @if($for_country == 'India')
                         <select class="form-control select2" name="item_link">
     					<option>Indian Properties</option>
-                            @foreach(\App\Properties::where('status' , '1')->where('country' , 103)->orderBy('property_name', 'ASC')->get() as $citem)
+                            @foreach(\App\Models\Properties::where('status' , '1')->where('country' , 103)->orderBy('property_name', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->property_name}}</option>
                             @endforeach
                         </select>
                         @else
                         <select class="form-control select2" name="item_link">
     					<option>International Properties</option>
-                           @foreach(\App\Properties::where('status' , '1')->where('country','!=' , 103)->orderBy('property_name', 'ASC')->get() as $citem)
+                           @foreach(\App\Models\Properties::where('status' , '1')->where('country','!=' , 103)->orderBy('property_name', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->property_name}}</option>
                             @endforeach
                         </select>
@@ -346,14 +346,14 @@ left: 5px;}
                          @if($for_country == 'India')
                         <select class="form-control select2" name="item_link">
     					<option>Indian Projects</option>
-                            @foreach(\App\Projects::where('status' , '1')->where('country' , 103)->orderBy('ProjectName', 'ASC')->get() as $citem)
+                            @foreach(\App\Models\Projects::where('status' , '1')->where('country' , 103)->orderBy('ProjectName', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->ProjectName}}</option>
                             @endforeach
                         </select>
                         @else
                         <select class="form-control select2" name="item_link">
     					<option>International Projects</option>
-                            @foreach(\App\Projects::where('status' , '1')->where('country','!=' , 103)->orderBy('ProjectName', 'ASC')->get() as $citem)
+                            @foreach(\App\Models\Projects::where('status' , '1')->where('country','!=' , 103)->orderBy('ProjectName', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->ProjectName}}</option>
                             @endforeach
                         </select>
@@ -451,7 +451,7 @@ left: 5px;}
                                     @if($item->item_type == 'Properties')
                                     <?php 
                                     if(!empty($item->item_link)){
-                                     $prop = \App\Properties::where('id' , $item->item_link)->first();
+                                     $prop = \App\Models\Properties::where('id' , $item->item_link)->first();
                                      $pr_slug = (!empty($prop->property_slug))? $prop->property_slug : '';
                                      $pr_slug = (!empty($prop->id))? $prop->id : '';
                                      $item_link = url('properties/'.$pr_slug .'/'.Crypt::encryptString($pr_slug));
@@ -482,7 +482,7 @@ left: 5px;}
                                     @elseif($item->item_type == 'Projects')
                                     <?php 
                                     if(!empty($item->item_link)){
-                                     $proj = \App\Projects::where('id' , $item->item_link)->first();
+                                     $proj = \App\Models\Projects::where('id' , $item->item_link)->first();
                                      $pr_id = (!empty($proj->id))? $proj->id : '';
                                      $item_link = url('single_project/'.Crypt::encryptString($pr_id));
                                      $label = (!empty($proj->ProjectName))? $proj->ProjectName : '';

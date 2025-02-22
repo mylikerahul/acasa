@@ -578,7 +578,7 @@
                     <div class="col-sm-12 pt-10 details">
                         <select name="project_id" class="w-100 record-count" record-count="{{(!empty($property->project_id))? 1 : 0}}">
                             <?php 
-                            $devs = \App\Projects::all();
+                            $devs = \App\Models\Projects::all();
                             ?>
                             @foreach($devs as $dev)
                                 <option value="{{$dev->id}}" <?php if($dev->id == $property->project_id || $dev->id == old('project_id')){ echo 'selected'; }else{ echo ''; } ?>>{{$dev->ProjectName}}</option>
@@ -636,7 +636,7 @@
             </div>
             <div class="col-sm-9 p-0">
                 <div class="border">
-                    @php $media_data = \App\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('media_order', 'ASC')->get(); 
+                    @php $media_data = \App\Models\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('media_order', 'ASC')->get(); 
                     $mc = count($media_data);
                     @endphp
                     <div class="col-sm-6 pt-10"><strong>Media Files (W:790 H:444)</strong></div>
@@ -667,7 +667,7 @@
                 </div>
                 <div class="border mt-20">
                     @php 
-                    $fmedia = \App\Media::whereIn('id',explode(',',$property->floor_media_ids))->orderBy('id', 'DESC')->get(); 
+                    $fmedia = \App\Models\Media::whereIn('id',explode(',',$property->floor_media_ids))->orderBy('id', 'DESC')->get(); 
                     $fmc = count($fmedia);
                     @endphp
                     <div class="col-sm-6 pt-10"><strong>Floor Plan</strong></div>
@@ -1245,7 +1245,7 @@
                     <div class="clearfix mt-20"></div>
                     <div class="col-sm-12 pt-10 details" id="view_document">
                         <?php 
-                            $media = \App\Media::where(['module_id'=>$property->id, 'module_type'=>'document'])->get(); 
+                            $media = \App\Models\Media::where(['module_id'=>$property->id, 'module_type'=>'document'])->get(); 
                         ?>
                         @foreach($media as $me)
                         <?php
@@ -2212,7 +2212,7 @@
               </div>
               <div class="modal-body" style=";height: 450px;">
                   <div class="col-sm-9" style="padding:0;height: 420px;overflow:auto;" id="media_data">
-                    @foreach(\App\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=>'property'])->orderBy('id', 'DESC')->get() as $item)
+                    @foreach(\App\Models\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=>'property'])->orderBy('id', 'DESC')->get() as $item)
                         <a data-d="{{ $item->id }}" data-module_id="{{ Crypt::encryptString($item->module_id) }}" data-module_type="{{$item->module_type}}" data-id="{{ Crypt::encryptString($item->id) }}" data-title="{{(!empty($item->title))? $item->title : ''}}" data-sub_title="{{(!empty($item->sub_title))? $item->sub_title : ''}}" data-description="{{(!empty($item->description))? $item->description : ''}}" data-path="{{(!empty($item->path))? url('/').'/public/upload/media/'.$item->path : ''}}" class="p-5 col-sm-2 media_item">
                             <img src="{{ url('/')}}/public/upload/media/{{$item->path}}" class="img-thumbnail u_media_img" />
                         </a>
@@ -2281,7 +2281,7 @@
                   </div>
                   <div class="modal-body" style=";height: 450px;">
                       <div class="col-sm-9" style="padding:0;height: 420px;overflow:auto;" id="floor_data">
-                        @foreach(\App\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=> 'floor_plan'])->orderBy('id', 'DESC')->get() as $item)
+                        @foreach(\App\Models\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=> 'floor_plan'])->orderBy('id', 'DESC')->get() as $item)
                             <a data-d="{{ $item->id }}" data-module_id="{{ Crypt::encryptString($item->module_id) }}" data-module_type="{{$item->module_type}}" data-id="{{ Crypt::encryptString($item->id) }}" data-title="{{(!empty($item->title))? $item->title : ''}}" data-sub_title="{{(!empty($item->sub_title))? $item->sub_title : ''}}" data-description="{{(!empty($item->description))? $item->description : ''}}" data-path="{{(!empty($item->path))? url('/').'/public/upload/media/'.$item->path : ''}}" class="floor_item">
                                   <img src="{{ url('/')}}/public/upload/media/{{$item->path}}" class="img-thumbnail media_img" />
                             </a>

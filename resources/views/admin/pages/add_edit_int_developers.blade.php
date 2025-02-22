@@ -348,7 +348,7 @@
                     				<td>
                     				    <?php
                     				    $media_img_f = '';
-                    				     $fmedia = \App\Media::where('module_id', $property->id)->where('featured', 1)->first();
+                    				     $fmedia = \App\Models\Media::where('module_id', $property->id)->where('featured', 1)->first();
                     				     if(!empty($fmedia->featured)){
                     				         if($fmedia->featured == 1){
                     				             if(!empty($fmedia->path)){

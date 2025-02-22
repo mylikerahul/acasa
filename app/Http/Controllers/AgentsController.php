@@ -1,8 +1,8 @@
 <?php
 namespace App\Http\Controllers;
 use App\User;
-use App\Properties; 
-use App\Projects;
+use App\Models\Properties; 
+use App\Models\Projects;
 use App\Webcontrol;
 use Illuminate\Http\Request;
 use App\Http\Requests;

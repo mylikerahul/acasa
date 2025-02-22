@@ -201,8 +201,8 @@ if(!empty($projects->created_at)){
 					}else{
 					   $gallery[] = $g_ids; 
 					}
-					$gallerys = \App\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
-					$gallerys_f = \App\Media::whereIn('id',$gallery)->where('featured', 1)->first();
+					$gallerys = \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
+					$gallerys_f = \App\Models\Media::whereIn('id',$gallery)->where('featured', 1)->first();
 					if(!empty($gallerys_f->path)){
 						$md_path = public_path().'/upload/media/thumbnail/'.$gallerys_f->path;
 						if(file_exists($md_path)){
@@ -807,7 +807,7 @@ if(!empty($projects->created_at)){
                     }else{
                        $gallery[] = $g_ids; 
                     }
-                    $gallerys = \App\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
+                    $gallerys = \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
                     $pg = 1;
                 ?>
                 @if(!$gallerys->isEmpty())
@@ -867,7 +867,7 @@ if(!empty($projects->created_at)){
     </div>
     <?php 
         $i=1;
-        $f_sales = \App\Properties::where(['status'=>1, 'city_id'=>$projects->city_id])->orderBy('id', 'ASC')->get()->take(3); 
+        $f_sales = \App\Models\Properties::where(['status'=>1, 'city_id'=>$projects->city_id])->orderBy('id', 'ASC')->get()->take(3); 
     ?>
     @if($f_sales->isNotEmpty())
     <div class="section5-sp pt-70 pl-0 pr-0">
@@ -997,7 +997,7 @@ if(!empty($projects->created_at)){
         $min_price = $price_;
 		$max_price = $price_;
 		//->whereBetween('price', [$min_price, $max_price]);
-        $f_sales = \App\Projects::where(['status'=>1])
+        $f_sales = \App\Models\Projects::where(['status'=>1])
 		->where('id', '!=', $projects->id)
 		->orWhereBetween('price', [$min_price, $max_price])
 		->where('city_id',$projects->city_id)
@@ -1013,7 +1013,7 @@ if(!empty($projects->created_at)){
         			  </div>
         			  <?php
                         $media_img_f = '';
-                        $fmedias = \App\Media::where('module_id', $item->id)->where('module_type', 'project')->limit(1)->get();
+                        $fmedias = \App\Models\Media::where('module_id', $item->id)->where('module_type', 'project')->limit(1)->get();
                         
                         $commu = (!empty($item->BuildingName))? $item->BuildingName : '';
                         if(!empty($item->city_id)){

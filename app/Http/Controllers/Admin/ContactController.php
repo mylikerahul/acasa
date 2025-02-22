@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers\Admin;
 use Auth;
-use App\Projects;
+use App\Models\Projects;
 use App\Internationaldevelopers;
 use App\User;
 use App\Employee;
@@ -12,7 +12,7 @@ use App\Contactdevelopers;
 use App\Contactvendors;
 use App\Individual;
 use App\Lead_comments;
-use App\Properties;
+use App\Models\Properties;
 use App\PropertyGallery;
 use App\Enquire;
 use App\ContactUs;

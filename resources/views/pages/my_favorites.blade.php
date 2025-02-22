@@ -20,10 +20,10 @@
 							<?php 
 							$type = $item->type;
 							if($type == 'property'){
-								$property = \App\Properties::where('id', $item->property_id)->first();
+								$property = \App\Models\Properties::where('id', $item->property_id)->first();
 							}
 							if($type == 'project'){
-								$property = \App\Projects::where('id', $item->property_id)->first();
+								$property = \App\Models\Projects::where('id', $item->property_id)->first();
 							}
 							?>
 							

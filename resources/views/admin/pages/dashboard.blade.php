@@ -1184,12 +1184,12 @@
                 </div>
 
                 <?php
-                $tenth = \App\Properties::select(DB::raw('count(id) as `data`'), DB::raw("DATE_FORMAT(complete_date, '%m-%Y') new_date"), DB::raw('YEAR(complete_date) year, MONTH(complete_date) month'))
+                $tenth = \App\Models\Properties::select(DB::raw('count(id) as `data`'), DB::raw("DATE_FORMAT(complete_date, '%m-%Y') new_date"), DB::raw('YEAR(complete_date) year, MONTH(complete_date) month'))
                     ->groupby('complete_date')
                     ->get();
                 //print_r($tenth);
                 
-                $internationalprojects = \App\Projects::select('id', 'created_at')
+                $internationalprojects = \App\Models\Projects::select('id', 'created_at')
                     ->where('country', '250')
                     ->get()
                     ->groupBy(function ($date) {
@@ -1214,7 +1214,7 @@
                     }
                 }
                 
-                $indianprojects = \App\Projects::select('id', 'created_at')
+                $indianprojects = \App\Models\Projects::select('id', 'created_at')
                     ->where('country', '103')
                     ->get()
                     ->groupBy(function ($date) {
@@ -1290,7 +1290,7 @@
                                 {
                                     name: "{{ $type->types }}",
                                     <?php
-                                    $indianproperties = \App\Properties::select('id', 'created_at')
+                                    $indianproperties = \App\Models\Properties::select('id', 'created_at')
                                         ->where(['country' => '250', 'property_type' => $type->id])
                                         ->get()
                                         ->groupBy(function ($date) {
@@ -1504,7 +1504,7 @@
                                 {
                                     name: "{{ $type->types }}",
                                     <?php
-                                    $indianproperties = \App\Properties::select('id', 'created_at')
+                                    $indianproperties = \App\Models\Properties::select('id', 'created_at')
                                         ->where(['country' => '103', 'property_type' => $type->id])
                                         ->get()
                                         ->groupBy(function ($date) {

@@ -1,6 +1,10 @@
+@php
+use Illuminate\Support\Str;
+@endphp
 @extends("app")
 @section('head_image', config('app.url').'public/assets/logo' . '.png' . '.webp')
 @section("content")
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@300;400;500;600;700&display=swap');
@@ -276,8 +280,13 @@
 			<div class="section2 property mpb-0 mpt-40">
 				<?php 
 				$i=1;
-				//$f_sales = \App\Properties::where(['featured_property'=>1])->orderBy('id', 'desc')->groupBy('project_id')->orderBy('updated_at', 'desc')->inRandomOrder()->get()->take(3); 
-				$f_sales = \App\Properties::where('featured_property', '!=','')->groupBy('project_id')->orderBy('id', 'desc')->get()->take(3); 
+				//$f_sales = \App\Models\Properties::where(['featured_property'=>1])->orderBy('id', 'desc')->groupBy('project_id')->orderBy('updated_at', 'desc')->inRandomOrder()->get()->take(3); 
+				// $f_sales = \App\Models\Properties::where('featured_property', '!=','')->groupBy('project_id')->orderBy('id', 'desc')->get()->take(3); 
+				$f_sales = \App\Models\Properties::where('featured_property', '!=', '')
+    ->groupBy('project_id')
+    ->latest('id')
+    ->take(3)
+    ->get();
 				$comp_item = session_property();
 				?>
 				<p class="fs-48 pf ls-02 text-start fw-400 c-black lh-72">Featured Properties</p>
@@ -539,7 +548,7 @@
 		</div>
 		<div class="row pt-112 mpt-56 p-56 mpb-0 home_slider our_blog" id="load_more_blogs">
                     <center><p class="pb-36 pf fs-48 fw-400 m-text-left mb-0">Blogs</p></center>
-					<?php $blogs = \App\Blog::where('status', 1)->orderBy('id', 'desc')->limit(4)->get(); ?>
+					<?php $blogs = \App\Models\Blog::where('status', 1)->orderBy('id', 'desc')->limit(4)->get(); ?>
                     @if(count($blogs)>0)
                     <?php $i = 1; $i1 = 1;
                     $mc = count($blogs);

@@ -1,32 +1,38 @@
 <?php
-use App\Settings;
-use App\User;
-use App\Developers;
-use App\Internationaldevelopers;
-use App\Currency;
-use App\Minareaunit;
-use App\City_data;
-use App\Community_data;
-use App\Sub_community_data;
-use App\Project_data;
-use App\Property_locations;
-use App\Media;
-use App\SavedProperty;
-use App\City;
-use App\Target;
-use App\State;
-use App\SubCommunity;
-use App\Community;
-use App\Lifestyle;
-use App\Column_action;
-use App\Country;
-use App\Properties;
-use App\Projects;
-use App\Types;
-use App\Menus;
-use App\MenuItems;
+use App\Models\Settings;
+use App\Models\User;
+use App\Models\Developers;
+use App\Models\Internationaldevelopers;
+use App\Models\Currency;
+use App\Models\Minareaunit;
+use App\Models\City_data;
+use App\Models\Community_data;
+use App\Models\Sub_community_data;
+use App\Models\Project_data;
+use App\Models\Property_locations;
+use App\Models\Media;
+use App\Models\SavedProperty;
+use App\Models\City;
+use App\Models\Target;
+use App\Models\State;
+use App\Models\SubCommunity;
+use App\Models\Community;
+use App\Models\Lifestyle;
+use App\Models\Column_action;
+use App\Models\Country;
+use App\Models\Properties;
+use App\Models\Projects;
+use App\Models\Types;
+use App\Models\Menus;
+use App\Models\MenuItems;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
  
+if (!function_exists('str_limit')) {
+    function str_limit($string, $limit = 100, $end = '...') {
+        return Str::limit($string, $limit, $end);
+    }
+}
 if (! function_exists('getcong')) {
 
     function getcong($key)
@@ -595,7 +601,7 @@ function product_item($item , $col=null){
 					</label>
 				  </div>';
 	$media_img_f = '';
-	$fmedias = Media::where('module_id', $id)->where('module_type', 'project')->orderBy('featured', 1)->get()->take(5);
+	$fmedias = Media::where('module_id', $id)->where('module_type', 'project')->orderBy('featured','desc')->get()->take(5);
 	$commu = (!empty($item->BuildingName))? $item->BuildingName : '';
 	if(!empty($item->city_id)){
 		$cid = get_community_data($item->city_id);

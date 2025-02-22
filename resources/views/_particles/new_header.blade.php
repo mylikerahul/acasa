@@ -40,8 +40,8 @@
 				$for_country = 'Dubai'; 
 				$i = 1;
 				?>
-				@foreach(\App\Menus::where([['status' , '1'], ['for_country' , $for_country]])->orderBy('order_num', 'ASC')->get() as $menu)
-					<?php $submenu = count(\App\Submenu::where([['parent' , $menu->id],['status', '1']])->orderBy('id')->get()); ?>
+				@foreach(\App\Models\Menus::where([['status' , '1'], ['for_country' , $for_country]])->orderBy('order_num', 'ASC')->get() as $menu)
+					<?php $submenu = count(\App\Models\Submenu::where([['parent' , $menu->id],['status', '1']])->orderBy('id')->get()); ?>
 					<!--dropdown-->
 					<li class="nav-item @if($submenu > 0) @endif {{@$menu->name}}" id="menu_{{$i}}">
 						<?php
@@ -95,7 +95,7 @@
 												<div class="{{$cl}} box-{{$c}}">
 													<div class="menu-item-box">
 													<ul class="mega-links">
-													@foreach(\App\Submenu::where([['parent' , $menu->id],['status', '1']])->orderBy('item_order')->get() as $item)
+													@foreach(\App\Models\Submenu::where([['parent' , $menu->id],['status', '1']])->orderBy('item_order')->get() as $item)
 														<?php 
 															$label = (!empty($item->label))? $item->label : ''; 
 															$item_link = (!empty($item->item_link))? $item->item_link : '';
@@ -105,7 +105,7 @@
 															@if($item->item_type == 'Properties')
 															<?php 
 															if(!empty($item->item_link)){
-																 $prop = \App\Properties::where('id' , $item->item_link)->where('status', 1)->first();
+																 $prop = \App\Models\Properties::where('id' , $item->item_link)->where('status', 1)->first();
 																 if(!empty($prop)){
 																 $p_slug = (!empty($prop->property_slug))? $prop->property_slug : '';
 																 $p_id = (!empty($prop->id))? $prop->id : '';
@@ -152,7 +152,7 @@
 															@elseif($item->item_type == 'Projects')
 															<?php 
 															if(!empty($item->item_link)){
-																 $proj = \App\Projects::where('id' , $item->item_link)->where('status', 1)->first();
+																 $proj = \App\Models\Projects::where('id' , $item->item_link)->where('status', 1)->first();
 																 $p_id=(!empty($proj->id))? $proj->id : '';
 																 $p_name= (!empty($proj->ProjectName))? $proj->ProjectName : '';
 																 
@@ -172,7 +172,7 @@
 																$location .= (!empty($proj->state_id))? get_city_data($proj->state_id)->name : '';
 																$media_img_f = '';
 																if(!empty($proj->id)){
-																	 $fmedia = \App\Media::where('module_id', $proj->id)->where('featured', 1)->where('status', 1)->first();
+																	 $fmedia = \App\Models\Media::where('module_id', $proj->id)->where('featured', 1)->where('status', 1)->first();
 																	 if(!empty($fmedia->featured)){
 																		 if($fmedia->featured == 1){
 																			 if(!empty($fmedia->path)){

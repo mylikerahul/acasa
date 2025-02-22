@@ -1,30 +1,30 @@
 <?php
 namespace App\Http\Controllers\Admin;
 use Auth;
-use App\Column_action;
-use App\User;
-use App\Properties;
-use App\Projects;
-use App\PropertyGallery;
-use App\Enquire;
-use App\Types;
-use App\City;
-use App\Country;
-use App\State;
-use App\SubCommunity;
-use App\Community;
-use App\Lifestyle;
-use App\ContactUs;
-use App\Facilities;
-use App\Payment_plan;
-use App\Units;
-use App\Property_locations;
-use App\Propertiesprices;
-use App\Commercialamenities;
+use App\Models\Column_action;
+use App\Models\User;
+use App\Models\Properties;
+use App\Models\Projects;
+use App\Models\PropertyGallery;
+use App\Models\Enquire;
+use App\Models\Types;
+use App\Models\City;
+use App\Models\Country;
+use App\Models\State;
+use App\Models\SubCommunity;
+use App\Models\Community;
+use App\Models\Lifestyle;
+use App\Models\ContactUs;
+use App\Models\Facilities;
+use App\Models\Payment_plan;
+use App\Models\Units;
+use App\Models\Property_locations;
+use App\Models\Propertiesprices;
+use App\Models\Commercialamenities;
 use App\Http\Requests;
 use Illuminate\Http\Request;
 use Session;
-use App\Media;
+use App\Models\Media;
 use Intervention\Image\Facades\Image; 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Crypt;
@@ -453,7 +453,7 @@ class PropertiesController extends MainAdminController
             if($exclusive_status != ''){
                 $data['exclusive_status'] = $request->input('exclusive_status');
             }
-			$fmedia = \App\Media::where(['module_id'=>$decrypted_id, 'module_type'=>'property', 'featured'=> 1])->first();
+			$fmedia = \App\Models\Media::where(['module_id'=>$decrypted_id, 'module_type'=>'property', 'featured'=> 1])->first();
 			if(!empty($fmedia->featured)){
 				if($fmedia->featured == 1){
 					if($exclusive_status == '' || $exclusive_status == 'Exclusive' || $exclusive_status == 'Non-Exclusive'){

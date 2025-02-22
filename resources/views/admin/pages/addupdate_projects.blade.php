@@ -648,7 +648,7 @@ a{text-decoration:none !important; }
             </div>
             <div class="col-sm-9 p-0">
                 <div class="border">
-                    @php $media_data = \App\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('media_order', 'ASC')->get(); 
+                    @php $media_data = \App\Models\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('media_order', 'ASC')->get(); 
                     $mc = count($media_data);
                     @endphp
                     <div class="col-sm-6 pt-10"><strong>Media Files (W:790 H:444)</strong></div>
@@ -680,7 +680,7 @@ a{text-decoration:none !important; }
                 </div>
                 <div class="border mt-20">
                     @php 
-                    $fmedia = \App\Media::whereIn('id',explode(',',$property->floor_media_ids))->orderBy('id', 'DESC')->get(); 
+                    $fmedia = \App\Models\Media::whereIn('id',explode(',',$property->floor_media_ids))->orderBy('id', 'DESC')->get(); 
                     $fmc = count($fmedia);
                     @endphp
                     <div class="col-sm-6 pt-10"><strong>Floor Plan</strong></div>
@@ -1297,7 +1297,7 @@ a{text-decoration:none !important; }
                     <div class="clearfix mt-20"></div>
                     <div class="col-sm-12 pt-10 details" id="view_document">
                         <?php 
-                            $media = \App\Media::where(['module_id'=>$property->id, 'module_type'=>'document'])->get(); 
+                            $media = \App\Models\Media::where(['module_id'=>$property->id, 'module_type'=>'document'])->get(); 
                         ?>
                         @foreach($media as $me)
                         <?php
@@ -2274,7 +2274,7 @@ a{text-decoration:none !important; }
                             <?php 
 							$country_id = (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250;
 							//where('country',$country_id)->
-							$properties = \App\Properties::where('status', 1)->get(); 
+							$properties = \App\Models\Properties::where('status', 1)->get(); 
 							?>
 							<div class="w-100 m-0">
 							<?php 
@@ -2289,7 +2289,7 @@ a{text-decoration:none !important; }
 								   $p_ids[] = $pp_ids; 
 								}
 								
-								$prop_exis = \App\Properties::where('project_id', $property->id)->where('status', 1)->get(); 
+								$prop_exis = \App\Models\Properties::where('project_id', $property->id)->where('status', 1)->get(); 
 								$p2_ids = array();
 								foreach($prop_exis as $prop_exi){
 								    $p2_ids[] = $prop_exi->id;
@@ -2321,7 +2321,7 @@ a{text-decoration:none !important; }
 										}
 										$projname1 = '';
 										if(!empty($item->project_id)){
-											$proj = \App\Projects::where('id', $item->project_id)->select('ProjectName')->first();
+											$proj = \App\Models\Projects::where('id', $item->project_id)->select('ProjectName')->first();
 											$projname1 =$proj->ProjectName;
 										}
 										$dev_name1 = '';
@@ -2636,7 +2636,7 @@ a{text-decoration:none !important; }
 				<div>
 					@if(!empty($property->gallery_media_ids))
 						<?php
-							$media_data1 = \App\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('featured', 'desc')->first();
+							$media_data1 = \App\Models\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('featured', 'desc')->first();
 						?>			
 									@if(!empty($media_data1->path))
 									<span id="image_li_{{$media_data1->id}}" >
@@ -2835,7 +2835,7 @@ a{text-decoration:none !important; }
               </div>
               <div class="modal-body" style="height: 450px;">
                   <div class="col-sm-9" style="padding:0;height: 420px;overflow:auto;" id="media_data">
-                    @foreach(\App\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=>'project'])->orderBy('id', 'DESC')->get() as $item)
+                    @foreach(\App\Models\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=>'project'])->orderBy('id', 'DESC')->get() as $item)
                         <a data-d="{{ $item->id }}" data-module_id="{{ Crypt::encryptString($item->module_id) }}" data-module_type="{{$item->module_type}}" data-id="{{ Crypt::encryptString($item->id) }}" data-title="{{(!empty($item->title))? $item->title : ''}}" data-sub_title="{{(!empty($item->sub_title))? $item->sub_title : ''}}" data-description="{{(!empty($item->description))? $item->description : ''}}" data-path="{{(!empty($item->path))? url('/').'/public/upload/media/'.$item->path : ''}}" class="media_item">
                               <img src="{{ url('/')}}/public/upload/media/{{$item->path}}" class="img-thumbnail media_img" />
                         </a>
@@ -2903,7 +2903,7 @@ a{text-decoration:none !important; }
                   </div>
                   <div class="modal-body" style=";height: 450px;">
                       <div class="col-sm-9" style="padding:0;height: 420px;overflow:auto;" id="floor_data">
-                        @foreach(\App\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=> 'floor_plan'])->orderBy('id', 'DESC')->get() as $item)
+                        @foreach(\App\Models\Media::where(['status'=>1, 'module_id'=>$property->id, 'module_type'=> 'floor_plan'])->orderBy('id', 'DESC')->get() as $item)
                             <a data-d="{{ $item->id }}" data-module_id="{{ Crypt::encryptString($item->module_id) }}" data-module_type="{{$item->module_type}}" data-id="{{ Crypt::encryptString($item->id) }}" data-title="{{(!empty($item->title))? $item->title : ''}}" data-sub_title="{{(!empty($item->sub_title))? $item->sub_title : ''}}" data-description="{{(!empty($item->description))? $item->description : ''}}" data-path="{{(!empty($item->path))? url('/').'/public/upload/media/'.$item->path : ''}}" class="floor_item">
                                   <img src="{{ url('/')}}/public/upload/media/{{$item->path}}" class="img-thumbnail media_img" />
                             </a>

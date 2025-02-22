@@ -351,7 +351,7 @@
                                                             <select class="w-100 mb-10" name="property_id" id="property_id2">
                                                                 <option>Select Property</option>
                                                                 <?php
-                                                                $projects = \App\Projects::where('status', 1)->get();
+                                                                $projects = \App\Models\Projects::where('status', 1)->get();
                                                                 if(!empty($projects)){
                                                                     foreach($projects as $project){
                                                                         $building ='';
@@ -369,7 +369,7 @@
                                                             <select class="w-100 mb-10" name="project_id2" id="project_id">
                                                                 <option>Select Project</option>
                                                                 <?php
-                                                                $properties = \App\Properties::where('status', 1)->get();
+                                                                $properties = \App\Models\Properties::where('status', 1)->get();
                                                                 if(!empty($properties)){
                                                                     foreach($properties as $project){
                                                                         $building ='';
@@ -612,7 +612,7 @@
                                                             <select class="w-100 mb-10" name="property_id" id="property_id">
                                                                 <option value="0">Select Property</option>
                                                                 <?php
-                                                                $properties = \App\Properties::where('status', 1)->get();
+                                                                $properties = \App\Models\Properties::where('status', 1)->get();
                                                                 if(!empty($properties)){
                                                                     foreach($properties as $project){
                                                                         $building ='';
@@ -630,7 +630,7 @@
                                                             <select class="w-100 mb-10" name="project_item_id" id="project_id">
                                                                 <option value="0">Select Project</option>
                                                                 <?php
-                                                                $projects = \App\Projects::where('status', 1)->get();
+                                                                $projects = \App\Models\Projects::where('status', 1)->get();
                                                                 if(!empty($projects)){
                                                                     foreach($projects as $project){
                                                                         $building ='';
@@ -1022,7 +1022,7 @@
                             $uid ='';
                             $img = '<img class="img-responsive" src="'. URL::asset('public/upload/gallery/default_property.gif') .'" />';
                             if($v['type'] =='project'){
-                                $item = \App\Projects::where('id', $k)->first();
+                                $item = \App\Models\Projects::where('id', $k)->first();
                                 if(!empty($item->agent_id)){ $uid = $item->agent_id; }
                                 if(!empty($item->user_id)){ $uid = $item->user_id; }
                                 
@@ -1032,7 +1032,7 @@
                                 }
                             }
                             if($v['type'] =='property'){
-                                $item = \App\Properties::where('id', $k)->first();
+                                $item = \App\Models\Properties::where('id', $k)->first();
                                 if(!empty($item->agent_id)){ $uid = $item->agent_id; }
                                 if(!empty($item->user_id)){ $uid = $item->user_id; }
                                 $title = (!empty($item->property_name))? $item->property_name : '';

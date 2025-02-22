@@ -96,7 +96,7 @@
 			<div class="section2 property mpb-0 mpt-40 mpl-16 mpr-16">
 				<?php 
 				$i=1;
-				$f_sales = \App\Properties::where(['featured_property'=>1])->orderBy('id', 'ASC')->inRandomOrder()->get()->take(3); 
+				$f_sales = \App\Models\Properties::where(['featured_property'=>1])->orderBy('id', 'ASC')->inRandomOrder()->get()->take(3); 
 				$comp_item = session_property();
 				?>
 				<h3 class="heading">Featured Properties</h3>

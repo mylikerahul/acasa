@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Auth;
 use App\User;
 use App\PaymentTransaction;
-use App\Properties;
+use App\Models\Properties;
 
 use App\Http\Requests;
 use Illuminate\Http\Request;

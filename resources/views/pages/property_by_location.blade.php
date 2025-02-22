@@ -298,8 +298,8 @@ html,body {height: 100%;margin: 0;padding: 0;}
 							}
 							$comm = get_community_id($location->id);
 							$sub_community_id = (!empty($locat->id))? $locat->id : 0;
-							$property_count = \App\Properties::where(['status'=> 1, 'community_id'=> $sub_community_id])->count();
-							$project_count = \App\Projects::where(['status'=> 1, 'community_id'=> $sub_community_id])->count();
+							$property_count = \App\Models\Properties::where(['status'=> 1, 'community_id'=> $sub_community_id])->count();
+							$project_count = \App\Models\Projects::where(['status'=> 1, 'community_id'=> $sub_community_id])->count();
 						$th_img = '';
 						$img_path = url('/public/upload/default.webp');
 						$loca_img = (!empty($location->img))? $location->img : '';
@@ -483,7 +483,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 			<div class="section2 property mpb-0 mpt-40 mpl-16 mpr-16">
 				<?php 
 				$i=1;
-				$f_sales = \App\Properties::where(['featured_property'=>1])->orderBy('id', 'ASC')->inRandomOrder()->get()->take(3); 
+				$f_sales = \App\Models\Properties::where(['featured_property'=>1])->orderBy('id', 'ASC')->inRandomOrder()->get()->take(3); 
 				$comp_item = session_property();
 				?>
 				<h2 class="heading">Featured Properties</h2>

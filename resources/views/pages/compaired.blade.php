@@ -135,7 +135,7 @@
                                     $mclass='col-6';
                                 }
 								/*###############################*/
-								$mq = \App\Media::where(['module_id'=>$property->id,'module_type'=>'property']);
+								$mq = \App\Models\Media::where(['module_id'=>$property->id,'module_type'=>'property']);
 								$pmg = $mq->where('featured', 1)->first();
 								$pmg1 = $mq->first();
 								$m_path = (!empty($pmg->path))? $pmg->path : '';
@@ -153,7 +153,7 @@
 								}else{
 								   $gallery[] = $g_ids; 
 								}
-								$gallerys_f = \App\Media::whereIn('id',$gallery)->where('featured', 1)->orWhere('featured', NULL)->first();
+								$gallerys_f = \App\Models\Media::whereIn('id',$gallery)->where('featured', 1)->orWhere('featured', NULL)->first();
 								$gpath = (!empty($gallerys_f->path))? $gallerys_f->path : '';
 								$gallerys_t = ($gpath !='')? public_path('/upload/media/thumbnail').'/'.$gpath : '';
 								$gallerys_b = ($gpath !='')? public_path('/upload/media/media').'/'.$gpath : '';

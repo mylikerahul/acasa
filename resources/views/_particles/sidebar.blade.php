@@ -86,7 +86,7 @@
           <div class="featured-properties">
             <div class="property-box">
               
-              @foreach(\App\Properties::where('featured_property',1)->orderBy('id','desc')->take(3)->get() as $property)
+              @foreach(\App\Models\Properties::where('featured_property',1)->orderBy('id','desc')->take(3)->get() as $property)
               <a href="{{ url('properties/'.$property->property_slug.'/'.Crypt::encryptString($property->id)) }}" class="clearfix">
                 <span class="img-container col-xs-4">
                   <img src="{{ URL::asset('upload/properties/'.$property->featured_image.'-s.jpg') }}" alt="Image of Property">

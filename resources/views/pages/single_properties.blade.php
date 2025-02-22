@@ -582,12 +582,12 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
                                $gallery[] = $g_ids; 
                             }
 							
-                            $gallerys = \App\Media::where('module_type','property')
+                            $gallerys = \App\Models\Media::where('module_type','property')
 							->whereIn('id',$gallery)
 							->orderBy('media_order')
 							->get();
 							
-                            $gallerys_f = \App\Media::where(['featured' => 1, 'module_type'=>'property'])
+                            $gallerys_f = \App\Models\Media::where(['featured' => 1, 'module_type'=>'property'])
 							->whereIn('id',$gallery)
 							->first();
 
@@ -1159,8 +1159,8 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
 								<?php
 								$property_count = 0;
 								$project_count =0;
-								$property_count = \App\Properties::where(['status'=> 1, 'city_id'=>$projects->city_id])->count();
-								$project_count = \App\Projects::where(['status'=> 1, 'city_id'=>$projects->city_id])->count();
+								$property_count = \App\Models\Properties::where(['status'=> 1, 'city_id'=>$projects->city_id])->count();
+								$project_count = \App\Models\Projects::where(['status'=> 1, 'city_id'=>$projects->city_id])->count();
 								?>
 								<div class="crop img-loca m-bg-s" style="background-image:url('{{$l_img}}')"></div>
 								<p class="text-left fs-36 pt-18 lh-44 pb-3 mb-0 com">{{$com_name}}</p>
@@ -1256,7 +1256,7 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
 									}else{
 									   $gallery[] = $g_ids; 
 									}
-									$gallerys = \App\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
+									$gallerys = \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
 									$pg = 1;
 								?>
 								@if(!$gallerys->isEmpty())
@@ -1278,7 +1278,7 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
 				$i=1;
 				$price_min = $projects->price - 10000;
 				$price_max = $projects->price + 10000;
-				$f_sales = \App\Properties::where(['status'=>1])
+				$f_sales = \App\Models\Properties::where(['status'=>1])
 				->whereBetween('price', [$price_min, $price_max])
 				->where('id', '!=', $projects->id)
 				->orderBy('id', 'ASC')->get()->take(4); 

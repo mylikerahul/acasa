@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 use Auth;
 use App\User;
 use App\Emailer;
-use App\Projects;
+use App\Models\Projects;
 use App\ContactUs;
 use App\Column_action;
 use Carbon\Carbon;

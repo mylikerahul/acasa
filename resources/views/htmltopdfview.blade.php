@@ -64,7 +64,7 @@ $sub_props = \App\Units::where('module_id', $data->id)->where('module_type', 'pr
 				<span style="width:100%;font-size:14px;color:#545454;font-family:'Inter';padding-bottom:8px;">{{ (!empty($data->city_id))? get_community_data($data->city_id)->name.',' : ''}} {{ (!empty($data->state_id))? get_city_data($data->state_id)->name : ''}}</span>
             </div>
 			<div style="width:100%; float:left; padding-top:8px;padding-bottom:16px;">
-                <?php $pmg = \App\Media::where('module_id',$data->id)->where('featured', 1)->first(); ?>
+                <?php $pmg = \App\Models\Media::where('module_id',$data->id)->where('featured', 1)->first(); ?>
                 @if(!empty($pmg->path))
 					<img style="width:100%; float:left; min-height: 294px;" src="{{ url('/')}}/public/upload/media/{{ $pmg->path}}" />
                 @else
@@ -133,7 +133,7 @@ $sub_props = \App\Units::where('module_id', $data->id)->where('module_type', 'pr
                         }else{
                            $gallery[] = $g_ids; 
                         }
-                        $gallerys = \App\Media::whereIn('id',$gallery)->orderBy('media_order')->take(4)->get();
+                        $gallerys = \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->take(4)->get();
 						$g=1;
                     ?>
                      @if(!$gallerys->isEmpty())
@@ -176,7 +176,7 @@ $sub_props = \App\Units::where('module_id', $data->id)->where('module_type', 'pr
             <div class="page-break"></div>
 			<div class="w_100"><p>&nbsp;</p></div>
 			<div style="width:100%; float:left; margin-top: -20px;">
-                <?php $pmg = \App\Media::whereIn('id',$gallery)->orderBy('id', 'desc')->first(); ?>
+                <?php $pmg = \App\Models\Media::whereIn('id',$gallery)->orderBy('id', 'desc')->first(); ?>
                 @if(!empty($pmg->path))
                 <img style="width:100%; float:left; min-height: 294px;" src="{{ url('/')}}/public/upload/media/{{ $pmg->path}}" />
                 @else

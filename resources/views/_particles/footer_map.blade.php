@@ -2,7 +2,7 @@
   
   var data = { "count": 1,
       "property": [
-        @foreach(\App\Properties::where('status','1')->orderBy('id','desc')->get() as $property)
+        @foreach(\App\Models\Properties::where('status','1')->orderBy('id','desc')->get() as $property)
 
           {
           "pId": 'map/'+{{$property->id}},

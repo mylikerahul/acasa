@@ -1,11 +1,11 @@
 <?php
 namespace App\Console\Commands;
 use Illuminate\Console\Command;
-use App\Cron;
-use App\ContactUs;
-use App\Enquire;
-use App\Projects;
-use App\Properties;
+use App\Models\Cron;
+use App\Models\ContactUs;
+use App\Models\Enquire;
+use App\Models\Projects;
+use App\Models\Properties;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\DB;
 use Session;

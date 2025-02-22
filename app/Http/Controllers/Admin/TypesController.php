@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use Auth;
 use App\User;
-use App\Properties;
+use App\Models\Properties;
 use App\PropertyGallery;
 use App\Enquire;
 use App\Types;

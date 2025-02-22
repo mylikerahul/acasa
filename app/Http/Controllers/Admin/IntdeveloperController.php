@@ -4,8 +4,8 @@ use Auth;
 use App\Column_action;
 use App\User;
 use App\Internationaldevelopers;
-use App\Properties;
-use App\Projects;
+use App\Models\Properties;
+use App\Models\Projects;
 
 use Carbon\Carbon;
 use App\Http\Requests;

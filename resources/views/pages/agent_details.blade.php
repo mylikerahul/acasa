@@ -136,7 +136,7 @@
                     			  </div>
                     			  <?php
                                     $media_img_f = '';
-                                    $fmedias = \App\Media::where('module_id', $item->id)->where('module_type', 'project')->limit(1)->get();
+                                    $fmedias = \App\Models\Media::where('module_id', $item->id)->where('module_type', 'project')->limit(1)->get();
                                     
                                     $commu = (!empty($item->BuildingName))? $item->BuildingName : '';
                                     if(!empty($item->city_id)){

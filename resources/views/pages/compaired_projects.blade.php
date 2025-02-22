@@ -113,7 +113,7 @@
 								$link = url('/dubai/'.$commu.''. $property->project_slug);
 
                                 $img_path = url('/public/upload/properties');
-                                $pmg = \App\Media::where(['module_id'=>$property->id,'module_type'=>'project','featured'=> 1])->first();
+                                $pmg = \App\Models\Media::where(['module_id'=>$property->id,'module_type'=>'project','featured'=> 1])->first();
                                 $price = '';
                                 if(!empty($property->price)){
                         		    //$curr_id = (!empty($property->currency_id))? get_currency_id($property->currency_id) : '';

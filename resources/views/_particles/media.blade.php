@@ -21,7 +21,7 @@
       </div>
       <div class="modal-body" style=";height: 450px;">
           <div class="col-sm-9" style="padding:0;height: 420px;overflow:auto;" id="media_data">
-            @foreach(\App\Media::where('status',1)->orderBy('id', 'DESC')->get() as $item)
+            @foreach(\App\Models\Media::where('status',1)->orderBy('id', 'DESC')->get() as $item)
                 <a data-d="{{ $item->id }}" data-module_id="{{ Crypt::encryptString($item->module_id) }}" data-module_type="{{$item->module_type}}" data-id="{{ Crypt::encryptString($item->id) }}" data-title="{{(!empty($item->title))? $item->title : ''}}" data-sub_title="{{(!empty($item->sub_title))? $item->sub_title : ''}}" data-description="{{(!empty($item->description))? $item->description : ''}}" data-path="{{(!empty($item->path))? url('/').'/public/upload/media/'.$item->path : ''}}" class="media_item">
                       <img src="{{ url('/')}}/public/upload/media/{{$item->path}}" class="img-thumbnail media_img" />
                       

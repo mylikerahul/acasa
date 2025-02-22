@@ -96,7 +96,7 @@
             	$type = $item->type;
             	$title = '';
             	if($type == 'property'){
-            	    $property = \App\Properties::where('id', $item->property_id)->first();
+            	    $property = \App\Models\Properties::where('id', $item->property_id)->first();
             	    $link =url($property->property_slug);
             	    $building = $property->building;
             	    $title = str_limit($property->property_name, 35);
@@ -109,7 +109,7 @@
             		}
             	}
             	if($type == 'project'){
-            	    $property = \App\Projects::where('id', $item->property_id)->first();
+            	    $property = \App\Models\Projects::where('id', $item->property_id)->first();
             	    
                     $commu = (!empty($property->BuildingName))? $property->BuildingName : '';
                     if(!empty($property->city_id)){
@@ -130,7 +130,7 @@
             		    <a href="{{$link}}" class="img-container">
                             <?php 
                 			    $pp_id = (!empty($property->id))? $property->id : 0;
-                			    $pmg = \App\Media::where(['module_id'=>$pp_id,'module_type'=>'property','featured'=> 1])->first(); 
+                			    $pmg = \App\Models\Media::where(['module_id'=>$pp_id,'module_type'=>'property','featured'=> 1])->first(); 
                 			?>
                             @if(!empty($pmg->path))
                                 <img class="card-img-top mh-active" src="{{ url('/')}}/public/upload/media/thumbnail/{{ $pmg->path}}" alt="{{$title}}" />

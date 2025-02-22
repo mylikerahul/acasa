@@ -341,8 +341,8 @@ button.mfp-arrow{height: 44px !important;}
 					}else{
 					   $gallery[] = $g_ids; 
 					}
-					$gallerys = \App\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
-					$gallerys_f = \App\Media::whereIn('id',$gallery)->where('featured', 1)->first();
+					$gallerys = \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
+					$gallerys_f = \App\Models\Media::whereIn('id',$gallery)->where('featured', 1)->first();
 					if(!empty($gallerys_f->path)){
 						$md_path = public_path().'/upload/media/'.$gallerys_f->path;
 						if(file_exists($md_path)){
@@ -958,7 +958,7 @@ button.mfp-arrow{height: 44px !important;}
 				}else{
 				   $gallery[] = $g_ids; 
 				}
-				$gallerys = \App\Media::whereIn('id',$gallery)->first();
+				$gallerys = \App\Models\Media::whereIn('id',$gallery)->first();
 				$pg = 1;
 				?>
                 @if(!empty($gallerys->path))
@@ -968,7 +968,7 @@ button.mfp-arrow{height: 44px !important;}
 					</a>-->
                 @endif
 				<?php 
-				$gallerys1= \App\Media::whereIn('id',$gallery)->orderBy('media_order')->get(); 
+				$gallerys1= \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->get(); 
 				?>
 				@if(!$gallerys1->isEmpty())
 					@foreach($gallerys1 as $gallery_img)
@@ -1054,7 +1054,7 @@ button.mfp-arrow{height: 44px !important;}
 		</div>	
     <?php 
         $i=1;
-        $f_sales = \App\Properties::where(['status'=>1, 'project_id'=>$projects->id])->orderBy('id', 'ASC')->get()->take(4); 
+        $f_sales = \App\Models\Properties::where(['status'=>1, 'project_id'=>$projects->id])->orderBy('id', 'ASC')->get()->take(4); 
     ?>
     @if($f_sales->isNotEmpty())
     <div class="plr-230 pt-64 mpl-16 mpr-16 m-pt-48">
@@ -1367,8 +1367,8 @@ button.mfp-arrow{height: 44px !important;}
 					$property_count = 0;
 					$project_count =0;
 					$sub_community_id = get_sub_community_data($comm->id)->id;
-					$property_count = \App\Properties::where(['status'=> 1, 'community_id'=>$projects->community_id])->count();
-					$project_count = \App\Projects::where(['status'=> 1, 'community_id'=>$projects->community_id])->count();
+					$property_count = \App\Models\Properties::where(['status'=> 1, 'community_id'=>$projects->community_id])->count();
+					$project_count = \App\Models\Projects::where(['status'=> 1, 'community_id'=>$projects->community_id])->count();
 					?>
 					<p class="fs-16 fw-400 lh-24 pt-6 m-0 fs-c-light"><a class="link" href="{{$loca_url}}">{{$property_count}} Properties and {{$project_count}} Project</a></p>
         			<?php

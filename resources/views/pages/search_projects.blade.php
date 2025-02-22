@@ -61,7 +61,7 @@ ul.nav-tabs{border-bottom: 1px solid #ddd !important;}
                             <a class="aex bold" style="color:#000;" href="{{ url('new-project/in-dubai/'.$project->project_slug) }}" >
                             <?php
                                  $media_img_f = '';
-            				     $fmedia = \App\Media::where('module_id', $project->id)->where('featured', 1)->first();
+            				     $fmedia = \App\Models\Media::where('module_id', $project->id)->where('featured', 1)->first();
             				     if(!empty($fmedia->featured)){
             				         if($fmedia->featured == 1){
             				             if(!empty($fmedia->path)){
@@ -184,7 +184,7 @@ ul.nav-tabs{border-bottom: 1px solid #ddd !important;}
                                                     }
                                                     ?>
                                                     @if(!empty($su_ids))
-                                                        @php $props = \App\Properties::whereIn('id',$su_ids)->get()->take(10); @endphp
+                                                        @php $props = \App\Models\Properties::whereIn('id',$su_ids)->get()->take(10); @endphp
                                                         @if(!$props->isEmpty())
                                                             <div class="col-sm-12 p-0 ps-0">
                                                                 <ul class="project_unit">

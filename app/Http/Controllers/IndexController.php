@@ -1,31 +1,31 @@
 <?php
 namespace App\Http\Controllers;
 use Auth;
-use App\User;
-use App\Chat;
-use App\Leads;
-use App\Block_email;
-use App\Applyedjobs;
-use App\Properties;
-use App\Projects;
-use App\PropertiesInternational;
-use App\Testimonials;
-use App\Subscriber;
-use App\Partners;
-use App\Menus;
-use App\MenuItems;
-use App\SavedProperty;
-use App\ContactUs;
-use App\Jobs;
-use App\Sell;
-use App\Enquire;
-use App\Chatquestion;
-use App\Chatanswer;
+use App\Models\User;
+use App\Models\Chat;
+use App\Models\Leads;
+use App\Models\Block_email;
+use App\Models\Applyedjobs;
+use App\Models\Properties;
+use App\Models\Projects;
+use App\Models\PropertiesInternational;
+use App\Models\Testimonials;
+use App\Models\Subscriber;
+use App\Models\Partners;
+use App\Models\Menus;
+use App\Models\MenuItems;
+use App\Models\SavedProperty;
+use App\Models\ContactUs;
+use App\Models\Jobs;
+use App\Models\Sell;
+use App\Models\Enquire;
+use App\Models\Chatquestion;
+use App\Models\Chatanswer;
 use Socialite;
 use Mail;
-use App\Media;
-use App\Community;
-use App\Community_data;
+use App\Models\Media;
+use App\Models\Community;
+use App\Models\Community_data;
 use Carbon\Carbon;
 use Intervention\Image\Facades\Image; 
 use Illuminate\Http\Request;
@@ -147,8 +147,8 @@ class IndexController extends Controller{
 		}else if($country=='Dubai'){
 		    $country_id = '250';
 		}
-        //$featured_projects = Projects::where(['status'=>'1','featured_project'=>'1', 'country'=>$country_id])->orderby('id', 'desc')->take(4)->get();
-        $featured_projects = Projects::where(['status'=>'1', 'country'=>$country_id])->orderby('id', 'desc')->take(3)->get();
+        // // //$featured_projects = Projects::where(['status'=>'1','featured_project'=>'1', 'country'=>$country_id])->orderby('id', 'desc')->take(4)->get();
+        $featured_projects = Projects::where(['status'=>'1', 'country'=>$country_id])->orderBy('id', 'desc')->take(3)->get();
         $popular_dev = Projects::whereIn('developer_id', Properties::select('developer_id')
         ->groupBy('developer_id')->having('developer_id', '>', 1))->distinct('developer_id')->select('developer_id')->where(['status'=>'1', 'featured_project'=> '1'])->orderby('developer_id', 'desc')->take(3)->get();
         $pd1 = array();
@@ -156,11 +156,13 @@ class IndexController extends Controller{
             $pd1[] = $pd->developer_id;
         }
         if($country_id == 250){
-            $developers = \App\Internationaldevelopers::whereIn('id', $pd1)->get();
+            $developers = \App\Models\Internationaldevelopers::whereIn('id', $pd1)->get();
         }else{
-            $developers = \App\Developers::whereIn('id', $pd1)->get();
+            $developers = \App\Models\Developers::whereIn('id', $pd1)->get();
         }
         //if(Auth::check()) {
+			// return view('pages.new_home',compact('featured_projects', 'developers'));
+			// $featured_projects=[];
 			return view('pages.new_home',compact('featured_projects', 'developers'));
 		/*
 		}else{
@@ -453,8 +455,8 @@ class IndexController extends Controller{
 				}else{
 				   $gallery[] = $g_ids; 
 				}
-				$gallerys = \App\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
-				$gallerys_f = \App\Media::whereIn('id',$gallery)->where('featured', 1)->first();
+				$gallerys = \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->get();
+				$gallerys_f = \App\Models\Media::whereIn('id',$gallery)->where('featured', 1)->first();
 				if(!empty($gallerys_f->path)){
 					$md_path = public_path().'/upload/media/'.$gallerys_f->path;
 					if(file_exists($md_path)){

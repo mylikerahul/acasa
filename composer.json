@@ -5,31 +5,37 @@
     "license": "MIT",
     "type": "project",
     "require": {
-        "php": ">=5.6.4",
-        "anhskohbo/no-captcha": "dev-master",
-        "barryvdh/laravel-dompdf": "1.1.0",
-        "cartalyst/stripe-laravel": "6.0.*",
-        "guzzlehttp/guzzle": "^6.5",
-        "intervention/image": "dev-master",
-        "kylekatarnls/laravel-carbon-2": "^1.0.0",
-        "laravel/framework": "5.4.*",
-        "laravel/socialite": "^3.2.0",
-        "laravel/tinker": "~1.0",
-        "laravelcollective/html": "^5.4",
-        "maatwebsite/excel": "~2.1.0",
-        "nesbot/carbon": "2.0.0-beta.2 as 1.25.0",
-        "paypal/rest-api-sdk-php": "*",
-        "rachidlaasri/laravel-installer": "dev-master",
-        "rosell-dk/webp-convert": "^2.9"
+        "php": "^7.3|^8.0",
+        "anhskohbo/no-captcha": "^3.4",
+        "barryvdh/laravel-dompdf": "^2.0",
+        "cartalyst/stripe-laravel": "^13.0",
+        "guzzlehttp/guzzle": "^7.0.1",
+        "illuminate/support": "*",
+        "intervention/image": "^2.7",
+        "laravel/framework": "^8.1",
+        "laravel/socialite": "^5.0",
+        "laravel/tinker": "^2.5",
+        "laravelcollective/html": "^6.4",
+        "maatwebsite/excel": "^3.1",
+        "nesbot/carbon": "^2.0",
+        "paypal/paypal-server-sdk": "*",
+        "rachidlaasri/laravel-installer": "^4.1",
+        "rosell-dk/webp-convert": "^2.9",
+        "spatie/laravel-html": "*",
+        "symfony/mailer": "*"
     },
     "require-dev": {
-        "fzaninotto/faker": "~1.4",
-        "mockery/mockery": "0.9.*",
-        "phpunit/phpunit": "^7.5"
+        "fakerphp/faker": "^1.9.1",
+        "mockery/mockery": "^1.4.4",
+        "phpunit/phpunit": "^9.5.10"
     },
     "autoload": {
         "classmap": ["database"],
-        "psr-4": {"App\\": "app/"}
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        }
     },
     "autoload-dev": {
         "psr-4": {
@@ -39,23 +45,21 @@
     },
     "scripts": {
         "post-root-package-install": [
-            "php -r \"file_exists('.env') || copy('.env.example', '.env');\""
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\""
         ],
         "post-create-project-cmd": [
-            "php artisan key:generate"
+            "@php artisan key:generate"
         ],
-        "post-install-cmd": [
-            "Illuminate\\Foundation\\ComposerScripts::postInstall",
-            "php artisan optimize"
-        ],
-        "post-update-cmd": [
-            "Illuminate\\Foundation\\ComposerScripts::postUpdate",
-            "php artisan optimize"
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover"
         ]
     },
     "config": {
         "preferred-install": "dist",
         "sort-packages": true,
         "optimize-autoloader": true
-    }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }

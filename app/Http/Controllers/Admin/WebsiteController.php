@@ -2,13 +2,13 @@
 namespace App\Http\Controllers\Admin;
 use Auth;
 use App\User;
-use App\Properties;
+use App\Models\Properties;
 use App\PropertyGallery;
 use App\Page_blocks as Blocks;
 use App\Enquire;
 use App\Types;
 use App\Category;
-use App\Blog;
+use App\Models\Blog;
 use App\Webcontrol;
 use Carbon\Carbon;
 use App\Http\Requests;

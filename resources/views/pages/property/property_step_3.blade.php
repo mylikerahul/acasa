@@ -21,7 +21,7 @@ select{background: rgba(0, 0, 0, 0.49);}
     			<div class="col-md-12 l-sec form-group">
     			    <br/>
     			@if(!empty($property->gallery_media_ids))
-			      @foreach(\App\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('id', 'DESC')->get() as $item)
+			      @foreach(\App\Models\Media::whereIn('id',explode(',',$property->gallery_media_ids))->orderBy('id', 'DESC')->get() as $item)
 			         <div class="field-row col-sm-3" style="padding:10px;">
 			            @if(!empty($item->path))
 					        <img style="max-height:184px;min-width:100%;" src="{{ url('/')}}/public/upload/media/{{ $item->path}}" class="img-responsive"> 
@@ -67,7 +67,7 @@ select{background: rgba(0, 0, 0, 0.49);}
 			<div class="col-md-12 l-sec form-group">
 			    <br/>
 			    @if(!empty($property->floor_media_ids))
-			      @foreach(\App\Media::whereIn('id',explode(',',$property->floor_media_ids))->orderBy('id', 'DESC')->get() as $item)
+			      @foreach(\App\Models\Media::whereIn('id',explode(',',$property->floor_media_ids))->orderBy('id', 'DESC')->get() as $item)
 			         <div class="field-row col-sm-3" style="padding:10px;">
 			            @if(!empty($item->path))
 					        <img style="max-height:184px;min-width:100%;" src="{{ url('/')}}/public/upload/media/{{ $item->path}}" class="img-responsive"> 
