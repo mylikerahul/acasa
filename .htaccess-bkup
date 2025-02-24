@@ -1,0 +1,421 @@
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	#
+	
+    ### WWW & HTTPS
+    
+    # ensure www.
+    RewriteCond %{HTTP_HOST} !^www\. [NC]
+    RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # ensure https
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTPS} off
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    ### WWW & HTTPS
+	RewriteRule ^(.*)$ public/$1 [L]
+	
+	#Redirection
+	Redirect /new-home /
+	Redirect /NAME /
+	Redirect /propertiespage/rent-in-dubai /properties-for-rent-in-dubai
+	Redirect /propertiespage/apartment /apartments-for-rent-in-dubai
+	Redirect /propertiespage/commercial-floor /commercial-floor-for-rent-in-dubai
+	Redirect /commercial-floor-for-rent-in-dubai /commercial-floor-for-rent-in-dubai
+	Redirect /propertiespage/penthouse /penthouses-for-rent-in-dubai
+	Redirect /penthouses-for-rent-in-dubai /penthouse-for-sale-in-dubai
+	
+	#Redirect /sell-your-property /sell-your-property-in-dubai
+	#Redirect /sale /sell-your-property-in-dubai
+	#Redirect /propertiespage/sale /properties-for-sale-in-dubai
+	Redirect /propertiespage/commercial /commercial-properties-for-sale-in-dubai
+	Redirect /propertiespage/residentail /residential-properties-for-sale-in-dubai
+	Redirect /propertiespage/residential-apartment /residential-apartments-for-sale-in-dubai
+	Redirect /propertiespage/locations /locations
+	Redirect /propertiespage/projects /new-projects-in-dubai
+	Redirect /ready-to-move-in /ready-to-move-in-apartments-for-sale-in-dubai
+	Redirect /under-construction /under-construction-apartments-for-sale-in-dubai
+	Redirect /villas-in-dubai /villas-for-sale-in-dubai
+	Redirect /townhouse-in-dubai /townhouse-for-sale-in-dubai
+	Redirect /penthouse-in-dubai /penthouse-for-sale-in-dubai
+	Redirect /new-project/in-dubai/port-de-la-mer-le-ciel /dubai/jumeirah/port-de-la-mer-le-ciel
+	Redirect /term /terms-conditions
+	Redirect /terms /terms-conditions
+	#server error 301
+	RedirectMatch 301 /dubai/Damac\sHillsapartments-for-sale-in-the-field /dubai/damac-hills/apartments-for-sale-in-the-field
+	RedirectMatch 301 /dubai/Akoyaapartments-for-sale-in-victoria /dubai/akoya/apartments-for-sale-in-victoria
+	RedirectMatch 301 /dubai/Villanovaapartments-for-sale-in-amaranta-phase-2-at-villanova /dubai/villanova/apartments-for-sale-in-amaranta-phase-2-at-villanova
+	RedirectMatch 301 /dubai/Madinat\sJumeirahapartments-for-sale-in-lamtara /dubai/madinat-Jumeirah/apartments-for-sale-in-lamtara
+	RedirectMatch 301 /dubai/Damac\sHillsapartments-for-sale-in-centaury /dubai/damac-hills/apartments-for-sale-in-centaury
+	RedirectMatch 301 /dubai/apartments-for-sale-in-the-crescent /dubai/damac-hills/apartments-for-sale-in-centaury
+	RedirectMatch 301 /dubai/Mohammed\sBin\sRashid\sCityapartments-for-sale-in-district-one-mansions /dubai/mohammed-bin-rashid-city/apartments-for-sale-in-district-one-mansions
+	RedirectMatch 301 /dubai/Mohammed\sBin\sRashid\sCityapartments-for-sale-in-sobha-hartland-greens /dubai/mohammed-bin-rashid-city/apartments-for-sale-in-sobha-hartland-greens
+	RedirectMatch 301 /dubai/Mohammed\sBin\sRashid\sCityapartments-for-sale-in-seagull-point-district-one /dubai/mohammed-bin-rashid-city/apartments-for-sale-in-seagull-point-district-one
+	RedirectMatch 301 /dubai/Jumeirah\sLake\sTowersgolf-views-seven-city /dubai/jumeirah-lake-towers/golf-views-seven-city
+	RedirectMatch 301 /berkley-place-by-ellington-properties /dubai/mohammed-bin-rashid-city/the-sanctuary
+	RedirectMatch 301 /dubai/Jumeirah\sVillage\sCircleapartments-for-sale-in-tower-108 /dubai/jumeirah-village-circle/apartments-for-sale-in-tower-108
+	RedirectMatch 301 /dubai/marbella-at-damac-lagoons /dubai/damac-hills/marbella-at-damac-lagoons
+	RedirectMatch 301 /dubai/Al\sJaddafapartments-for-sale-in-creek-views-ii /dubai/al-jaddaf/apartments-for-sale-in-creek-views-ii
+	RedirectMatch 301 /dubai/Akoyaapartments-for-sale-in-akoya-fresh /dubai/akoya/apartments-for-sale-in-akoya-fresh
+	RedirectMatch 301 /dubai/Al\sFurjanapartments-for-sale-in-azizi-orchid-residence /dubai/al-furjan/apartments-for-sale-in-azizi-orchid-residence
+	RedirectMatch 301 /dubai/Jumeirah\sVillage\sCircleapartments-for-sale-in-damisco-01 /dubai/jumeirah-village-circle/apartments-for-sale-in-damisco-01
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-sidra-ii /dubai/dubai-hills-estate/apartments-for-sale-in-sidra-ii
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-park-point /dubai/dubai-hills-estate/apartments-for-sale-in-park-point
+	RedirectMatch 301 /dubai/Jumeirah\sBeach\sResidenceapartments-for-sale-in-the-exclusive-nine /dubai/jumeirah-beach-residence/apartments-for-sale-in-the-exclusive-nine
+	RedirectMatch 301 /dubai/Damac\sHillsapartments-for-sale-in-kiara /dubai/damac-hills/apartments-for-sale-in-kiara
+	RedirectMatch 301 /dubai/City\sWalkapartments-for-sale-in-central-park /dubai/city-walk/apartments-for-sale-in-central-park
+	RedirectMatch 301 /dubai/Arabian\sRanches\s3apartments-for-sale-in-spring /dubai/arabian-ranches-3/apartments-for-sale-in-spring
+	RedirectMatch 301 /dubai/Palm\sJumeirahapartments-for-sale-in-jumeirah-zabeel-saray /dubai/palm-jumeirah/apartments-for-sale-in-jumeirah-zabeel-saray
+	RedirectMatch 301 /dubai/Jumeirah\sVillage\sCircleapartments-for-sale-in-belgravia-heights-i /dubai/jumeirah-village-circle/apartments-for-sale-in-belgravia-heights-i
+	RedirectMatch 301 /dubai/Villanovaapartments-for-sale-in-la-quinta /dubai/villanova/apartments-for-sale-in-la-quinta
+	RedirectMatch 301 /dubai/Dubai\sHarbourapartments-for-sale-in-elie-saab-beach /dubai/dubai-harbour/apartments-for-sale-in-elie-saab-beach
+	RedirectMatch 301 /dubai/Al\sFurjanapartments-for-sale-in-azizi-star-apartments /dubai/al-furjan/apartments-for-sale-in-azizi-star-apartments
+	RedirectMatch 301 /dubai/Business\sBayapartments-for-sale-in-i-love-florence /dubai/business-bay/apartments-for-sale-in-i-love-florence
+	RedirectMatch 301 /dubai/Aljadaapartments-for-sale-in-east-village /dubai/aljada/apartments-for-sale-in-east-village
+	RedirectMatch 301 /dubai/Jumeirah\sGolf\sEstatesapartments-for-sale-in-redwood-avenue /dubai/jumeirah-golf-estates/apartments-for-sale-in-redwood-avenue
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-parkway-vistas /dubai/dubai-hills-estate/apartments-for-sale-in-parkway-vistas
+	RedirectMatch 301 /dubai/Business\sBayapartments-for-sale-in-vera-residences /dubai/business-bay/apartments-for-sale-in-vera-residences
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-maple-at-dubai-hills-estate /dubai/dubai-hills-estate/apartments-for-sale-in-maple-at-dubai-hills-estate
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-majestic-vistas /dubai/dubai-hills-estate/apartments-for-sale-in-majestic-vistas
+	RedirectMatch 301 /dubai/Al\sFurjanapartments-for-sale-in-azizi-berton /dubai/al-furjan/apartments-for-sale-in-azizi-berton
+	RedirectMatch 301 /dubai/Damac\sHillsapartments-for-sale-in-coursetia /dubai/damac-hills/apartments-for-sale-in-coursetia
+	RedirectMatch 301 /dubai/Akoyaapartments-for-sale-in-akoya-park-pelham /dubai/akoya/apartments-for-sale-in-akoya-park-pelham
+	RedirectMatch 301 /dubai/Jumeirah\sVillage\sTrianglethe-community-2 /dubai/Jumeirah-Village-Triangle
+	RedirectMatch 301 /dubai/Dubai\sCreek\sHarbour\s(The\sLagoons)apartments-for-sale-in-island-park-1 /dubai/dubai-creek-harbour/apartments-for-sale-in-island-park-1
+	RedirectMatch 301 /dubai/Dubai\sCreek\sHarbour\s(The\sLagoons)apartments-for-sale-in-creek-rise /dubai/dubai-creek-harbour/apartments-for-sale-in-creek-rise
+	RedirectMatch 301 /dubai/Dubai\sHarbourapartments-for-sale-in-grand-bleu-tower /dubai/dubai-harbour/apartments-for-sale-in-grand-bleu-tower
+	RedirectMatch 301 /dubai/Downtown\sDubaiapartments-for-sale-in-act-one-act-two /dubai/downtown-dubai/apartments-for-sale-in-act-one-act-two
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-golf-suites /dubai/dubai-hills-estate/apartments-for-sale-in-golf-suites
+	RedirectMatch 301 /dubai/Damac\sHillsapartments-for-sale-in-jasmine /dubai/damac-hills/apartments-for-sale-in-jasmine
+	RedirectMatch 301 /dubai/Akoyaapartments-for-sale-in-hajjar-stone-villa /dubai/akoya/apartments-for-sale-in-hajjar-stone-villa
+	RedirectMatch 301 /dubai/Al\sBarsh\sSouthpartments-for-sale-in-lincoln-park /dubai/al-barsh-south/partments-for-sale-in-lincoln-park
+	RedirectMatch 301 /dubai/Mohammed\sBin\sRashid\sCityapartments-for-sale-in-district-one-residences /dubai/mohammed-bin-rashid-city/apartments-for-sale-in-district-one-residences
+	RedirectMatch 301 /dubai/Jumeirah\sVillage\sCircleapartments-for-sale-in-eaton-place /dubai/jumeirah-village-circle/apartments-for-sale-in-eaton-place
+	RedirectMatch 301 /dubai/Culture\sVillageapartments-for-sale-in-manazel-al-khor /dubai/culture-village/apartments-for-sale-in-manazel-al-khor
+	RedirectMatch 301 /dubai/Damac\sHillsapartments-for-sale-in-amora-in-golf-verde /dubai/damac-hills/apartments-for-sale-in-amora-in-golf-verde
+	RedirectMatch 301 /dubai/Downtown\sDubaiapartments-for-sale-in-bellevue-towers /dubai/downtown-dubai/apartments-for-sale-in-bellevue-towers
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-collective-20 /dubai/dubai-hills-estate/apartments-for-sale-in-collective-20
+	RedirectMatch 301 /dubai/Jumeirah\sBay\sIslandapartments-for-sale-in-bvlgari-resort-and-residences /dubai/jumeirah-bay-island/apartments-for-sale-in-bvlgari-resort-and-residences
+	RedirectMatch 301 /dubai/Dubai\sCreek\sHarbour\s(The\sLagoons)apartments-for-sale-in-vida-residences-dubai-creek-harbour /dubai/dubai-creek-harbour/apartments-for-sale-in-vida-residences-dubai-creek-harbour
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-executive-residences /dubai/dubai-hills-estate/apartments-for-sale-in-executive-residences
+	RedirectMatch 301 /dubai/Mohammed\sBin\sRashid\sCityapartments-for-sale-in-mag-city-residential /dubai/mohammed-bin-rashid-city/apartments-for-sale-in-mag-city-residential
+	RedirectMatch 301 /dubai/Arjanapartments-for-sale-in-q-gardens-boutique-residences /dubai/arjan/apartments-for-sale-in-q-gardens-boutique-residences
+	RedirectMatch 301 /dubai/Dubai\sSouthapartments-for-sale-in-golf-views /dubai/dubai-south/apartments-for-sale-in-golf-views
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-park-ridge /dubai/dubai-hills-estate/apartments-for-sale-in-park-ridge
+	RedirectMatch 301 /dubai/Jumeirahapartments-for-sale-in-la-mer-maisons /dubai/jumeirah/apartments-for-sale-in-la-mer-maisons
+	RedirectMatch 301 /dubai/Downtown\sDubaiapartments-for-sale-in-boulevard-heights /dubai/downtown-dubai/apartments-for-sale-in-boulevard-heights
+	RedirectMatch 301 /dubai/Dragon\sCityapartments-for-sale-in-dragon-towers /dubai/dragon-city/apartments-for-sale-in-dragon-towers
+	RedirectMatch 301 /dubai/Jumeirah\sGolf\sEstatesapartments-for-sale-in-hillside /dubai/jumeirah-golf-estates/apartments-for-sale-in-hillside
+	RedirectMatch 301 /dubai/Jumeirah\sVillage\sCircleapartments-for-sale-in-the-sloane /dubai/jumeirah-village-circle/apartments-for-sale-in-the-sloane
+	RedirectMatch 301 /dubai/Dubai\sIndustrial\sCityapartments-for-sale-in-al-haseen-residences /dubai/dubai-industrial-city/apartments-for-sale-in-al-haseen-residences
+	RedirectMatch 301 /dubai/Umm\sSuqeimapartments-for-sale-in-jumeirah-hills-the-palaces /dubai/umm-suqeim/apartments-for-sale-in-jumeirah-hills-the-palaces
+	RedirectMatch 301 /dubai/Damac\sHillsapartments-for-sale-in-viridis-at-akoya-oxygen /dubai/damac-hills/apartments-for-sale-in-viridis-at-akoya-oxygen
+	RedirectMatch 301 /dubai/Dubai\sCreek\sHarbour\s(The\sLagoons)apartments-for-sale-in-harbour-views /dubai/dubai-creek-harbour/apartments-for-sale-in-harbour-views
+	RedirectMatch 301 /dubai/Dubai\sHills\sEstateapartments-for-sale-in-executive-residences-ii /dubai/dubai-hills-estate/apartments-for-sale-in-executive-residences-ii
+	RedirectMatch 301 /dubai/Al\sSufouhapartments-for-sale-in-burj-jumeira /dubai/al-sufouh/apartments-for-sale-in-burj-jumeira
+	RedirectMatch 301 /dubai/Uptown\sDubaiapartments-for-sale-in-so-uptown-tower /dubai/uptown-dubai/apartments-for-sale-in-so-uptown-tower
+	RedirectMatch 301 /dubai/Emaar\sBeachfrontapartments-for-sale-in-beach-isle /dubai/emaar-beachfront/apartments-for-sale-in-beach-isle
+	RedirectMatch 301 /dubai/all-apartments-for-sale-in-uptown-dubai/ /dubai/all-uptown-tower-dubai
+	RedirectMatch 301 /dubai/Jumeirah\sGolf\sEstatesapartments-for-sale-in-al-andalus-townhouses /dubai/jumeirah-golf-estates/apartments-for-sale-in-al-andalus-townhouses
+	RedirectMatch 301 /dubai/Al\sFurjanapartments-for-sale-in-azizi-daisy-residence /dubai/al-furjan/apartments-for-sale-in-azizi-daisy-residence
+	RedirectMatch 301 /dubai/all-apartments-for-sale-in-dubai-creek-harbour-(the-lagoons)/ /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /dubai/Dubai\sMarinaapartments-for-sale-in-jumeirah-living-marina-gate /dubai/dubai-marina/apartments-for-sale-in-jumeirah-living-marina-gate
+	RedirectMatch 301 /dubai/Jumeirah\sBeach\sResidenceapartments-for-sale-in-bluewaters-building-9 /dubai/jumeirah-beach-residence/apartments-for-sale-in-bluewaters-building-9
+	RedirectMatch 301 /dubai/Arabian\sRanchesapartments-for-sale-in-la-avenida /dubai/arabian-ranches/apartments-for-sale-in-la-avenida
+	RedirectMatch 301 /dubai/Uptown\sDubaiapartments-for-sale-in-uptown-tower /dubai/uptown-dubai/apartments-for-sale-in-uptown-tower
+	RedirectMatch 301 /dubai/Dubai\sWaterfrontapartments-for-sale-in-canal-front-residences /dubai/dubai-waterfront/apartments-for-sale-in-canal-front-residences
+	RedirectMatch 301 /dubai/Downtown\sDubaiapartments-for-sale-in-opera-grand /dubai/downtown-dubai/apartments-for-sale-in-opera-grand
+	RedirectMatch 301 /dubai/Jumeirahapartments-for-sale-in-rahaal /dubai/jumeirah/apartments-for-sale-in-rahaal
+	RedirectMatch 301 /dubai/Al\sFurjanapartments-for-sale-in-azizi-iris-residence /dubai/al-furjan/apartments-for-sale-in-azizi-iris-residence
+	RedirectMatch 301 /dubai/Jumeirah\sVillage\sCircleapartments-for-sale-in-dezire-residences /dubai/jumeirah-village-circle/apartments-for-sale-in-dezire-residences
+	RedirectMatch 301 /dubai/Mina\sRashidapartments-for-sale-in-mina-rashid /dubai/mina-rashid/apartments-for-sale-in-mina-rashid
+	RedirectMatch 301 /dubai/Al\sFurjanapartments-for-sale-in-candace-aster /dubai/al-furjan/apartments-for-sale-in-candace-aster
+	RedirectMatch 301 /dubai/Dubai\sMarinaapartments-for-sale-in-al-sahab /dubai/dubai-marina/apartments-for-sale-in-al-sahab
+	RedirectMatch 301 /dubai/Al\sFurjanapartments-for-sale-in-azizi-freesia-residence /dubai/al-furjan/apartments-for-sale-in-azizi-freesia-residence
+	RedirectMatch 301 /dubai/Jebel\sAliapartments-for-sale-in-marsa-meydan /dubai/jebel-ali/apartments-for-sale-in-marsa-meydan
+	#404 error
+	RedirectMatch 301 /dubai/jumeirah-golf-estates/5-bedroom-villas-at-jouri-hills /5-bedroom-villas-at-jouri-hills
+	RedirectMatch 301 /dubai/dubai\ssouth/apartments-for-sale-in-golf-views /dubai/dubai-south/apartments-for-sale-in-golf-views
+	RedirectMatch 301 /dubai/damac\shills/apartments-for-sale-in-juniper /dubai/damac-hills/apartments-for-sale-in-juniper
+	RedirectMatch 301 /dubai/nad-al-sheba/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 /dubai/nad-al-sheba/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /dubai/jumeirah\slake\stowers/golf-views-seven-city /dubai/jumeirah-lake-towers/golf-views-seven-city
+	RedirectMatch 301 /dubai/palm\sjumeirah/apartments-for-sale-in-azizi-mina /dubai/palm-jumeirah/apartments-for-sale-in-azizi-mina
+	RedirectMatch 301 /dubai/mohammed-bin-rashid-city/7-bedroom-villas-at-district-one /7-bedroom-villas-at-district-one
+	RedirectMatch 301 /dubai/dubai-waterfront/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /3-bedrooms-apartment-in-burj-crown-downtown-dubai-480 /3-bedroom-apartment-for-sale-in-burj-crown-downtown-dubai-ln21216
+	RedirectMatch 301 /dubai/dubai-waterfront/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 /dubai/emaar\ssouth/apartments-for-sale-in-urbana-iii /dubai/emaar-south/apartments-for-sale-in-urbana-iii
+	RedirectMatch 301 /dubai/jumeirah-golf-estates/4-bedroom-villas-at-jouri-hills /4-bedroom-villas-at-jouri-hills
+	RedirectMatch 301 /dubai/al-barari/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /user/rahul@luxiador.com?popup=1 /user/rahul@acasa.ae
+	RedirectMatch 301 /dubai/city-of-arabia/2-bedroom-townhouses-at-bianca /2-bedroom-townhouses-at-bianca
+	RedirectMatch 301 /dubai/city-of-arabia/4-bedroom-townhouses-at-bianca /4-bedroom-townhouses-at-bianca
+	RedirectMatch 301 /dubai/mohammed-bin-rashid-city/5-bedroom-villas-at-district-one /5-bedroom-villas-at-district-one
+	RedirectMatch 301 /dubai/jumeirah-golf-estates/6-bedroom-villas-at-jouri-hills /6-bedroom-villas-at-jouri-hills
+	RedirectMatch 301 /dubai/arabian-ranches-2/3-bedroom-villa-at-azalea /3-bedroom-villa-at-azalea
+	RedirectMatch 301 /dubai/pearl\sjumeirah/apartments-for-sale-in-nikki-beach /dubai/pearl-jumeirah/apartments-for-sale-in-nikki-beach
+	RedirectMatch 301 /job/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /dubai/dubai\swaterfront/apartments-for-sale-in-canal-front-residences /dubai/dubai-waterfront/apartments-for-sale-in-canal-front-residences
+	RedirectMatch 301 /dubai/palm\sjumeirah/apartments-for-sale-in-ava-at-palm-jumeirah-dorchester-collection-dubai /dubai/palm-jumeirah/apartments-for-sale-in-ava-at-palm-jumeirah-dorchester-collection-dubai
+	RedirectMatch 301 /2-bedrooms-apartment-in-burj-crown-downtown-dubai-476 /2-bedroom-apartment-for-sale-in-burj-crown-downtown-dubai-ln21217
+	RedirectMatch 301 /dubai/jumeirah\svillage\scircle/apartments-for-sale-in-damisco-01 /dubai/jumeirah-village-circle/apartments-for-sale-in-damisco-01
+	RedirectMatch 301 /job/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 /dubai/dubai\shills\sestate/apartments-for-sale-in-majestic-vistas /dubai/dubai-hills-estate/apartments-for-sale-in-majestic-vistas
+	RedirectMatch 301 /dubai/damac\shills/apartments-for-sale-in-coursetia /dubai/damac-hills/apartments-for-sale-in-coursetia
+	RedirectMatch 301 /dubai/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /dubai/jumeirah\svillage\scircle/apartments-for-sale-in-tower-108 /dubai/jumeirah-village-circle/apartments-for-sale-in-tower-108
+	RedirectMatch 301 /user/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/dubai-creek-harbour/apartments-for-sale-in-breeze-at-dubai-creek-harbour
+	RedirectMatch 301 /dubai/arabian\sranches\s2/apartments-for-sale-in-camelia /dubai/arabian-ranches-2/apartments-for-sale-in-camelia
+	RedirectMatch 301 /1-bedroom-apartment-in-golf-suites-dubai-hills-estate-322 /1-bedroom-apartment-for-sale-in-golf-suites-dubai-hills-estate-ln211114
+	RedirectMatch 301 /dubai/palm\sjumeirah/apartments-for-sale-in-the-palm-tower /dubai/apartments-for-sale-in-the-palm-tower
+	RedirectMatch 301 /user/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 /property-r72p9fkjw-apartments-for-sale-in-the-sterling /dubai/business-bay/apartments-for-sale-in-the-sterling
+	RedirectMatch 301 /dubai/mohammed\sbin\srashid\scity/apartments-for-sale-in-mag-city-residential /dubai/mohammed-bin-rashid-city/apartments-for-sale-in-mag-city-residential
+	RedirectMatch 301 /dubai/dubai\sharbour/apartments-for-sale-in-shorefront-residences /dubai/dubai-harbour/apartments-for-sale-in-shorefront-residences
+	RedirectMatch 301 /dubai/al\sbarari/apartments-for-sale-in-the-nest /dubai/al-barari/apartments-for-sale-in-the-nest
+	RedirectMatch 301 /dubai/jumeirah\sgolf\sestates/5-bedroom-villas-at-jouri-hills /4-bedroom-villas-at-jouri-hills
+	RedirectMatch 301 /2-bedrooms-apartment-in-harbour-views-dubai-creek-harbour-875 /2-bedroom-apartment-for-sale-in-harbour-views-dubai-creek-harbour-the-lagoons-ln21560
+	RedirectMatch 301 /dubai/downtown\sdubai/apartments-for-sale-in-address-opera /dubai/downtown-dubai/apartments-for-sale-in-address-opera
+	RedirectMatch 301 /dubai/dubai\screek\sharbour\s(the\slagoons)/apartments-for-sale-in-creek-rise /dubai/dubai-creek-harbour/apartments-for-sale-in-creek-rise
+	RedirectMatch 301 /dubai/emaar-south/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/emaar-south/apartments-for-sale-in-emaar-south-urbana
+	RedirectMatch 301 /dubai/emaar\ssouth/apartments-for-sale-in-expo-golf-villa-5 /dubai/emaar-south/apartments-for-sale-in-expo-golf-villa-5
+	RedirectMatch 301 /3-bedrooms-apartment-in-palace-residences-dubai-creek-harbour-219 /3-bedroom-apartment-for-sale-in-vida-residences-dubai-creek-harbour-dubai-creek-harbour-the-lagoons-ln21969
+	
+	RedirectMatch 301 /dubai/dubai\sharbour/apartments-for-sale-in-beach-vista /dubai/dubai-harbour/apartments-for-sale-in-beach-vista
+	RedirectMatch 301 /1-bedroom-apartment-in-park-ridge-dubai-hills-estate-261 /1-bedroom-apartment-for-sale-in-park-ridge-dubai-hills-estate-ln21786
+	RedirectMatch 301 /dubai/mohammed-bin-rashid-city/6-bedroom-villas-at-district-one /property-oqcmqfp8i-6-bedroom-villas-at-district-one
+	RedirectMatch 301 /dubai/palm\sjumeirah/apartments-for-sale-in-atlantis-the-royal-residences /dubai/palm-jumeirah/apartments-for-sale-in-atlantis-the-royal-residences
+	RedirectMatch 301 /dubai/uptown\sdubai/apartments-for-sale-in-so-uptown-tower /dubai/uptown-dubai/apartments-for-sale-in-so-uptown-tower
+	RedirectMatch 301 /dubai/wasl-gate/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /1-bedroom--for-sale-in-one-zaabeel-zabeel-ln221834 /1-bedroom-for-sale-in-one-zaabeel-zabeel-ln221834
+	RedirectMatch 301 /dubai/wasl\sgate/apartments-for-sale-in-1-residence-at-wasl-1 /dubai/wasl-gate/apartments-for-sale-in-1-residence-at-wasl-1
+	RedirectMatch 301 /dubai/arabian-ranches-2/4-bedroom-villa-at-azalea /property-cbnv4bd4t-4-bedroom-villa-at-azalea
+	RedirectMatch 301 /dubai/mohammed-bin-rashid-city/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 /4-bedrooms-townhouse-in-jumeirah-luxury-jumeirah-golf-estates-197 /4-bedroom-townhouse-for-sale-in-jumeirah-luxury-jumeirah-golf-estates-ln21599
+	RedirectMatch 301 /dubai/jumeirah\slake\stowers/apartments-for-sale-in-the-residences-jlt /dubai/jumeirah-lake-towers/apartments-for-sale-in-the-residences-jlt
+	RedirectMatch 301 /1-bedroom-apartment-in-beach-isle-emaar-beachfront-436 /1-bedroom-apartment-for-sale-at-bayview-emaar-beachfront
+	RedirectMatch 301 /bandra-gulmohar-avenue-1bhk-flats-for-sale /dubai/al-jaddaf/apartments-for-sale-in-binghatti-avenue
+	RedirectMatch 301 /dubai/mohammed\sbin\srashid\scity/apartments-for-sale-in-district-one-villas /dubai/mohammed-bin-rashid-city/apartments-for-sale-in-district-one-villas
+	RedirectMatch 301 /dubai/arabian\sranches\s2/4-bedroom-villa-at-azalea /property-cbnv4bd4t-4-bedroom-villa-at-azalea
+	RedirectMatch 301 /business\sbay/chic-tower-damac-properties /dubai/business-bay/chic-tower-damac-properties
+	RedirectMatch 301 /2-bedrooms-apartment-in-boulevard-heights-downtown-dubai-279 /2-bedroom-apartment-for-sale-in-boulevard-heights-downtown-dubai-ln21180
+	RedirectMatch 301 /dubai/jumeirah\sbay\sisland/apartments-for-sale-in-villa-amalfi /dubai/jumeirah-bay-island/apartments-for-sale-in-villa-amalfi
+	RedirectMatch 301 /3-bedrooms-apartment-in-park-point-dubai-hills-estate-964 /3-bedroom-apartment-for-sale-in-park-point-dubai-hills-estate-ln21746
+	RedirectMatch 301 /4-bedrooms-villa-in-caya-arabian-ranches-iii-651 /arabian-ranches-iii-anya-2
+	RedirectMatch 301 /3-bedrooms-apartment-in-creek-gate-dubai-creek-harbour-464 /3-bedroom-apartment-for-sale-in-creek-gate-dubai-creek-harbour-the-lagoons-ln21263
+	RedirectMatch 301 /2-bedrooms-apartment-in-atlantis-the-royal-residences-palm-jumeirah-1573 /2-bedroom-apartment-for-sale-in-atlantis-the-royal-residences-palm-jumeirah-ln2113
+	RedirectMatch 301 /4-bedrooms-townhouse-in-jumeirah-luxury-jumeirah-golf-estates-187 /4-bedroom-townhouse-for-sale-in-jumeirah-luxury-jumeirah-golf-estates-ln21600
+	RedirectMatch 301 https://www.acasa.ae/dubai-hills https://www.acasa.ae/dubai/dubai-hills-estate
+	RedirectMatch 301 https://www.acasa.ae/dubai/dubai\shills\sestate/ellington-house-iv https://www.acasa.ae/dubai/dubai-hills-estate/ellington-house-iv
+	RedirectMatch 301 /2-bedrooms-apartment-in-golf-views-emaar-south-524 /2-bedroom-apartment-for-sale-in-golf-views-dubai-south-ln21404
+	RedirectMatch 301 /dubai/uptown-dubai/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 /2-bedrooms-apartment-in-collective-2.0-dubai-hills-estate-204 /2-bedroom-apartment-for-sale-in-collective-20-dubai-hills-estate-ln21242
+	RedirectMatch 301 /dubai/jebel\sali/apartments-for-sale-in-damac-suburbia /dubai/jebel-ali/apartments-for-sale-in-damac-suburbia
+	RedirectMatch 301 /3-bedrooms-apartment-in-surf-at-creek-beach-dubai-creek-harbour-754 /3-bedroom-apartment-for-sale-in-surf-at-creek-beach-dubai-creek-harbour-the-lagoons-ln21842
+	RedirectMatch 301 /dubai/mohammed\sbin\srashid\scity/7-bedroom-villas-at-district-one /property-oqcmqfp8i-6-bedroom-villas-at-district-one
+	RedirectMatch 301 /1-bedroom-apartment-in-golfville-dubai-hills-estate-691 /1-bedroom-apartment-for-sale-in-golfville-dubai-hills-estate-ln21486
+	RedirectMatch 301 /1-bedroom-apartment-in-52-i-42-dubai-marina-28 /1-bedroom-apartment-for-sale-in-52-i-42-dubai-marina-ln2140
+	RedirectMatch 301 /4-bedrooms-villa-in-caya-arabian-ranches-iii-654 /4-bedroom-villa-for-sale-in-caya-arabian-ranches-3-ln21227
+	RedirectMatch 301 /4-bedrooms-apartment-in-downtown-views-ii-downtown-232 /4-bedroom-apartment-for-sale-in-downtown-views-ii-downtown-dubai-ln21373
+	RedirectMatch 301 /3-bedrooms-apartment-in-17-icon-bay-dubai-creek-harbour-748 /3-bedroom-apartment-for-sale-in-17-icon-bay-dubai-creek-harbour-the-lagoons-ln2128
+	RedirectMatch 301 /2-bedrooms-apartment-in-park-ridge-dubai-hills-estate-834 /2-bedroom-apartment-for-sale-in-park-ridge-dubai-hills-estate-ln21783
+	RedirectMatch 301 /4-bedrooms-duplex-in-the-residences-dorchester-collection-dubai-downtown-156 /4-bedroom-duplex-for-sale-in-the-residences-dorchester-collection-dubai-downtown-dubai-ln21368
+	RedirectMatch 301 /2-bedrooms-apartment-in-creekside-18-dubai-creek-harbour-234 /2-bedroom-apartment-for-sale-in-creekside-18-dubai-creek-harbour-the-lagoons-ln21325
+	RedirectMatch 301 /property-g403zx8ua-mag-city-residential /studios-apartment-for-sale-in-mag-city-residential-mohammed-bin-rashid-city-ln221173
+	RedirectMatch 301 /2-bedrooms-apartment-in-muraba-residences-palm-jumeirah-571 /2-bedroom-apartment-for-sale-in-muraba-residences-palm-jumeirah-ln21639
+	RedirectMatch 301 /2-bedrooms-apartment-in-one-park-avenue-mohammed-bin-rashid-city-485 /2-bedroom-apartment-for-sale-in-one-park-avenue-mohammed-bin-rashid-city-ln21664
+	RedirectMatch 301 /dubai/dubai\sland/apartments-for-sale-in-the-50 /dubai/dubai-land/apartments-for-sale-in-the-50
+	RedirectMatch 301 /2-bedrooms-apartment-in-golfville-dubai-hills-estate-726 /2-bedroom-apartment-for-sale-in-golfville-dubai-hills-estate-ln21466
+	RedirectMatch 301 /4-bedrooms-apartment-in-harbour-views-dubai-creek-harbour-900 /4-bedroom--for-sale-in-harbour-views-dubai-creek-harbour-the-lagoons-ln21547
+	RedirectMatch 301 /property-lgm88h6l2-apartments-for-sale-in-six-senses /dubai/palm-jumeirah/apartments-for-sale-in-six-senses
+	#RedirectMatch 301 /3-bedrooms-apartment-in-atlantis-the-royal-residences-palm-jumeirah-1521 /3-bedroom-apartment-for-sale-in-atlantis-the-royal-residences-palm-jumeirah-ln211
+	#RedirectMatch 301 /3-bedrooms-apartment-in-atlantis-the-royal-residences-palm-jumeirah-1539 /3-bedroom-apartment-for-sale-in-atlantis-the-royal-residences-palm-jumeirah-ln211
+	RedirectMatch 301 /2-bedrooms-apartment-in-creek-rise-dubai-creek-harbour-983 /2-bedroom-apartment-for-sale-in-creek-rise-dubai-creek-harbour-the-lagoons-ln21284
+	RedirectMatch 301 /4-bedrooms-apartment-in-acacia-park-heights-dubai-hills-estate-8 /4-bedroom--for-sale-in-acacia-park-heights-dubai-hills-estate-ln2148
+	RedirectMatch 301 /2-bedrooms-apartment-in-golfville-dubai-hills-estate-717 /2-bedroom-apartment-for-sale-in-golfville-dubai-hills-estate-ln21467
+	RedirectMatch 301 /4-bedrooms-simplex-in-one-palm-palm-jumeirah-178 /4-bedroom-simplex-for-sale-in-one-palm-palm-jumeirah-ln21657
+	RedirectMatch 301 /compaired /compare
+	RedirectMatch 301 /1-bedroom-apartment-in-rove-city-walk-jumeirah-606 /1-bedroom-apartment-for-sale-in-rove-city-walk-jumeirah-ln21809
+	RedirectMatch 301 /2-bedrooms-apartment-in-muraba-residences-palm-jumeirah-570 /2-bedroom-apartment-for-sale-in-muraba-residences-palm-jumeirah-ln21639
+	RedirectMatch 301 /4-bedrooms-apartment-in-harbour-views-dubai-creek-harbour-303 /4-bedroom--for-sale-in-harbour-views-dubai-creek-harbour-the-lagoons-ln21547
+	RedirectMatch 301 /dubai/downtown-dubai/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 /1-bedroom-apartment-in-address-harbour-point-dubai-creek-harbour-439 /1-bedroom-apartment-for-sale-in-address-harbour-point-dubai-creek-harbour-the-lagoons-ls2169
+	RedirectMatch 301 /2-bedrooms-apartment-for-sale-in-atlantis-the-royal-residences-palm-jumeirah-145 /2-bedroom-apartment-for-sale-in-atlantis-the-royal-residences-palm-jumeirah-ln2113
+	RedirectMatch 301 /3-bedrooms-apartment-in-address-harbour-point-dubai-creek-harbour-449 /3-bedroom-apartment-for-sale-in-address-harbour-point-dubai-creek-harbour-the-lagoons-ls2173
+	RedirectMatch 301 /3-bedrooms-apartment-in-palace-residences-dubai-creek-harbour-30 /3-bedroom-apartment-for-sale-in-palace-residences-dubai-creek-harbour-the-lagoons-ln21683
+	RedirectMatch 301 /1-bedroom-apartment-in-the-opus-business-bay-70 /1-bedroom-apartment-for-sale-in-the-opus-business-bay-ln21905
+	RedirectMatch 301 /4-bedrooms-penthouse-in-alef-residences--w-residences-palm-jumeirah-115 /4-bedroom-penthouse-for-sale-in-w-residences-palm-jumeirah-ln21978
+	RedirectMatch 301 /4-bedrooms-villa-in-imperial-avenue-downtown-dubai-584 /4-bedroom-villa-for-sale-in-imperial-avenue-downtown-dubai-ln21597
+	RedirectMatch 301 /2-bedrooms-apartment-in-the-grand-dubai-creek-harbour-833 /2-bedroom-apartment-for-sale-in-the-grand-dubai-creek-harbour-the-lagoons-ln21868
+	RedirectMatch 301 /1-bedroom-apartment-in-golf-suites-dubai-hills-estate-325 /1-bedroom-apartment-for-sale-in-golf-suites-dubai-hills-estate-ln211114
+	RedirectMatch 301 /4-bedrooms-duplex-in-the-residences-dorchester-collection-dubai-downtown-160 /4-bedroom-duplex-for-sale-in-the-residences-dorchester-collection-dubai-downtown-dubai-ln21368
+	RedirectMatch 301 /2-bedrooms-apartment-in-park-heights-dubai-hills-estate-813 /2-bedroom-apartment-for-sale-in-park-heights-dubai-hills-estate-ln21705
+	RedirectMatch 301 /3-bedrooms-apartment-in-forte-downtown-dubai-378 /3-bedroom-apartment-for-sale-in-forte-downtown-dubai-ln21444
+	RedirectMatch 301 /3-bedrooms-apartment-in-17-icon-bay-dubai-creek-harbour-747 /3-bedroom-apartment-for-sale-in-17-icon-bay-dubai-creek-harbour-the-lagoons-ln2128
+	RedirectMatch 301 /2-bedrooms-apartment-in-the-grand-dubai-creek-harbour-257 /2-bedroom-apartment-for-sale-in-the-grand-dubai-creek-harbour-the-lagoons-ln21868
+	RedirectMatch 301 /3-bedrooms-apartment-in-creekside-18-dubai-creek-harbour-241 /3-bedroom-apartment-for-sale-in-creekside-18-dubai-creek-harbour-the-lagoons-ln21305
+	RedirectMatch 301 /3-bedrooms-apartment-in-park-point-dubai-hills-estate-950 /3-bedroom-apartment-for-sale-in-park-point-dubai-hills-estate-ln21746
+	RedirectMatch 301 /2-bedrooms-apartment-in-beach-isle-emaar-beachfront-432 /2-bedroom-apartment-for-sale-in-beach-isle-emaar-beachfront-ln21127
+	RedirectMatch 301 /4-bedrooms-townhouse-in-maple-at-dubai-hills-estate-dubai-hills-estate-621 /4-bedroom-townhouse-for-sale-in-maple-at-dubai-hills-estate-dubai-hills-estate-ln21619
+	RedirectMatch 301 /2-bedrooms-apartment-in-palm-views-palm-jumeirah-al-sufouh-537 /2-bedroom-apartment-for-sale-in-palm-views-palm-jumeirah-ln21694
+	RedirectMatch 301 /4-bedrooms-simplex-in-one-palm-palm-jumeirah-171 /4-bedroom-simplex-for-sale-in-one-palm-palm-jumeirah-ln21657
+	RedirectMatch 301 /3-bedrooms-apartment-in-park-point-dubai-hills-estate-962 /3-bedroom-apartment-for-sale-in-park-point-dubai-hills-estate-ln21746
+	RedirectMatch 301 /3-bedrooms-apartment-in-act-one-act-two-downtown-dubai-595 /3-bedroom--for-sale-in-act-one-act-two-downtown-dubai-ln2158
+	RedirectMatch 301 /3-bedrooms-apartment-in-park-ridge-dubai-hills-estate-844 /3-bedroom-apartment-for-sale-in-park-ridge-dubai-hills-estate-ln21787
+	RedirectMatch 301 /3-bedrooms-villa-in-eden-at-the-valley-the-valley-635 /3-bedroom-villa-for-sale-in-eden-at-the-valley-the-valley-ln21410
+	RedirectMatch 301 /5-bedrooms-apartment-in-address-opera-downtown-dubai-349 /5-bedroom--for-sale-in-address-opera-downtown-dubai-ln2189
+	RedirectMatch 301 /3-bedrooms-apartment-in-golf-suites-dubai-hills-estate-328 /3-bedroom-apartment-for-sale-in-golf-suites-dubai-hills-estate-ln211115
+	RedirectMatch 301 /2-bedrooms-apartment-in-harbour-views-dubai-creek-harbour-297 /2-bedroom-apartment-for-sale-in-harbour-views-dubai-creek-harbour-the-lagoons-ln21560
+	RedirectMatch 301 /2-bedrooms-apartment-in-boulevard-heights-downtown-dubai-280 /2-bedroom-apartment-for-sale-in-boulevard-heights-downtown-dubai-ln21180
+	RedirectMatch 301 /3-bedrooms-apartment-in-vida-residences-dubai-creek-harbour-dubai-creek-harbour-334 /3-bedroom-apartment-for-sale-in-vida-residences-dubai-creek-harbour-dubai-creek-harbour-the-lagoons-ln21969
+	RedirectMatch 301 /2-bedrooms-apartment-in-the-opus-business-bay-94 /2-bedroom-apartment-for-sale-in-the-opus-business-bay-ln21900
+	RedirectMatch 301 /4-bedrooms-simplex-in-one-palm-palm-jumeirah-175 /4-bedroom-simplex-for-sale-in-one-palm-palm-jumeirah-ln21657
+	RedirectMatch 301 /1-bedroom-apartment-in-beach-isle-emaar-beachfront-420 /1-bedroom-apartment-for-sale-in-beach-isle-emaar-beachfront-ln21128
+	RedirectMatch 301 /3-bedrooms-apartment-in-address-opera-downtown-dubai-1026 /3-bedroom-apartment-for-sale-in-address-opera-downtown-dubai-ln2191
+	RedirectMatch 301 /2-bedrooms-apartment-in-vida-residences-dubai-creek-harbour-dubai-creek-harbour-994 /2-bedroom-apartment-for-sale-in-vida-residences-dubai-creek-harbour-dubai-creek-harbour-the-lagoons-ln21960
+	RedirectMatch 301 /3-bedrooms-apartment-in-park-ridge-dubai-hills-estate-843 /3-bedroom-apartment-for-sale-in-park-ridge-dubai-hills-estate-ln21787
+	RedirectMatch 301 /2-bedrooms-apartment-in-atlantis-the-royal-residences-palm-jumeirah-1620 /2-bedroom-apartment-for-sale-in-atlantis-the-royal-residences-palm-jumeirah-ln2113
+	RedirectMatch 301 /2-bedrooms-apartment-in-downtown-views-ii-downtown-227 /3-bedroom-apartment-for-sale-in-downtown-views-ii-downtown-dubai-ln21371
+	RedirectMatch 301 /3-bedrooms-apartment-in-address-harbour-point-dubai-creek-harbour-452 /3-bedroom-apartment-for-sale-in-address-harbour-point-dubai-creek-harbour-the-lagoons-ls2173
+	RedirectMatch 301 /1-bedroom-apartment-in-address-harbour-point-dubai-creek-harbour-437 /1-bedroom-apartment-for-sale-in-address-harbour-point-dubai-creek-harbour-the-lagoons-ls2169
+	RedirectMatch 301 /4-bedrooms-penthouse-in-balqis-residence-palm-jumeirah-660 /4-bedroom-penthouse-for-sale-in-balqis-residence-palm-jumeirah-ln21120
+	RedirectMatch 301 /3-bedrooms-apartment-in-address-opera-downtown-dubai-1025 /3-bedroom-apartment-for-sale-in-address-opera-downtown-dubai-ln2191
+	RedirectMatch 301 /1-bedroom-apartment-in-the-opus-business-bay-76 /1-bedroom-apartment-for-sale-in-the-opus-business-bay-ln21905
+	RedirectMatch 301 /2-bedrooms-apartment-in-park-heights-dubai-hills-estate-806 /2-bedroom-apartment-for-sale-in-park-heights-dubai-hills-estate-ln21705
+	RedirectMatch 301 /4-bedrooms-apartment-in-creek-horizon-dubai-creek-harbour-460 /4-bedroom-apartment-for-sale-in-creek-horizon-dubai-creek-harbour-the-lagoons-ln21275
+	RedirectMatch 301 /2-bedrooms-apartment-in-boulevard-heights-downtown-dubai-845 /2-bedroom-apartment-for-sale-in-boulevard-heights-downtown-dubai-ln21180
+	RedirectMatch 301 /1-bedroom-apartment-in-collective-2.0-dubai-hills-estate-9 /1-bedroom-apartment-for-sale-in-collective-20-dubai-hills-estate-ln21249
+	RedirectMatch 301 /3-bedrooms-apartment-in-grande-at-the-opera-district-downtown-dubai-388 /3-bedroom-apartment-for-sale-in-grande-at-the-opera-district-downtown-dubai-ln21528
+	RedirectMatch 301 /3-bedrooms-apartment-in-acacia-park-heights-dubai-hills-estate-6 /3-bedroom-apartment-for-sale-in-acacia-park-heights-dubai-hills-estate-ln2149
+	RedirectMatch 301 /2-bedrooms-apartment-in-boulevard-heights-downtown-dubai-854 /2-bedroom-apartment-for-sale-in-boulevard-heights-downtown-dubai-ln21180
+	RedirectMatch 301 /2-bedrooms-penthouse-in-the-neighbourhood-al-barari-567 /2-bedroom-penthouse-for-sale-in-the-neighbourhood-al-barari-ln21888
+	RedirectMatch 301 /1-bedroom-apartment-in-golf-suites-dubai-hills-estate-323 /1-bedroom-apartment-for-sale-in-golf-suites-dubai-hills-estate-ln211114
+	RedirectMatch 301 /3-bedrooms-apartment-in-creekside-18-dubai-creek-harbour-764 /3-bedroom-apartment-for-sale-in-creekside-18-dubai-creek-harbour-the-lagoons-ln21306
+	RedirectMatch 301 /property-t8yb6yqe4-mag-city-residential /studios-apartment-for-sale-in-mag-city-residential-mohammed-bin-rashid-city-ln221173
+	RedirectMatch 301 /3-bedrooms-apartment-in-one-park-avenue-mohammed-bin-rashid-city-490 /3-bedroom-apartment-for-sale-in-one-park-avenue-mohammed-bin-rashid-city-ln21658
+	RedirectMatch 301 /property-g2407c3w6-mag-city-residential /studios--for-sale-in-mag-city-residential-mohammed-bin-rashid-city-ln221173
+	RedirectMatch 301 /1-bedroom-apartment-in-beach-isle-emaar-beachfront-406 /1-bedroom-apartment-for-sale-in-beach-isle-emaar-beachfront-ln21128
+	RedirectMatch 301 /2-bedrooms-apartment-in-the-8-palm-jumeirah-124 /2-bedroom-apartment-for-sale-in-the-8-palm-jumeirah-ln21856
+	RedirectMatch 301 /2-bedrooms-apartment-in-urbana-iii-emaar-south-351 /2-bedroom-apartment-for-sale-in-urbana-iii-emaar-south-ln21937
+	RedirectMatch 301 /2-bedrooms-apartment-in-grande-at-the-opera-district-downtown-dubai-383 /2-bedroom-apartment-for-sale-in-grande-at-the-opera-district-downtown-dubai-ln21526
+	RedirectMatch 301 /3-bedrooms-apartment-in-harbour-views-dubai-creek-harbour-904 /3-bedroom-apartment-for-sale-in-harbour-views-dubai-creek-harbour-the-lagoons-ln21544
+	RedirectMatch 301 /2-bedrooms-apartment-in-park-heights-dubai-hills-estate-799 /2-bedroom-apartment-for-sale-in-park-heights-dubai-hills-estate-ln21705
+	RedirectMatch 301 /1-bedroom-apartment-in-golf-views-emaar-south-522 /1-bedroom-apartment-for-sale-in-golf-views-dubai-south-ln21406
+	RedirectMatch 301 /5-bedrooms-townhouse-in-maple-at-dubai-hills-estate-dubai-hills-estate-625 /5-bedroom-townhouse-for-sale-in-maple-at-dubai-hills-estate-dubai-hills-estate-ln21626
+	RedirectMatch 301 /4-bedrooms-penthouse-in-balqis-residence-palm-jumeirah-661 /4-bedroom-penthouse-for-sale-in-balqis-residence-palm-jumeirah-ln21120
+	RedirectMatch 301 /2-bedrooms-apartment-in-atlantis-the-royal-residences-palm-jumeirah-1603 /2-bedroom-apartment-for-sale-in-atlantis-the-royal-residences-palm-jumeirah-ln211016
+	RedirectMatch 301 /4-bedrooms-penthouse-in-the-cove-dubai-creek-harbour-535 /4-bedroom-penthouse-for-sale-in-the-cove-dubai-creek-harbour-the-lagoons-ln21861
+	RedirectMatch 301 /developers/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 //communities/dubai-creek-harbour-(the-lagoons) /dubai/dubai-creek-harbour
+	RedirectMatch 301 /dubai/mohammed-bin-rashid-city/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 //communities/dubai-marina /dubai/dubai-marina
+	RedirectMatch 301 /dubai/mohammed%20bin%20rashid%20city/the-sanctuary /dubai/mohammed-bin-rashid-city/the-sanctuary
+	RedirectMatch 301 /dubai/dubai/all-apartments-for-sale-in-downtown-dubai /dubai/all-apartments-for-sale-in-downtown-dubai
+	RedirectMatch 301 /developers/dubai/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 //communities/business-bay /dubai/business-bay
+	RedirectMatch 301 //communities/downtown-dubai /dubai/downtown-dubai
+	RedirectMatch 301 //communities/palm-jumeirah /dubai/palm-jumeirah
+	RedirectMatch 301 //communities/dubai-hills-estate /dubai/dubai-hills-estate
+	RedirectMatch 301 /dubai/dubai-creek-harbour-(the-lagoons)/apartments-for-sale-in-17-icon-bay /dubai/dubai-creek-harbour/apartments-for-sale-in-17-icon-bay
+	RedirectMatch 301 /blogs/dubai/url('/privacy-policy')}} /privacy-policy
+	
+	#RedirectMatch 301 /property-inc247915-mrc-residences-dubai /dubai/jumeirah-1/apartments-for-sale-in-mrc-residences-dubai
+	#RedirectMatch 301 /property-gp4znreka-mrc-residences-dubai /dubai/jumeirah-1/apartments-for-sale-in-mrc-residences-dubai
+	RedirectMatch 301 /developers/all-apartments-for-sale-in-dubai-creek-harbour /dubai/all-apartments-for-sale-in-dubai-creek-harbour
+	RedirectMatch 301 https://www.acasa.ae/dubai-harbour https://www.acasa.ae/dubai/dubai-harbour
+	
+	#RedirectMatch 301 /dubai/jumeirah-1/apartments-for-sale-in-mrc-residences-dubai /dubai/jumeirah-1/apartments-for-sale-in-mrc-residences-dubai
+	#RedirectMatch 301 /dubai/jumeirah/apartments-for-sale-in-mrc-residences-dubai /dubai/jumeirah-1/apartments-for-sale-in-mrc-residences-dubai
+	RedirectMatch 301 /dubai/jumeirah\s1/apartments-for-sale-in-mrc-residences-dubai /dubai/jumeirah-1/apartments-for-sale-in-mrc-residences-dubai
+	
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php73” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php73 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+<ifModule mod_gzip.c>
+mod_gzip_on Yes
+mod_gzip_dechunk Yes
+mod_gzip_item_include file .(html?|txt|css|js|php|pl)$
+mod_gzip_item_include handler ^cgi-script$
+mod_gzip_item_include mime ^text/.*
+mod_gzip_item_include mime ^application/x-javascript.*
+mod_gzip_item_exclude mime ^image/.*
+mod_gzip_item_exclude rspheader ^Content-Encoding:.*gzip.*
+</ifModule>
+<IfModule mod_deflate.c>
+    #The following line is enough for .js and .css
+    AddOutputFilter DEFLATE js css
+    AddOutputFilterByType DEFLATE text/plain text/xml application/xhtml+xml text/css   application/xml application/rss+xml application/atom_xml application/x-javascript application/x-httpd-php application/x-httpd-fastphp text/html
+
+    #The following lines are to avoid bugs with some browsers
+    BrowserMatch ^Mozilla/4 gzip-only-text/html
+    BrowserMatch ^Mozilla/4\.0[678] no-gzip
+    BrowserMatch \bMSIE !no-gzip !gzip-only-text/html
+</IfModule>
+
+# BEGIN EXPIRES
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 10 days"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType text/plain "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType application/x-javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType application/x-icon "access plus 1 year"
+</IfModule>
+# END EXPIRES
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|xml|gz)$">
+        Header append Vary Accept-Encoding
+    </FilesMatch>
+    <FilesMatch "\.(ico|jpe?g|png|webp|gif|swf)$">
+        Header set Cache-Control "public"
+    </FilesMatch>
+    <FilesMatch "\.(css)$">
+        Header set Cache-Control "public"
+    </FilesMatch>
+    <FilesMatch "\.(js)$">
+        Header set Cache-Control "private"
+    </FilesMatch>
+    <FilesMatch "\.(x?html?|php)$">
+        Header set Cache-Control "private, must-revalidate"
+    </FilesMatch>
+</IfModule>
+
+# 480 weeks
+<FilesMatch "\.(ico|pdf|flv|jpg|jpeg|webp|png|gif|js|css|swf)$">
+Header set Cache-Control "max-age=290304000, public"
+</FilesMatch>
+
+# 2 DAYS
+<FilesMatch "\.(xml|txt)$">
+Header set Cache-Control "max-age=172800, public, must-revalidate"
+</FilesMatch>
+
+# 2 HOURS
+<FilesMatch "\.(html|htm)$">
+Header set Cache-Control "max-age=7200, must-revalidate"
+</FilesMatch>
+
+<ifModule mod_gzip.c>
+  mod_gzip_on Yes
+  mod_gzip_dechunk Yes
+  mod_gzip_item_include file \.(html?|txt|css|js|php|pl)$
+  mod_gzip_item_include handler ^cgi-script$
+  mod_gzip_item_include mime ^text/.*
+  mod_gzip_item_include mime ^application/x-javascript.*
+  mod_gzip_item_exclude mime ^image/.*
+  mod_gzip_item_exclude rspheader ^Content-Encoding:.*gzip.*
+</ifModule>
+
