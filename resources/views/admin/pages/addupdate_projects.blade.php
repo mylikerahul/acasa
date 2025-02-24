@@ -1460,7 +1460,7 @@ a{text-decoration:none !important; }
                 <div class="border col-sm-12 p-0 mt-20">
                     <div class="panel-group" id="accordion_comments" role="tablist" aria-multiselectable="false">
                         <?php
-                        $comments = \App\Comments::where('p_id', $property->id)->get();
+                        $comments = \App\Models\Comments::where('p_id', $property->id)->get();
                         foreach($comments as $c){ 
                             $cu = \App\Models\User::where('id', $c->send_by)->first();
                             $u_img =(!empty($cu->image_icon))? 'public/upload/members/'.$cu->image_icon.'-s.jpg' : 'public/upload/no-image.png';
