@@ -138,9 +138,9 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
                     ?>
                      @if(!$gallerys->isEmpty())
                         @foreach($gallerys as $gallery_img)
-							<div style="width:300px; float:left;display:block;">
+							<div style="width:250px; float:left;display:block;">
 								<div style="display:inline-table; float:left;@if($g == 1 || $g == 3) padding-right:16px; @endif @if($g == 2 || $g == 4) padding-left:16px; @endif">
-									<img style="width:300px;height:100%;" src="<?php echo asset('/public/upload/media/'.$gallery_img->path); ?>" alt="Media Image" />
+									<img style="width:250px;height:200px;" src="<?php echo asset('/public/upload/media/'.$gallery_img->path); ?>" alt="Media Image" />
 								</div>
 							</div>
 							<?php if($g % 2 == 0){ echo '</div><div class="w_100"></div><div class="w_100" style="padding-top:16px;">';} ?>
