@@ -138,12 +138,16 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
                     ?>
                      @if(!$gallerys->isEmpty())
                         @foreach($gallerys as $gallery_img)
-							<div style="width:50%; float:left; display:block; box-sizing: border-box;">
-
-								<div style="display:inline-table; float:left;@if($g == 1 || $g == 3) padding-right:16px; @endif @if($g == 2 || $g == 4) padding-left:16px; @endif">
-									<img style="width:100%;height:250px;" src="<?php echo asset('/public/upload/media/'.$gallery_img->path); ?>" alt="Media Image" />
+						<div style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box;">
+							<div style="width: 100%; padding: 8px; box-sizing: border-box;">
+								<div style="display: inline-block; width: 100%;
+									@if($g == 1 || $g == 3) padding-right:16px; @endif 
+									@if($g == 2 || $g == 4) padding-left:16px; @endif">
+									<img style="width: 100%; height: 250px; display: block;" src="{{ asset('/public/upload/media/'.$gallery_img->path) }}" alt="Media Image" />
 								</div>
 							</div>
+						</div>
+
 							<?php if($g % 2 == 0){ echo '</div><div class="w_100"></div><div class="w_100" style="padding-top:16px;">';} ?>
 							<?php $g++; ?>
 							
