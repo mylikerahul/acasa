@@ -24,7 +24,7 @@ use App\Models\SubCommunity;
 use App\Models\Developers;
 use App\Models\Lifestyle;
 use App\Models\Facilities;
-use App\Comments;
+use App\Models\Comments;
 use App\Models\Property_locations;
 use App\Models\Propertiesprices;
 use App\Models\Commercialamenities;
