@@ -281,7 +281,7 @@ if($contac != ''){
 						<label class="fw-400 fs-12 lh-18 c-66 pb-2 w-100 m-0">Assign To</label>
 							<select class="w-100 text" name="agent_id" id="agent_id">
 								<option>Select</option>
-								<?php $agents = \app\User::where('usertype', 'agents')->get(); ?>
+								<?php $agents = \App\Models\User::where('usertype', 'agents')->get(); ?>
 								@foreach($agents as $agent)
 								<option value="{{$agent->id}}">{{$agent->full_name}}</option>
 								@endforeach
