@@ -957,9 +957,9 @@
                             <div id="comments_content" class="w-100">
                                 <?php
                                 if(!empty($contact->id)){
-                                    $comments = \App\Lead_comments::where('p_id', $contact->id)->orderBy('id', 'DESC')->get();
+                                    $comments = \App\Models\Lead_comments::where('p_id', $contact->id)->orderBy('id', 'DESC')->get();
                                     foreach($comments as $c){ 
-                                        $cu = \App\User::where('id', $c->send_by)->first();
+                                        $cu = \App\Models\User::where('id', $c->send_by)->first();
                                         $u_img =(!empty($cu->image_icon))? 'public/upload/members/'.$cu->image_icon.'-s.jpg' : 'public/upload/no-image.png';
                                     ?>
                                     <div class="col-sm-12 p-0 border-bottom">
@@ -1016,7 +1016,7 @@
 						@if(!empty($property))
                             @foreach($property as $k=>$v)
                             <?php
-                            $enq_msgs = \App\Enquire::where('property_id', $k)->get();
+                            $enq_msgs = \App\Models\Enquire::where('property_id', $k)->get();
                             $property_name = '';
                             $title = '';
                             $uid ='';
@@ -1190,7 +1190,7 @@
 							@endif
                             <?php 
 							//->orWhere('type', 'manual_enquiry')
-							$enqs = \App\Enquire::where('contact_id', $contact->id)->get(); ?>
+							$enqs = \App\Models\Enquire::where('contact_id', $contact->id)->get(); ?>
                             @foreach($enqs as $en)
                             <tr>
                                 <td>

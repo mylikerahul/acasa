@@ -10,6 +10,29 @@
 |
 */
 /*Route::get('/customer/print-pdf', [ 'as' => 'customer.printpdf', 'uses' => 'CustomerController@printPDF']);*/
+Route::get('/test-pdf', function () {
+    ini_set('max_execution_time', 300);
+    set_time_limit(300);
+
+    // WebP image URL (stored in public folder)
+    $imagePath = public_path('images/test.webp');
+
+    // Check if the image exists
+    if (!file_exists($imagePath)) {
+        return "Image not found. Please place a WebP image at public/images/test.webp";
+    }
+
+    $html = '
+    <h1 style="text-align: center;">Laravel Dompdf Test</h1>
+    <p>This is a test PDF with a WebP image.</p>
+    <img src="data:image/webp;base64,' . base64_encode(file_get_contents($imagePath)) . '" style="width: 300px; display: block; margin: auto;" />
+    ';
+
+    $pdf = PDF::loadHTML($html);
+    
+    return $pdf->download('test.pdf');
+});
+
 Route::get('/test_pdf/{id}', 'CustomerController@printPDF');
 Route::get('/b2b_authenticate', 'ApiController@Authenticate');
 Route::get('/b2b_login', 'ApiController@Login');
@@ -586,3 +609,6 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
 	Route::post('/chat_question', 'IndexController@get_chat_question');
 	Route::post('/chat_answer', 'IndexController@get_chat_answer');
 	Route::post('/chat_form', 'IndexController@chat_form_save');
+	use Illuminate\Support\Facades\Route;
+	use Barryvdh\DomPDF\Facade as PDF;
+

@@ -55,7 +55,7 @@ class ProjectController extends Controller{
         if($country_id == 250){
             $developer = Internationaldevelopers::where('id',$id)->orWhere('seo_slug', $id)->first();
         }else{
-            $developer = \App\Developers::where('id', $id)->first();
+            $developer = \App\Models\Developers::where('id', $id)->first();
         }
 		// Properties ->groupBy('project_id')
 		if(empty($developer->id)){
@@ -147,7 +147,7 @@ class ProjectController extends Controller{
         //if($country_id == 250){
             $developer = Internationaldevelopers::where('id', $projects->developer_id)->first();
         //}else{
-        //    $developer = \App\Developers::where('id', $projects->developer_id)->first();
+        //    $developer = \App\Models\Developers::where('id', $projects->developer_id)->first();
         //}
         
         if(!empty($projects->price)){
@@ -200,7 +200,7 @@ class ProjectController extends Controller{
         //if($country_id == 250){
             $developer = Internationaldevelopers::where('id', $projects->developer_id)->first();
         //}else{
-        //    $developer = \App\Developers::where('id', $projects->developer_id)->first();
+        //    $developer = \App\Models\Developers::where('id', $projects->developer_id)->first();
         //}
         
         if(!empty($projects->price)){

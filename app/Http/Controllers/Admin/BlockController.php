@@ -2,8 +2,8 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Category;
+use App\Models\User;
+use App\Models\Category;
 use App\Blockcontrol as Blocks;
 use App\Http\Requests;
 use Illuminate\Http\Request;

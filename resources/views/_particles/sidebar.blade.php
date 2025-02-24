@@ -18,7 +18,7 @@
               <div class="search-field">
                 <select id="proeprty-type" name="type">
                   <option value="">Property Type</option>
-                  @foreach(\App\Types::orderBy('types')->get() as $type)
+                  @foreach(\App\Models\Types::orderBy('types')->get() as $type)
                         <option value="{{$type->id}}">{{$type->types}}</option>
                   @endforeach
                 </select>
@@ -72,7 +72,7 @@
         <h3>Property Types</h3>
         <div class="box-content">
           <ul>
-            @foreach(\App\Types::orderBy('types')->get() as $type)
+            @foreach(\App\Models\Types::orderBy('types')->get() as $type)
             <li><a href="{{URL::to('type/'.$type->slug.'')}}" style="color: #333333;">{{$type->types}}</a>&nbsp;({{countPropertyType($type->id)}})</li>
             @endforeach
              

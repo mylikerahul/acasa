@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use DB;
-use App\Webcontrol;
-use App\Category;
+use App\Models\Webcontrol;
+use App\Models\Category;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Crypt; 
 

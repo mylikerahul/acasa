@@ -96,9 +96,9 @@ class PropertiesController extends Controller{
         }
         
     	//if($country_id == 250){
-            $developer = \App\Internationaldevelopers::where('id', $projects->developer_id)->first();
+            $developer = \App\Models\Internationaldevelopers::where('id', $projects->developer_id)->first();
         //}else{
-        //    $developer = \App\Developers::where('id', $projects->developer_id)->first();
+        //    $developer = \App\Models\Developers::where('id', $projects->developer_id)->first();
         //}
         $property_plans = DB::table('payment_plan')->where('status','1')->get();
         $similar_projects = Properties::where('id', '!=', $projects->id)->where('status','1')->orderBy('id','desc')->take(3)->get();
@@ -316,7 +316,7 @@ class PropertiesController extends Controller{
 			$property_slug = (!empty($projects->property_slug))? $projects->property_slug : '';
 			
 			if($property_slug !=''){
-				$developer = \App\Internationaldevelopers::where('id', $projects->developer_id)->first();
+				$developer = \App\Models\Internationaldevelopers::where('id', $projects->developer_id)->first();
 				$property_plans = DB::table('payment_plan')->where('status','1')->get();
 				$similar_projects = Properties::where('id', '!=', $projects->id)->where('status','1')->orderBy('id','desc')->take(3)->get();
 				$similar_location_projects = Properties::where(array('properties.city_id'=>$projects->city_id))->where('properties.id','!=',$projects->id)->where('properties.status','1')->orderBy('id','desc')->take(3)->get();
@@ -1053,7 +1053,7 @@ class PropertiesController extends Controller{
         			        $uid = (!empty(Auth::user()->id))? Auth::user()->id : 0;
         			        if($uid !=0){
         			            /* */
-            			        $like = \App\SavedProperty::where(['type'=>'property', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+            			        $like = \App\Models\SavedProperty::where(['type'=>'property', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
             			        $lpid = (!empty($like->property_id))? $like->property_id : 0;
             			        if($lpid == $pp_id){
             			            $cl = 'clicked';

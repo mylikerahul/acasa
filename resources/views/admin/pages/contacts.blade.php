@@ -40,7 +40,7 @@ ul.nav-tabs li a {padding: 3px 15px !important;}
 					{!! Form::open(array('role'=>'form','enctype' => 'multipart/form-data')) !!}
                     {{ csrf_field() }}
 					<div class="col-sm-12 p-0 text-left">
-                           <?php $cols = \App\Column_action::where('module_name', 'enquire')->get(); ?>
+                           <?php $cols = \App\Models\Column_action::where('module_name', 'enquire')->get(); ?>
                             @foreach($cols as $col)
                             <div class="col-sm-6 pl-0 pr-10">
                                 <div class="form-check">

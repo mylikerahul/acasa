@@ -336,7 +336,7 @@
                                         $c_date =  date("y", strtotime($property->created_at));
                                         $project_type = $project_type.''.$c_date;
                                     }
-                                    $country = \App\Country::where(['status' => 1, 'id' => $property->country])->first(); 
+                                    $country = \App\Models\Country::where(['status' => 1, 'id' => $property->country])->first(); 
                                     
                                 ?>
                          	    <tr>
@@ -517,9 +517,9 @@
 										<?php 
 											$s_country = (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250;
 											if($s_country == 250){
-												$developer = \App\Internationaldevelopers::where('id', $property->developer_id)->first();   
+												$developer = \App\Models\Internationaldevelopers::where('id', $property->developer_id)->first();   
 											}else{
-												$developer = \App\Developers::where('status','1')->where('id', $property->developer_id)->first();  
+												$developer = \App\Models\Developers::where('status','1')->where('id', $property->developer_id)->first();  
 											}
 											if(!empty($developer->image)){ $developer_img = 'developers/'.$developer->image.'.jpg'; }else{ $developer_img = 'no-image.png'; } ?>
 											<div class="col-sm-6 pl-0">

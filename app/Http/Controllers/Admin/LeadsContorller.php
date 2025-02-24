@@ -2,12 +2,12 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Leads;
-use App\Deals;
-use App\Types;
-use App\Column_action;
-use App\Jobs;
+use App\Models\User;
+use App\Models\Leads;
+use App\Models\Deals;
+use App\Models\Types;
+use App\Models\Column_action;
+use App\Models\Jobs;
 use Carbon\Carbon;
 use App\Http\Requests;
 use Illuminate\Http\Request;

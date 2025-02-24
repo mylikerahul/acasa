@@ -1,8 +1,8 @@
 <?php
-use App\Settings;
-use App\User;
+use App\Models\Settings;
+use App\Models\User;
 use App\Models\Properties;
-use App\Types;
+use App\Models\Types;
 
  
 if (! function_exists('getcong')) {

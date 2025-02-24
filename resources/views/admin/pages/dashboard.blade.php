@@ -1286,7 +1286,7 @@
                             }
                         },
                         series: [
-                            @foreach (\App\PropertieType::where(['status' => 1])->get() as $type)
+                            @foreach (\App\Models\PropertieType::where(['status' => 1])->get() as $type)
                                 {
                                     name: "{{ $type->types }}",
                                     <?php
@@ -1500,7 +1500,7 @@
                             }
                         },
                         series: [
-                            @foreach (\App\PropertieType::where(['status' => 1])->get() as $type)
+                            @foreach (\App\Models\PropertieType::where(['status' => 1])->get() as $type)
                                 {
                                     name: "{{ $type->types }}",
                                     <?php

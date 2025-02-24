@@ -47,7 +47,7 @@
 						<select name="writer" class="form-control" id="writer" style="line-height: normal;">
 						<option>Choose</option>
 						<?php
-						$writers = \App\User::select('id', 'full_name')
+						$writers = \App\Models\User::select('id', 'full_name')
 						->orWhere(['usertype'=>'writer','usertype'=>'admin_user'])->get(); 
 						$blogs_writer = (!empty($blogs->writer))? $blogs->writer : '';
 						foreach($writers as $writer){ ?>

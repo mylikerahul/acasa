@@ -53,8 +53,8 @@ ul.nav-tabs{border-bottom: 1px solid #ddd !important;}
 		    @if(count($projects) > 0)
 		        @foreach($projects as $project)
 		            <?php 
-		            $units = \App\Units::where('module_id', $project->id)->where('module_type', 'project')->whereNull('listing_ids')->get()->take(8);
-                    $sub_props = \App\Units::where('module_id', $project->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
+		            $units = \App\Models\Units::where('module_id', $project->id)->where('module_type', 'project')->whereNull('listing_ids')->get()->take(8);
+                    $sub_props = \App\Models\Units::where('module_id', $project->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
                     ?>
 		            <li class="item">
         				<div class="col-sm-6 ps-0">
@@ -120,9 +120,9 @@ ul.nav-tabs{border-bottom: 1px solid #ddd !important;}
                                     		    $country_id = '250';
                                     		}
                                             if($country_id == 250){
-                                                $developer = \App\Internationaldevelopers::where('id', $project->developer_id)->first();
+                                                $developer = \App\Models\Internationaldevelopers::where('id', $project->developer_id)->first();
                                             }else{
-                                                $developer = \App\Developers::where('id', $project->developer_id)->first();
+                                                $developer = \App\Models\Developers::where('id', $project->developer_id)->first();
                                             }
             						
             						        $base_url = url("/");

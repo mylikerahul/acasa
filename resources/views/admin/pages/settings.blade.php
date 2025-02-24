@@ -235,7 +235,7 @@
                          </div>
                          <div id="col_1_data">
                               <?php 
-                              $data = \App\Settings::where('id',1)->orderBy('id', 'ASC')->first();
+                              $data = \App\Models\Settings::where('id',1)->orderBy('id', 'ASC')->first();
                               $col_link = $data->footer_widget1_link;
                               if(!empty($col_link)){
                                 $res = json_decode($col_link, TRUE);

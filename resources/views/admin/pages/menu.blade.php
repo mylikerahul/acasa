@@ -169,7 +169,7 @@ left: 5px;}
                         <input placeholder="Lable / Title" class="form-control" name="label" />
                         <select class="form-control select2" name="item_link">
     					<option>Property Type</option>
-                            @foreach(\App\PropertieType::where('status' , '1')->orderBy('types', 'ASC')->get() as $menu)
+                            @foreach(\App\Models\PropertieType::where('status' , '1')->orderBy('types', 'ASC')->get() as $menu)
                                 <option value="{{$menu->id}}"> {{ $menu->types}}</option>
                             @endforeach
                         </select>
@@ -198,14 +198,14 @@ left: 5px;}
                         @if($for_country == 'India')
                         <select class="form-control select2" name="item_link">
     					<option>India community</option>
-                            @foreach(\App\Community::where('status' , '1')->where('country_id' , 103)->orderBy('name', 'ASC')->get() as $citem)
+                            @foreach(\App\Models\Community::where('status' , '1')->where('country_id' , 103)->orderBy('name', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->name}}</option>
                             @endforeach
                         </select>
                         @else
                         <select class="form-control select2" name="item_link">
     					<option>International community</option>
-                            @foreach(\App\Community::where('status' , '1')->where('country_id','!=' , 103)->orderBy('name', 'ASC')->get() as $initem)
+                            @foreach(\App\Models\Community::where('status' , '1')->where('country_id','!=' , 103)->orderBy('name', 'ASC')->get() as $initem)
                                 <option value="{{$initem->id}}"> {{ $initem->name}}</option>
                             @endforeach
                         </select>
@@ -235,14 +235,14 @@ left: 5px;}
                         @if($for_country == 'India')
                         <select class="form-control select2" name="item_link">
     					<option>India Sub community</option>
-                            @foreach(\App\SubCommunity::where('status' , '1')->where('country_id' , 103)->orderBy('name', 'ASC')->get() as $citem)
+                            @foreach(\App\Models\SubCommunity::where('status' , '1')->where('country_id' , 103)->orderBy('name', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->name}}</option>
                             @endforeach
                         </select>
                         @else
                         <select class="form-control select2" name="item_link">
     					<option>International Sub community</option>
-                             @foreach(\App\SubCommunity::where('status' , '1')->where('country_id','!=' , 103)->orderBy('name', 'ASC')->get() as $citem)
+                             @foreach(\App\Models\SubCommunity::where('status' , '1')->where('country_id','!=' , 103)->orderBy('name', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->name}}</option>
                             @endforeach
                         </select>
@@ -272,14 +272,14 @@ left: 5px;}
                         @if($for_country == 'India')
                         <select class="form-control select2" name="item_link">
     					<option>India Citys</option>
-                            @foreach(\App\City::where('status' , '1')->where('country_id' , 103)->orderBy('name', 'ASC')->get() as $citem)
+                            @foreach(\App\Models\City::where('status' , '1')->where('country_id' , 103)->orderBy('name', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->name}}</option>
                             @endforeach
                         </select>
                         @else
                         <select class="form-control select2" name="item_link">
     					<option>International City</option>
-                            @foreach(\App\City::where('status' , '1')->where('country_id','!=' , 103)->orderBy('name', 'ASC')->get() as $citem)
+                            @foreach(\App\Models\City::where('status' , '1')->where('country_id','!=' , 103)->orderBy('name', 'ASC')->get() as $citem)
                                 <option value="{{$citem->id}}"> {{ $citem->name}}</option>
                             @endforeach
                         </select>
@@ -461,7 +461,7 @@ left: 5px;}
                                     @elseif($item->item_type == 'SubCommunity')
                                     <?php 
                                     if(!empty($item->item_link)){
-                                     $scomm = \App\SubCommunity::where('id' , $item->item_link)->first();
+                                     $scomm = \App\Models\SubCommunity::where('id' , $item->item_link)->first();
                                      $sc_id = (!empty($scomm->id))? $scomm->id : '';
                                      $sc_slug = (!empty($scomm->slug))? $scomm->slug : '';
                                      $item_link = url('sub-communities/'.$sc_id .'/'.$sc_slug);
@@ -471,7 +471,7 @@ left: 5px;}
                                     @elseif($item->item_type == 'Community')
                                     <?php 
                                     if(!empty($item->item_link)){
-                                     $comm = \App\Community::where('id' , $item->item_link)->first();
+                                     $comm = \App\Models\Community::where('id' , $item->item_link)->first();
                                      $c_id = (!empty($comm->id))? $comm->id : '';
                                      $c_slug = (!empty($comm->slug))? $comm->slug : '';
                                      
@@ -491,7 +491,7 @@ left: 5px;}
                                     @elseif($item->item_type == 'City')
                                     <?php 
                                     if(!empty($item->item_link)){
-                                     $city = \App\City::where('id' , $item->item_link)->first();
+                                     $city = \App\Models\City::where('id' , $item->item_link)->first();
                                      $c_id = (!empty($city->id))? $city->id : '';
                                      $c_slug = (!empty($city->slug))? $city->slug : '';
                                      $item_link = url('cities/'.$c_id .'/'.$c_slug);
@@ -501,7 +501,7 @@ left: 5px;}
                                     @elseif($item->item_type == 'PropertieType')
                                     <?php 
                                     if(!empty($item->item_link)){
-                                     $ptype = \App\PropertieType::where('id' , $item->item_link)->first();
+                                     $ptype = \App\Models\PropertieType::where('id' , $item->item_link)->first();
                                      $ps = (!empty($ptype->slug))? $ptype->slug : '';
                                      $item_link = url('propertiespage/'.$ps);
                                      $label = (!empty($ptype->types))? $ptype->types : '';

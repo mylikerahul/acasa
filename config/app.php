@@ -51,7 +51,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'https://www.acasa.ae/'),
+    'url' => env('APP_URL', 'http://www.acasa.ae/'),
 
     /*
     |--------------------------------------------------------------------------

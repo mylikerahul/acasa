@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Enquire;
-use App\ContactUs;
-use App\Lead_comments;
-use App\Column_action;
+use App\Models\User;
+use App\Models\Enquire;
+use App\Models\ContactUs;
+use App\Models\Lead_comments;
+use App\Models\Column_action;
 use Carbon\Carbon;
 use App\Http\Requests;
 use Illuminate\Http\Request;

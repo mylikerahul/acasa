@@ -44,7 +44,6 @@
 				{{ csrf_field() }}
                     <div class="panel-body">
                     	<div class="message">
-												<!--{!! Html::ul($errors->all(), array('class'=>'alert alert-danger errors')) !!}-->
 							                    	@if (count($errors) > 0)
 											    <div class="alert alert-danger">
 											    <button type="button" class="close" data-dismiss="alert" aria-label="Close">

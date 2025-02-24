@@ -1541,12 +1541,12 @@ class IndexController extends Controller{
    public function getdeveloper(Request $request){
       $search = $request->search;
       if($search == ''){
-         $employees = \App\Internationaldevelopers::orderby('name','asc')
+         $employees = \App\Models\Internationaldevelopers::orderby('name','asc')
 		 ->select('id','name', 'email')
 		 ->where('name', '!=','')
 		 ->limit(10)->get();
       }else{
-		$employees = \App\Internationaldevelopers::select('id','name', 'email')
+		$employees = \App\Models\Internationaldevelopers::select('id','name', 'email')
 		->where('name', 'like', '%' .$search . '%')
 		->orWhere('email', 'like', '%' .$search . '%')
 		->where('name', '!=','')

@@ -5,21 +5,21 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 
 
-use App\User;
+use App\Models\User;
 use App\Models\Properties;
-use App\PropertyGallery;
-use App\Enquire;
-use App\Types;
-use App\Location;
-use App\Leads;
-use App\Specification;
-use App\Propertiescity;
-use App\Minareaunit;
-use App\Maxareaunit;
-use App\Propertiesage;
-use App\Propertiespricerooms;
-use App\Indiapropertymeta;
-use App\PropertieType;
+use App\Models\PropertyGallery;
+use App\Models\Enquire;
+use App\Models\Types;
+use App\Models\Location;
+use App\Models\Leads;
+use App\Models\Specification;
+use App\Models\Propertiescity;
+use App\Models\Minareaunit;
+use App\Models\Maxareaunit;
+use App\Models\Propertiesage;
+use App\Models\Propertiespricerooms;
+use App\Models\Indiapropertymeta;
+use App\Models\PropertieType;
 use Illuminate\Http\Request;
 use App\Http\Requests;
 use App\Http\Controllers\URL;
@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Crypt;
 
 
 use App\Models\Projects;
-use App\PropertieTypelist;
+use App\Models\PropertieTypelist;
 
 
 use GuzzleHttp\Client;

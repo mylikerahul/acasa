@@ -93,7 +93,7 @@
                             <div class="col-sm-8">
                                 <input type="text" class="col-sm-6 p-0" value="{{(!empty($property->price))? $property->price: old('price')}}" name="price">
                                 <select name="currency_id" class="ml-15">
-                                    <?php $currency = \App\Currency::all(); ?>
+                                    <?php $currency = \App\Models\Currency::all(); ?>
                                     @foreach($currency as $c)
                                     <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
                                     <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
@@ -244,7 +244,7 @@
                                 <div class="col-sm-8">
                                     <input type="text" placeholder="Build up Area" value="{{(!empty($property->area))? $property->area : old('area')}}" name="area" class="col-sm-6">
                                     <select name="area_size" style="margin-left:6px;" class="col-sm-5 ml-4">
-                                        <?php $unit = \App\Minareaunit::all(); ?>
+                                        <?php $unit = \App\Models\Minareaunit::all(); ?>
                                         @foreach($unit as $u)
                                         <option value="{{$u->id}}" <?php if($u->id == old('area_size')){ echo 'selected'; } ?>>{{(!empty($u->name))? $u->name :''}}</option>
                                         @endforeach

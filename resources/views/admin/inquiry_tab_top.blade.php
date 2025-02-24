@@ -31,7 +31,7 @@
 						   <!--<button class="btn-light drop_assign_to"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 6H14M1.5 1H16.5M6.5 11H11.5" stroke="#475467" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp; Sort by</button>
 						   <div class="dropdown-content content_assign_to" style="min-width: 400px; margin-left: -50px;">
                             <div class="col-sm-12 pt-10 pb-10 pl-10 pr-10">
-                                @foreach(\App\User::where(['usertype'=>'Agents'])->get() as $agent)
+                                @foreach(\App\Models\User::where(['usertype'=>'Agents'])->get() as $agent)
                                 <div class="col-sm-6 pl-0 pr-10">
                                     <div class="form-check">
                                       <input class="form-check-input assign_to_agent" type="radio" name="assign_to_agent" value="{{$agent->id}}">

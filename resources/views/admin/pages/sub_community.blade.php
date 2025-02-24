@@ -49,7 +49,7 @@
 												<div class="col-sm-9">
 												<select class="form-control" name="community_id" required>
 													 <option value="">Select</option>
-													 @foreach(\App\Community_data::orderBy('id', 'desc')->get() as $city_data)
+													 @foreach(\App\Models\Community_data::orderBy('id', 'desc')->get() as $city_data)
 														<option value="{{$city_data->id}}"> {{ $city_data->name}}</option>
 													 @endforeach
 												 </select>

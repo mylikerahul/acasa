@@ -1,9 +1,9 @@
 <?php
 namespace App\Http\Controllers\Admin;
 use Auth;
-use App\Column_action;
-use App\User;
-use App\Internationaldevelopers;
+use App\Models\Column_action;
+use App\Models\User;
+use App\Models\Internationaldevelopers;
 use App\Models\Properties;
 use App\Models\Projects;
 

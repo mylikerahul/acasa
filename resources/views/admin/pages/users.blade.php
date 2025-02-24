@@ -96,7 +96,7 @@ table.table-bordered tbody th, table.table-bordered tbody td{border-right: 0px;}
 					{!! Form::open(array('role'=>'form','enctype' => 'multipart/form-data')) !!}
                     {{ csrf_field() }}
 					<div class="col-sm-12 p-0 text-left">
-                           <?php $cols = \App\Column_action::where('module_name', 'users')->get(); ?>
+                           <?php $cols = \App\Models\Column_action::where('module_name', 'users')->get(); ?>
                             @foreach($cols as $col)
                             <div class="col-sm-4 pl-0 pr-10">
                                 <div class="form-check">

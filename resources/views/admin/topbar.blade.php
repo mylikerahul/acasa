@@ -86,7 +86,7 @@
             <li class="">
                 <select name="laguage" id="change_lang" class="form-control" style="width: 49px !important;padding: 0 !important;font-size: 11px;height: 22px;margin-top: 18px;">
                     <?php $s_country = (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250; ?>
-                    @foreach(\App\Country::where('status' , '1')->orderBy('id', 'ASC')->get() as $lag)
+                    @foreach(\App\Models\Country::where('status' , '1')->orderBy('id', 'ASC')->get() as $lag)
                     <option value="{{$lag->id}}" {{($s_country == $lag->id)?'selected':'' }}>({{$lag->code}}) -{{$lag->name}}</option>
                     @endforeach
                 </select>

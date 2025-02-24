@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Auth;
-use App\User;
-use App\PaymentTransaction;
+use App\Models\User;
+use App\Models\PaymentTransaction;
 
 use App\Http\Requests;
 use Illuminate\Http\Request;

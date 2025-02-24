@@ -34,7 +34,7 @@
             <div class="form-group">
                 <select id="proeprty-type" name="type" class="selectpicker show-tick form-control" data-live-search="false">
                   <option value="">Property Type</option>
-                  @foreach(\App\Types::orderBy('types')->get() as $type)
+                  @foreach(\App\Models\Types::orderBy('types')->get() as $type)
                         <option value="{{$type->id}}">{{$type->types}}</option>
                   @endforeach
                 </select>

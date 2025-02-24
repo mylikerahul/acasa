@@ -62,7 +62,7 @@
                             <dt>By Developer</dt>
                             <dd>
                                 <select name="developer_id" class="w-100">
-                                    @php $devs = \App\Internationaldevelopers::all(); @endphp
+                                    @php $devs = \App\Models\Internationaldevelopers::all(); @endphp
                                     @foreach($devs as $dev)
                                         <option value="{{$dev->id}}">{{$dev->name}}</option>
                                     @endforeach
@@ -73,7 +73,7 @@
                             <dt>By Agent</dt>
                             <dd>
                                 <select name="developer_id" class="w-100">
-                                    @php $devs = \App\Internationaldevelopers::all(); @endphp
+                                    @php $devs = \App\Models\Internationaldevelopers::all(); @endphp
                                     @foreach($devs as $dev)
                                         <option value="{{$dev->id}}">{{$dev->name}}</option>
                                     @endforeach

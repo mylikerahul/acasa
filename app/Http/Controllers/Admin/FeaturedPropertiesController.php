@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
+use App\Models\User;
 use App\Models\Properties;
 
 use Carbon\Carbon;

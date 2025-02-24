@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Testimonials;
+use App\Models\User;
+use App\Models\Testimonials;
 
 use Carbon\Carbon;
 use App\Http\Requests;

@@ -187,7 +187,7 @@
                     <div class="clearfix"></div>
                     <div class="col-sm-12 pt-10 details" id="edit_developer">
                         <select name="developer_id" class="w-100">
-                            @foreach(\App\Developers::where('status','1')->get() as $dev)
+                            @foreach(\App\Models\Developers::where('status','1')->get() as $dev)
                                 <option value="{{$dev->id}}" <?php if($dev->id == $dev->developer_id){ echo 'selected'; }else{ echo ''; } ?>>{{$dev->name}}</option>
                             @endforeach
                         </select>

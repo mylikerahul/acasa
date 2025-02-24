@@ -240,7 +240,7 @@
 											<path d="M7 15.1666V19.8333" stroke="#545454" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
 											<path d="M11.666 22.1667V5.83337C11.666 3.50004 12.8327 2.33337 15.166 2.33337H22.166C24.4993 2.33337 25.666 3.50004 25.666 5.83337V22.1667C25.666 24.5 24.4993 25.6667 22.166 25.6667H15.166C12.8327 25.6667 11.666 24.5 11.666 22.1667Z" stroke="#545454" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
 										</svg>
-                                      <?php $location = \App\Property_locations::where(['property_id'=> $property->id, 'type'=>'project'])->first(); ?>
+                                      <?php $location = \App\Models\Property_locations::where(['property_id'=> $property->id, 'type'=>'project'])->first(); ?>
             							@if((!empty($location->apartment)) || (!empty($location->villa)) || (!empty($location->user_commercial)) || (!empty($location->land)))
                     					    {{(!empty($location->apartment))? str_replace(',', ', ', $location->apartment) : ''}} {{(!empty($location->villa))? str_replace(',', ', ',$location->villa) : ''}} {{(!empty($location->user_commercial))? str_replace(',', ', ',$location->user_commercial) : ''}} {{(!empty($location->land))? str_replace(',', ', ',$location->land) : '' }}
                                         @endif
@@ -265,7 +265,7 @@
 									
 									<div class="even mh-138 mmh-200">
 									<?php 
-										$faci = \App\Facilities::where(['property_id'=> $property->id, 'type'=>'project'])->first();
+										$faci = \App\Models\Facilities::where(['property_id'=> $property->id, 'type'=>'project'])->first();
 										$fac_arr = array();
 										if(@$faci->kitchen_open_plan == 'yes'){ $fac_arr[] = 'Open Plan Kitchen'; }
 										if(@$faci->maid_quarters == 'yes'){
@@ -379,7 +379,7 @@
 									?>
 									</div>
 									<?php 
-									$developer = \App\Internationaldevelopers::where('id', $property->developer_id)->first(); 
+									$developer = \App\Models\Internationaldevelopers::where('id', $property->developer_id)->first(); 
 									$dev_url = '#';
 									if(!empty($developer->seo_slug)){
 										$dev_url = url('/developers/'.$developer->seo_slug);

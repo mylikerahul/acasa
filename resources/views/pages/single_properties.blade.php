@@ -48,11 +48,11 @@ function filter_tags($str, $bedrooms=null, $ltype=null, $project_name=null, $are
 @section("content")
 <link rel="stylesheet" href="{{ URL::asset('public/assets/css/magnific-popup.css') }}">
 <?php
-$location = \App\Property_locations::where(['property_id'=> $projects->id, 'type'=>'property'])->first();
-$faci = \App\Facilities::where(['property_id'=> $projects->id, 'type'=>'property'])->first();
-$units = \App\Units::where('module_id', $projects->id)->where('module_type', 'property')->whereNull('listing_ids')->get();
-$sub_props = \App\Units::where('module_id', $projects->id)->where('module_type', 'property')->whereNotNull('listing_ids')->first();
-$pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>'property'])->first();
+$location = \App\Models\Property_locations::where(['property_id'=> $projects->id, 'type'=>'property'])->first();
+$faci = \App\Models\Facilities::where(['property_id'=> $projects->id, 'type'=>'property'])->first();
+$units = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'property')->whereNull('listing_ids')->get();
+$sub_props = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'property')->whereNotNull('listing_ids')->first();
+$pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>'property'])->first();
 ?>
 <style>
     /* Optional: Makes the sample page fill the window. */
@@ -274,7 +274,7 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
 									}
 									
 									if($uid !=0){
-										$like = \App\SavedProperty::where(['type'=>'property','user_id'=>$uid])->where('property_id', $pp_id)->first();
+										$like = \App\Models\SavedProperty::where(['type'=>'property','user_id'=>$uid])->where('property_id', $pp_id)->first();
 										$lpid = (!empty($like->property_id))? $like->property_id : 0;
 										if($lpid == $pp_id){
 											$cl = 'clicked';
@@ -559,7 +559,7 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
 							$uid = (!empty(Auth::user()->id))? Auth::user()->id : 0;
 							$pp_id = (!empty($projects->id))? $projects->id : 0;
 							if($uid !=0){
-								$like = \App\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+								$like = \App\Models\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
 								$lpid = (!empty($like->property_id))? $like->property_id : 0;
 								if($lpid == $pp_id){
 									$cl = 'clicked';
@@ -666,7 +666,7 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
         			        $uid = (!empty(Auth::user()->id))? Auth::user()->id : 0;
         			        $pp_id = (!empty($projects->id))? $projects->id : 0;
         			        if($uid !=0){
-            			        $like = \App\SavedProperty::where(['type'=>'property', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+            			        $like = \App\Models\SavedProperty::where(['type'=>'property', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
             			        $lpid = (!empty($like->property_id))? $like->property_id : 0;
             			        if($lpid == $pp_id){
             			            $cl = 'clicked';
@@ -951,7 +951,7 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
 								}else{
 								   $pplans[] = $p_ids; 
 								}
-								$property_plans = \App\Payment_plan::whereIn('id',$pplans)->orderby('id', 'ASC')->get(); 
+								$property_plans = \App\Models\Payment_plan::whereIn('id',$pplans)->orderby('id', 'ASC')->get(); 
 							@endphp
 						@endif
 					@endif
@@ -1041,7 +1041,7 @@ $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>
 							}else{
 							   $pplans[] = $p_ids; 
 							}
-							$property_plans = \App\Payment_plan::whereIn('id',$pplans)->orderby('id', 'ASC')->get(); 
+							$property_plans = \App\Models\Payment_plan::whereIn('id',$pplans)->orderby('id', 'ASC')->get(); 
 						@endphp
 						@if(count($property_plans)>0)
 							  <div class="col-12 col-sm-12 col-lg-12 col-md-12 col-xl-12 col-xxl-12 mpl-0 pt-20">

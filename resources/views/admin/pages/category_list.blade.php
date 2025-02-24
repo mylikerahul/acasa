@@ -67,7 +67,7 @@
                                     </div>
                                     <div class="modal-body">
                                         <div class="col-sm-12 p-0 text-left">
-                                           <?php $cols = \App\Column_action::where('module_name', 'lifestyles')->get(); ?>
+                                           <?php $cols = \App\Models\Column_action::where('module_name', 'lifestyles')->get(); ?>
                                             @foreach($cols as $col)
                                             <div class="col-sm-4 pl-0 pr-10">
                                                 <div class="form-check">

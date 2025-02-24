@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Subscriber;
+use App\Models\User;
+use App\Models\Subscriber;
 
 use Carbon\Carbon;
 use App\Http\Requests;

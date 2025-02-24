@@ -1,13 +1,13 @@
 <?php
 namespace App\Http\Controllers\Admin;
 use Auth;
-use App\User;
-use App\Column_action;
-use App\Developers;
+use App\Models\User;
+use App\Models\Column_action;
+use App\Models\Developers;
 use App\Models\Properties;
 use App\Models\Projects;
-use App\Enquire;
-use App\ContactUs;
+use App\Models\Enquire;
+use App\Models\ContactUs;
 use Carbon\Carbon;
 use App\Http\Requests;
 use Illuminate\Http\Request;

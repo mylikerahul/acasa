@@ -621,7 +621,7 @@ color: #344054;
 							<div class="document_preview">
 								<div class="accordion accordion-flush pl-16 pr-16" id="accordionFlushExample">
 								@if(!empty($user->id))
-									<?php $cdocs = \App\Contact_documents::where('user_id', $user->id)->get(); $i=1; ?>
+									<?php $cdocs = \App\Models\Contact_documents::where('user_id', $user->id)->get(); $i=1; ?>
 									@foreach($cdocs as $cd)
 									<?php 
 									$title = '';

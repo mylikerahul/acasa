@@ -2,12 +2,12 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
+use App\Models\User;
 use App\Models\Properties;
-use App\PropertyGallery;
-use App\Enquire;
-use App\Types;
-use App\Category;
+use App\Models\PropertyGallery;
+use App\Models\Enquire;
+use App\Models\Types;
+use App\Models\Category;
 
 use Carbon\Carbon;
 use App\Http\Requests;

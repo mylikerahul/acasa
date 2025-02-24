@@ -57,7 +57,7 @@
 						$saved_prop = $saved_prop;
 					}
 					if(!empty(Auth::user()->id)){
-						$saved_property =  \App\SavedProperty::where('user_id', Auth::user()->id)->count();
+						$saved_property =  \App\Models\SavedProperty::where('user_id', Auth::user()->id)->count();
 						//$saved_prop = $saved_property + $saved_prop;
 						$saved_prop = $saved_property;
 					}

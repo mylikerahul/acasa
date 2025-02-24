@@ -120,7 +120,7 @@
 															@elseif($item->item_type == 'SubCommunity')
 															<?php 
 															if(!empty($item->item_link)){
-															 $scomm = \App\SubCommunity::where('id' , $item->item_link)->where('status', 1)->first();
+															 $scomm = \App\Models\SubCommunity::where('id' , $item->item_link)->where('status', 1)->first();
 															 if(!empty($scomm)){
 																 $item_link = url('sub-communities/'.$scomm->id .'/'.$scomm->slug);
 																 $label = $scomm->name;
@@ -133,7 +133,7 @@
 															@elseif($item->item_type == 'Community')
 															<?php 
 															if(!empty($item->item_link)){
-																 $comm = \App\Community::where('id' , $item->item_link)->where('status', 1)->first();
+																 $comm = \App\Models\Community::where('id' , $item->item_link)->where('status', 1)->first();
 																 if(!empty($comm)){
 																	 $c_id = (!empty($comm->name))? str_replace(' ', '-', strtolower($comm->name)) : '';
 																	 if(!empty($comm->seo_slug)){
@@ -188,7 +188,7 @@
 															@elseif($item->item_type == 'City')
 															<?php 
 															if(!empty($item->item_link)){
-															 $city = \App\City::where('id' , $item->item_link)->where('status', 1)->first();
+															 $city = \App\Models\City::where('id' , $item->item_link)->where('status', 1)->first();
 															 $item_link = url('cities/'.$city->id .'/'.$city->slug);
 															 $label = $city->name;
 															 if(!empty($city->img)){
@@ -199,7 +199,7 @@
 															@elseif($item->item_type == 'PropertieType')
 															<?php 
 															if(!empty($item->item_link)){
-															 $ptype = \App\PropertieType::where('id' , $item->item_link)->where('status', 1)->first();
+															 $ptype = \App\Models\PropertieType::where('id' , $item->item_link)->where('status', 1)->first();
 															 $item_link = url('propertiespage/'.$ptype->slug);
 															 $label = $ptype->types;
 															 if(!empty($ptype->imageurl)){
@@ -301,7 +301,7 @@
 							$saved_prop = $saved_prop;
 						}
 						if(!empty(Auth::user()->id)){
-							$saved_property =  \App\SavedProperty::where('user_id', Auth::user()->id)->count();
+							$saved_property =  \App\Models\SavedProperty::where('user_id', Auth::user()->id)->count();
 							//+ $saved_prop
 							$saved_prop = $saved_property;
 						}

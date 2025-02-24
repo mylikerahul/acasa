@@ -2,11 +2,11 @@
 namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use DB;
-use App\Webcontrol;
-use App\City;
+use App\Models\Webcontrol;
+use App\Models\City;
 use App\Models\Media;
-use App\Community;
-use App\SubCommunity;
+use App\Models\Community;
+use App\Models\SubCommunity;
 use App\Models\Properties;
 use App\Models\Projects;
 use Intervention\Image\Facades\Image;

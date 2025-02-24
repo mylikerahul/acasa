@@ -3,7 +3,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Crypt; 
-use App\ContactUs;
+use App\Models\ContactUs;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\SendMail;
 

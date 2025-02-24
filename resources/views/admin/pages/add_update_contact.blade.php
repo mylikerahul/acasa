@@ -19,7 +19,7 @@
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="{{ URL::asset('public/admin_assets/css/new-scope.css') }}">
 <?php 
-$enqs = \App\Enquire::where('contact_id', $contact->id)->get(); 
+$enqs = \App\Models\Enquire::where('contact_id', $contact->id)->get(); 
 $periority ='';
 ?>
 <div id="main" class="row pt-16 pb-16 pl-24 pr-24 bg-f6">
@@ -125,7 +125,7 @@ $periority ='';
 							$sharing_with= array($sharing_with);
 						}
 						$sharing_count = (!empty($sharing_with))? count($sharing_with) : 0;
-						$sharings = \App\User::whereIn('id', $sharing_with)->orderby('id','asc')->get();
+						$sharings = \App\Models\User::whereIn('id', $sharing_with)->orderby('id','asc')->get();
 					?>
 					<span class="d-block fs-12 fw-400 lh-18 c-66">Shares with ({{$sharing_count}})</span>
 					<div class="d-block fs-12 fw-400 lh-18 c-00">
@@ -301,7 +301,7 @@ $periority ='';
 						$conn_agent = array($conn_agent);
 					}
 					if(!empty($contact->connected_agent)){
-						$agents = \App\Agent::whereIn('id', $conn_agent)->orderby('id','desc')->get();
+						$agents = \App\Models\Agent::whereIn('id', $conn_agent)->orderby('id','desc')->get();
 					}
 					if(!empty($contact->connected_employee)){
 						$agents = \App\Employee::whereIn('id', $conn_agent)->orderby('id','desc')->get();
@@ -463,7 +463,7 @@ $periority ='';
 			</div>
 			<div class="document_preview">
 				<div class="accordion accordion-flush pl-16 pr-16" id="accordionFlushExample">
-				<?php $cdocs = \App\Contact_documents::where('contact_id', $contact->id)->get(); $i=1; ?>
+				<?php $cdocs = \App\Models\Contact_documents::where('contact_id', $contact->id)->get(); $i=1; ?>
 				@foreach($cdocs as $cd)
 				<?php 
 				$title = '';
@@ -542,7 +542,7 @@ $periority ='';
 				</div>
 			</div>
 			<div class="row g-0 m-0 pl-16 pr-16 pt-12" id="comments_content">
-			<?php $commens = \App\Lead_comments::where('p_id', $contact->id)->get(); ?>
+			<?php $commens = \App\Models\Lead_comments::where('p_id', $contact->id)->get(); ?>
 			@foreach($commens as $com)
 				<?php 
 				$cu = getUserInfo($com->send_by); 
@@ -587,7 +587,7 @@ $periority ='';
 						@if(!empty($property))
                             @foreach($property as $k=>$v)
                             <?php
-                            $enq_msgs = \App\Enquire::where('property_id', $k)->get();
+                            $enq_msgs = \App\Models\Enquire::where('property_id', $k)->get();
                             $property_name = '';
                             $title = '';
                             $uid ='';

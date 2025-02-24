@@ -45,14 +45,14 @@ body p{font-family: 'Inter', sans-serif !important;}
 </head>
 <?php
 //$data->item_type
-$location = \App\Property_locations::where('property_id', $data->id)->first();
-$faci = \App\Facilities::where('property_id', $data->id)->first();
-$prices = \App\Propertiesprices::where('property_id', $data->id)->first();
-$units = \App\Units::where('module_id', $data->id)->where('module_type', 'project')->whereNull('listing_ids')->get();
+$location = \App\Models\Property_locations::where('property_id', $data->id)->first();
+$faci = \App\Models\Facilities::where('property_id', $data->id)->first();
+$prices = \App\Models\Propertiesprices::where('property_id', $data->id)->first();
+$units = \App\Models\Units::where('module_id', $data->id)->where('module_type', 'project')->whereNull('listing_ids')->get();
 $country = (!empty($_COOKIE['country'])) ? $_COOKIE['country'] : 'India';
 $country_id = '250';
-$developer = \App\Internationaldevelopers::where('id',$data->developer_id)->first();
-$sub_props = \App\Units::where('module_id', $data->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
+$developer = \App\Models\Internationaldevelopers::where('id',$data->developer_id)->first();
+$sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
 ?>
 <body class="bg">
         <header>
@@ -405,7 +405,7 @@ $sub_props = \App\Units::where('module_id', $data->id)->where('module_type', 'pr
 								}else{
 								   $plan_ids[] = $pids; 
 								}
-								$property_plans =\App\Payment_plan::whereIn('id',$plan_ids)->get();
+								$property_plans =\App\Models\Payment_plan::whereIn('id',$plan_ids)->get();
 							?>
 							<div class="w_100" style="margin-top:20px">
 								<h2 class="label" style="padding-bottom:16px; font-family: 'Inter', sans-serif !important;">Payment Plan</h3>

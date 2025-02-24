@@ -115,7 +115,7 @@ $canon = $slug;
 					$mobile_btn_txt = '';
 					
 					if(!empty($blog->category)){
-					$scat = \App\Category::where('slug', $blog->category)->first();
+					$scat = \App\Models\Category::where('slug', $blog->category)->first();
 					$desktop_btn_txt = (!empty($scat->category_name))? $scat->category_name : 'Design';
 					$mobile_btn_txt = $desktop_btn_txt;
 					}

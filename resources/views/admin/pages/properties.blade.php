@@ -442,7 +442,7 @@ if(!empty($_REQUEST)){
                         <button type="button" class="btn btn-secondary btn-light drop_assign_to">Assign To&nbsp;<i class="fa fa-angle-down" aria-hidden="true"></i></button>
                         <div class="dropdown-content content_assign_to">
                             <div class="col-sm-12 pt-10 pb-10 pl-10 pr-10">
-                                @foreach(\App\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
+                                @foreach(\App\Models\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
                                 <div class="col-sm-4 pl-0 pr-10">
                                     <div class="form-check">
                                       <input class="form-check-input assign_to_agent" type="radio" name="assign_to_agent" value="{{$agent->id}}">
@@ -634,7 +634,7 @@ if(!empty($_REQUEST)){
                         <button type="button" class="btn btn-secondary btn-light drop_assign_to">Assign To&nbsp;<i class="fa fa-angle-down" aria-hidden="true"></i></button>
                         <div class="dropdown-content content_assign_to">
                             <div class="col-sm-12 pt-10 pb-10 pl-10 pr-10">
-                                @foreach(\App\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
+                                @foreach(\App\Models\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
                                 <div class="col-sm-4 pl-0 pr-10">
                                     <div class="form-check">
                                       <input class="form-check-input assign_to_agent" type="radio" name="assign_to_agent" value="{{$agent->id}}">
@@ -723,7 +723,7 @@ if(!empty($_REQUEST)){
                         <button type="button" class="btn btn-secondary btn-light drop_assign_to">Assign To&nbsp;<i class="fa fa-angle-down" aria-hidden="true"></i></button>
                         <div class="dropdown-content content_assign_to">
                             <div class="col-sm-12 pt-10 pb-10 pl-10 pr-10">
-                                @foreach(\App\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
+                                @foreach(\App\Models\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
                                 <div class="col-sm-4 pl-0 pr-10">
                                     <div class="form-check">
                                       <input class="form-check-input assign_to_agent" type="radio" name="assign_to_agent" value="{{$agent->id}}">
@@ -812,7 +812,7 @@ if(!empty($_REQUEST)){
                         <button type="button" class="btn btn-secondary btn-light drop_assign_to">Assign To&nbsp;<i class="fa fa-angle-down" aria-hidden="true"></i></button>
                         <div class="dropdown-content content_assign_to">
                             <div class="col-sm-12 pt-10 pb-10 pl-10 pr-10">
-                                @foreach(\App\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
+                                @foreach(\App\Models\User::where(['status'=>'1', 'usertype'=>'Agents'])->get() as $agent)
                                 <div class="col-sm-4 pl-0 pr-10">
                                     <div class="form-check">
                                       <input class="form-check-input assign_to_agent" type="radio" name="assign_to_agent" value="{{$agent->id}}">
@@ -1016,7 +1016,7 @@ if(!empty($_REQUEST)){
                     </div>
                     <div class="modal-body">
                         <div class="col-sm-12 p-0 text-left">
-                           <?php $cols = \App\Column_action::where('module_name', 'property')->get(); ?>
+                           <?php $cols = \App\Models\Column_action::where('module_name', 'property')->get(); ?>
                             @foreach($cols as $col)
                             <div class="col-sm-4 pl-0 pr-10">
                                 <div class="form-check">

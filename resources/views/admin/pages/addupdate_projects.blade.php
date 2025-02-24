@@ -329,7 +329,7 @@ a{text-decoration:none !important; }
                             <div class="col-sm-8">
                                 <input type="text" class="col-sm-6 p-0 record-count number_only" record-count="{{(!empty($property->price))? 1 : 0}}" value="{{(!empty($property->price))? $property->price : old('price')}}" name="price">
                                 <select name="currency_id" class="ml-15">
-                                    <?php $currency = \App\Currency::all(); ?>
+                                    <?php $currency = \App\Models\Currency::all(); ?>
                                     @foreach($currency as $c)
                                     <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
                                     <option value="{{$c->id}}" <?php if($c->id == $cu_id){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
@@ -342,7 +342,7 @@ a{text-decoration:none !important; }
                             <div class="col-sm-8">
                                 <input type="text" class="col-sm-6 p-0 record-count number_only" value="{{(!empty($property->price_end))? $property->price_end : old('price_end')}}" record-count="{{(!empty($property->price_end))? 1 : 0}}" name="price_end">
                                 <select name="currency_id" class="ml-15">
-                                    <?php $currency = \App\Currency::all(); ?>
+                                    <?php $currency = \App\Models\Currency::all(); ?>
                                     @foreach($currency as $c)
                                     <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
                                     <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
@@ -528,7 +528,7 @@ a{text-decoration:none !important; }
                                 <div class="col-sm-8">
                                     <input type="text" placeholder="Build up Area" value="{{$property->area}}" name="area" class="col-sm-6 record-count number_only" record-count="{{(!empty($property->area))? 1 : 0}}" />
                                     <select name="area_size" style="margin-left:6px;" class="col-sm-5 ml-4 record-count" record-count="{{(!empty($property->area_size))? 1 : 0}}">
-                                        <?php $unit = \App\Minareaunit::all(); ?>
+                                        <?php $unit = \App\Models\Minareaunit::all(); ?>
                                         @foreach($unit as $u)
                                         <option value="{{$u->id}}" <?php if($u->id == $property->unit || $u->id == old('area_size')){ echo 'selected';}else{ echo ''; } ?>>{{$u->name}}</option>
                                         @endforeach
@@ -540,7 +540,7 @@ a{text-decoration:none !important; }
                                 <div class="col-sm-8">
                                     <input type="text" placeholder="Build up Area Ends At" value="{{(!empty($property->area_end))? $property->area_end : old('area_end')}}" name="area_end" class="col-sm-6 record-count number_only" record-count="{{(!empty($property->area_end))? 1 : 0}}">
                                     <select name="area_size" style="margin-left:6px;" class="col-sm-5 ml-4">
-                                        <?php $unit = \App\Minareaunit::all(); ?>
+                                        <?php $unit = \App\Models\Minareaunit::all(); ?>
                                         @foreach($unit as $u)
                                         <option value="{{$u->id}}" <?php if($u->id == $property->unit || $u->id == old('area_size')){ echo 'selected';}else{ echo ''; } ?>>{{$u->name}}</option>
                                         @endforeach
@@ -608,9 +608,9 @@ a{text-decoration:none !important; }
                     <?php 
                         $s_country = (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250;
                         if($s_country == 250){
-                            $developer = \App\Internationaldevelopers::where('id', $property->developer_id)->first();   
+                            $developer = \App\Models\Internationaldevelopers::where('id', $property->developer_id)->first();   
                         }else{
-                            $developer = \App\Developers::where('status','1')->where('id', $property->developer_id)->first();  
+                            $developer = \App\Models\Developers::where('status','1')->where('id', $property->developer_id)->first();  
                         }
                     ?>
                     <div class="col-sm-12 pt-10 details" id="view_developer">
@@ -633,9 +633,9 @@ a{text-decoration:none !important; }
                             <?php 
                             $s_country = (!empty($_COOKIE['country']))? $_COOKIE['country'] : 250;
                             if($s_country == 250){
-                             $devs = \App\Internationaldevelopers::all();   
+                             $devs = \App\Models\Internationaldevelopers::all();   
                             }else{
-                              $devs = \App\Developers::where('status','1')->get();  
+                              $devs = \App\Models\Developers::where('status','1')->get();  
                             }
                             ?>
                             @foreach($devs as $dev)
@@ -1004,7 +1004,7 @@ a{text-decoration:none !important; }
                 $cur= get_currency_id($ccid); ?>
                 <input class="input_small number_only record-count" record-count="{{(!empty($pricing->diposit_amount))? 1 : 0}}" name="diposit_amount" id="diposit_amount" value="{{(!empty($pricing->diposit_amount))? $pricing->diposit_amount : old('diposit_amount')}}" style="border-right:0;" />
                 <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
-                    <?php $currency = \App\Currency::all(); ?>
+                    <?php $currency = \App\Models\Currency::all(); ?>
                     @foreach($currency as $c)
                     <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
                     <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
@@ -1050,7 +1050,7 @@ a{text-decoration:none !important; }
                 $cur= get_currency_id($ccid); ?>
                 <input class="input_small number_only" name="sale_price" id="sale_price" value="{{(!empty($pricing->sale_price))? $pricing->sale_price : $property->price}}" style="border-right:0;" />
                 <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
-                    <?php $currency = \App\Currency::all(); ?>
+                    <?php $currency = \App\Models\Currency::all(); ?>
                     @foreach($currency as $c)
                     <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
                     <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
@@ -1093,7 +1093,7 @@ a{text-decoration:none !important; }
                     $cur= get_currency_id($ccid); ?>
                     <input class="input_small number_only" name="rental_price" id="rental_price" value="{{(!empty($pricing->rental_price))? $pricing->rental_price : $property->price}}" style="border-right:0;" />
                     <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
-                        <?php $currency = \App\Currency::all(); ?>
+                        <?php $currency = \App\Models\Currency::all(); ?>
                         @foreach($currency as $c)
                         <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
                         <option value="{{$c->id}}" <?php if($c->id == $cu_id || $c->id == old('currency_id')){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
@@ -1157,7 +1157,7 @@ a{text-decoration:none !important; }
                        $id_plans[] = $pp_ids; 
                     }
                     
-                    $p_plans = \App\Payment_plan::whereIn('id', $id_plans)->orWhere('item_id',$property->id)->orderby('id', 'DESC')->get(); 
+                    $p_plans = \App\Models\Payment_plan::whereIn('id', $id_plans)->orWhere('item_id',$property->id)->orderby('id', 'DESC')->get(); 
                     $pp_ids = (!empty($pricing->payment_plan_ids))? $pricing->payment_plan_ids : '';
                     $p_ids = array();
                     if (strpos($pp_ids, ',') !== false) {
@@ -1200,7 +1200,7 @@ a{text-decoration:none !important; }
                 $cur= get_currency_id($ccid); ?>
                 <input class="input_small" name="rental_price" id="rental_price" value="{{(!empty($pricing->rental_price))? $pricing->rental_price : ''}}" style="border-right:0;" />
                 <select style="padding: 4px 4px 4px 4px;height: 26px;" name="currency_id">
-                    <?php $currency = \App\Currency::all(); ?>
+                    <?php $currency = \App\Models\Currency::all(); ?>
                     @foreach($currency as $c)
                     <?php $cu_id = (!empty($cur->id))? $cur->id : ''; ?>
                     <option value="{{$c->id}}" <?php if($c->id == $cu_id){ echo 'selected="selected"'; }else{ echo ''; } ?>>{{$c->code}}</option>
@@ -1462,7 +1462,7 @@ a{text-decoration:none !important; }
                         <?php
                         $comments = \App\Comments::where('p_id', $property->id)->get();
                         foreach($comments as $c){ 
-                            $cu = \App\User::where('id', $c->send_by)->first();
+                            $cu = \App\Models\User::where('id', $c->send_by)->first();
                             $u_img =(!empty($cu->image_icon))? 'public/upload/members/'.$cu->image_icon.'-s.jpg' : 'public/upload/no-image.png';
                         ?>
                         <div class="panel panel-default">
@@ -1563,7 +1563,7 @@ a{text-decoration:none !important; }
 							}else{
 							   $ownerids[] = $owner_ids; 
 							}
-							$wcontacts = \App\ContactUs::whereIn('id', $ownerids)->get(); 
+							$wcontacts = \App\Models\ContactUs::whereIn('id', $ownerids)->get(); 
 							foreach($wcontacts as $wcontact){
 								$owner_img = 'no-image.png';
 						?>
@@ -1582,7 +1582,7 @@ a{text-decoration:none !important; }
 							}else{
 							   $devids[] = $dev_ids; 
 							}
-							$devcontacts = \App\Internationaldevelopers::whereIn('id', $devids)->get(); 
+							$devcontacts = \App\Models\Internationaldevelopers::whereIn('id', $devids)->get(); 
 							foreach($devcontacts as $devcontact){
 								if(!empty($devcontact->image)){
 									$owner_img = $devcontact->image.'.jpg';
@@ -2406,7 +2406,7 @@ a{text-decoration:none !important; }
 			$desc = $property->Description;
 			$emailer_desc = strip_tags(substr($desc, strpos($desc, "<p"), strpos($desc, "</p>")+4));
 		}
-		$faci = \App\Facilities::where(['property_id'=> $property->id, 'type'=>'project'])->first();
+		$faci = \App\Models\Facilities::where(['property_id'=> $property->id, 'type'=>'project'])->first();
 			$fac_arr = array();
 			if(@$faci->kitchen_open_plan == 'yes'){ $fac_arr[] = 'Open Plan Kitchen'; }
 			if(@$faci->maid_quarters == 'yes'){

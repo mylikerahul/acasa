@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
+use App\Models\User;
  
 use App\Http\Requests;
 use Illuminate\Http\Request;
@@ -42,7 +42,7 @@ class IndexController extends MainAdminController
       {*/
          $this->validate($request, [
             'email' => 'required|email', 'password' => 'required',
-			'g-recaptcha-response' => 'required|captcha',
+			// 'g-recaptcha-response' => 'required|captcha',
         ]);   
       //}
  
@@ -65,7 +65,6 @@ class IndexController extends MainAdminController
        return redirect('/admin')->withErrors('The email or the password is invalid. Please try again.');
         
     }
-    
      /**
      * Send the response after the user was authenticated.
      *

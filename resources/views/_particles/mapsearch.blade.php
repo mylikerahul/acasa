@@ -22,7 +22,7 @@
                 <div class="col-xs-6 col-sm-3 search-field">
                     <select id="proeprty-type" name="type">
                       <option value="">Property Type</option>
-                      @foreach(\App\Types::orderBy('types')->get() as $type)
+                      @foreach(\App\Models\Types::orderBy('types')->get() as $type)
                             <option value="{{$type->id}}">{{$type->types}}</option>
                       @endforeach
                     </select>

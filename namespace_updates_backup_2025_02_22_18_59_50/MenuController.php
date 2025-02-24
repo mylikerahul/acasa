@@ -3,18 +3,18 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
+use App\Models\User;
 
 use App\Models\Menus;
 use App\Models\Submenu;
-use App\MenuItems;
-use App\Types;
+use App\Models\MenuItems;
+use App\Models\Types;
 use App\Blockcontrol;
 use Carbon\Carbon;
 use App\Http\Requests;
 use Illuminate\Http\Request;
 use Session;
-use App\Location;
+use App\Models\Location;
 
 use Intervention\Image\Facades\Image; 
 use Illuminate\Support\Facades\DB;

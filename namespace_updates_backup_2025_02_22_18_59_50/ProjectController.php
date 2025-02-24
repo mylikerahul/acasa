@@ -3,17 +3,17 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Projects;
 use App\Models\Properties;
-use App\Project_specs;
+use App\Models\Project_specs;
 use App\Project_gallery;
 use App\ProjectContact;
-use App\Internationaldevelopers;
+use App\Models\Internationaldevelopers;
 use Auth;
-use App\Specification;
-use App\Propertiescity;
-use App\Location;
-use App\Developers;
+use App\Models\Specification;
+use App\Models\Propertiescity;
+use App\Models\Location;
+use App\Models\Developers;
 use Mail;
-use App\User;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Intervention\Image\Facades\Image;
 use Illuminate\Support\Facades\Crypt; 
@@ -55,7 +55,7 @@ class ProjectController extends Controller{
         if($country_id == 250){
             $developer = Internationaldevelopers::where('id',$id)->orWhere('seo_slug', $id)->first();
         }else{
-            $developer = \App\Developers::where('id', $id)->first();
+            $developer = \App\Models\Developers::where('id', $id)->first();
         }
 		// Properties ->groupBy('project_id')
 		if(empty($developer->id)){
@@ -147,7 +147,7 @@ class ProjectController extends Controller{
         //if($country_id == 250){
             $developer = Internationaldevelopers::where('id', $projects->developer_id)->first();
         //}else{
-        //    $developer = \App\Developers::where('id', $projects->developer_id)->first();
+        //    $developer = \App\Models\Developers::where('id', $projects->developer_id)->first();
         //}
         
         if(!empty($projects->price)){
@@ -200,7 +200,7 @@ class ProjectController extends Controller{
         //if($country_id == 250){
             $developer = Internationaldevelopers::where('id', $projects->developer_id)->first();
         //}else{
-        //    $developer = \App\Developers::where('id', $projects->developer_id)->first();
+        //    $developer = \App\Models\Developers::where('id', $projects->developer_id)->first();
         //}
         
         if(!empty($projects->price)){

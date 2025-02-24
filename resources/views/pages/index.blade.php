@@ -155,7 +155,7 @@ line-height: 19px;}
 						<?php $country=@$_COOKIE['country'];
 						$cid = ($country == 'Dubai')? 250 : 103;
 						//$comms = comm_blocks('communities',$country); 
-						$comms = \App\Community::where(['status'=>1,'featured'=>1, 'country_id'=>$cid])->orderBy('id', 'ASC')->get();
+						$comms = \App\Models\Community::where(['status'=>1,'featured'=>1, 'country_id'=>$cid])->orderBy('id', 'ASC')->get();
 						?>
 						@foreach($comms as $comm)
 							<div class="col-sm-4 np">
@@ -196,7 +196,7 @@ line-height: 19px;}
 						 </div>
 						 <div class="owl-demo" id="properties_ist">
     						 @foreach($featured_projects as $featured)
-    						 <?php $location = \App\Property_locations::where('property_id', $featured->id)->first();?>
+    						 <?php $location = \App\Models\Property_locations::where('property_id', $featured->id)->first();?>
     							<div class="item property-box">
     							    <div class="inner-box container1">
     							        <div class="border-hover"></div>

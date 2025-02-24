@@ -2,11 +2,11 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
+use App\Models\User;
 use App\Emailer;
 use App\Models\Projects;
-use App\ContactUs;
-use App\Column_action;
+use App\Models\ContactUs;
+use App\Models\Column_action;
 use Carbon\Carbon;
 use App\Http\Requests;
 use Illuminate\Http\Request;

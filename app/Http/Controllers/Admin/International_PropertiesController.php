@@ -3,25 +3,25 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\PropertiesInternational;
-use App\PropertyGallery;
-use App\Enquire;
-use App\Types;
+use App\Models\User;
+use App\Models\PropertiesInternational;
+use App\Models\PropertyGallery;
+use App\Models\Enquire;
+use App\Models\Types;
 
-use App\Commercialamenities;
-use App\Floortype;
-use App\Property_sub_type;
-use App\PropertieTypelist;
-use App\Cities;
-use App\Buildingstyle;
-use App\Constructiontype;
-use App\HeatingType;
-use App\Propertiesfee;
-use App\Propertiesmetadata;
-use App\Propertiesaddress;
-use App\Propertiesspec;
-use App\Propertiesprices;
+use App\Models\Commercialamenities;
+use App\Models\Floortype;
+use App\Models\Property_sub_type;
+use App\Models\PropertieTypelist;
+use App\Models\Cities;
+use App\Models\Buildingstyle;
+use App\Models\Constructiontype;
+use App\Models\HeatingType;
+use App\Models\Propertiesfee;
+use App\Models\Propertiesmetadata;
+use App\Models\Propertiesaddress;
+use App\Models\Propertiesspec;
+use App\Models\Propertiesprices;
 
 
 

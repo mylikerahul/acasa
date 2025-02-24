@@ -3,13 +3,13 @@
 namespace App\Http\Controllers;
 
 use Auth;
-use App\User;
+use App\Models\User;
 use App\Models\Properties;
-use App\Testimonials;
-use App\Subscriber;
-use App\Enquire;
-use App\Partners;
-use App\SavedProperty;
+use App\Models\Testimonials;
+use App\Models\Subscriber;
+use App\Models\Enquire;
+use App\Models\Partners;
+use App\Models\SavedProperty;
 
 use Mail;
 

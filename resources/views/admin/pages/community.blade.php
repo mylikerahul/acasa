@@ -54,7 +54,7 @@
 										<div class="col-sm-9">
 										<select class="form-control" name="city_id" required>
 											 <option value="">Select</option>
-											 @foreach(\App\City_data::orderBy('id', 'desc')->get() as $city_data)
+											 @foreach(\App\Models\City_data::orderBy('id', 'desc')->get() as $city_data)
 												<option value="{{$city_data->id}}"> {{ $city_data->name}}</option>
 											 @endforeach
 										 </select>

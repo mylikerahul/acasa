@@ -3,17 +3,17 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Column_action;
-use App\Country;
+use App\Models\User;
+use App\Models\Column_action;
+use App\Models\Country;
 use App\Models\Properties;
-use App\PropertyGallery;
-use App\Enquire;
+use App\Models\PropertyGallery;
+use App\Models\Enquire;
 use App\Target;
 use Carbon\Carbon;
 use App\Http\Requests;
-use App\User_documents;
-use App\Contact_documents;
+use App\Models\User_documents;
+use App\Models\Contact_documents;
 use Illuminate\Http\Request;
 use Session;
 use Intervention\Image\Facades\Image; 

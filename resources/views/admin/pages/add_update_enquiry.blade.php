@@ -29,7 +29,7 @@
 <?php
 $contac = (!empty($contact->contact_id))? $contact->contact_id : '';
 if($contac != ''){
-    $cont = \App\ContactUs::where('id', $contac)->first();
+    $cont = \App\Models\ContactUs::where('id', $contac)->first();
 }
 ?>
 <div id="main" class="pt-16">
@@ -729,9 +729,9 @@ if($contac != ''){
                             <div id="comments_content" class="w-100">
                                 <?php
                                 if(!empty($contact->id)){
-                                    $comments = \App\Lead_comments::where('p_id', $contact->id)->orderBy('id', 'DESC')->get();
+                                    $comments = \App\Models\Lead_comments::where('p_id', $contact->id)->orderBy('id', 'DESC')->get();
                                     foreach($comments as $c){ 
-                                        $cu = \App\User::where('id', $c->send_by)->first();
+                                        $cu = \App\Models\User::where('id', $c->send_by)->first();
                                         $u_img =(!empty($cu->image_icon))? 'public/upload/members/'.$cu->image_icon.'-s.jpg' : 'public/upload/no-image.png';
                                     ?>
                                         <div class="col-sm-12 p-0 border-bottom">

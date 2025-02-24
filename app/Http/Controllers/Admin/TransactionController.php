@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Column_action;
+use App\Models\User;
+use App\Models\Column_action;
 
-use App\PaymentTransaction;
+use App\Models\PaymentTransaction;
 
 use App\Http\Requests;
 use Illuminate\Http\Request;

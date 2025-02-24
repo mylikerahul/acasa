@@ -13,11 +13,11 @@ $url .= (!empty($projects->project_slug))? strtolower($projects->project_slug) :
 <link rel="stylesheet" href="{{ URL::asset('public/assets/css/magnific-popup.css') }}">
 <?php
     $desc_len = 0;
-    $location = \App\Property_locations::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
-    $faci = \App\Facilities::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
-    $units = \App\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNull('listing_ids')->get();
-    $sub_props = \App\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
-    $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
+    $location = \App\Models\Property_locations::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
+    $faci = \App\Models\Facilities::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
+    $units = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNull('listing_ids')->get();
+    $sub_props = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
+    $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
 ?>
 @if((!empty($location->longitude)) && (!empty($location->latitude)))
     <script async defer>
@@ -178,7 +178,7 @@ if(!empty($projects->created_at)){
 						$uid = (!empty(Auth::user()->id))? Auth::user()->id : 0;
 						$pp_id = (!empty($projects->id))? $projects->id : 0;
 						if($uid !=0){
-							$like = \App\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+							$like = \App\Models\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
 							$lpid = (!empty($like->property_id))? $like->property_id : 0;
 							if($lpid == $pp_id){
 								$cl = 'clicked';
@@ -733,7 +733,7 @@ if(!empty($projects->created_at)){
                         }else{
                            $pplans[] = $p_ids; 
                         }
-        			    $property_plans = \App\Payment_plan::whereIn('id',$pplans)->orderby('id', 'ASC')->get(); 
+        			    $property_plans = \App\Models\Payment_plan::whereIn('id',$pplans)->orderby('id', 'ASC')->get(); 
     			    @endphp
     			    @if(count($property_plans)>0)
                       <div class="accordion-item">
@@ -1055,7 +1055,7 @@ if(!empty($projects->created_at)){
                 			        $pp_id = (!empty($item->id))? $item->id : 0;
                 			        if($uid !=0){
                 			            /* */
-                    			        $like = \App\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+                    			        $like = \App\Models\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
                     			        $lpid = (!empty($like->property_id))? $like->property_id : 0;
                     			        if($lpid == $pp_id){
                     			            $cl = 'clicked';
@@ -1095,7 +1095,7 @@ if(!empty($projects->created_at)){
         			    		    <?php $curr_id = (!empty($item->currency_id))? get_currency_id($item->currency_id) : ''; ?>
 				    {{(!empty($curr_id->code))? $curr_id->code : ''}} {{ (!empty($item->price))? number_format($item->price, 2) : ''}}<br />
                 				    <lable class="label"><div class="icon-c"><img src="{{ URL::asset('public/assets/bed.png')  }}" class="card-icon" alt="bed" /></div> Beds: </lable>{{(!empty($item->bedroom))? str_replace('1 bedrooms', '1 bedroom', $item->bedroom) : ''}}<br>
-        							<?php $location = \App\Property_locations::where(['property_id'=> $item->id, 'type'=>'property'])->first(); ?>
+        							<?php $location = \App\Models\Property_locations::where(['property_id'=> $item->id, 'type'=>'property'])->first(); ?>
         							@if((!empty($location->apartment)) || (!empty($location->villa)) || (!empty($location->user_commercial)) || (!empty($location->land)))
                 					    <lable class="label"><div class="icon-c"><img src="{{ URL::asset('public/assets/building.png')  }}" class="card-icon" alt="unit" /></div> Property Type: </lable>{{(!empty($location->apartment))? str_replace(',', ', ', $location->apartment) : ''}} {{(!empty($location->villa))? str_replace(',', ', ',$location->villa) : ''}} {{(!empty($location->user_commercial))? str_replace(',', ', ',$location->user_commercial) : ''}} {{(!empty($location->land))? str_replace(',', ', ',$location->land) : '' }}
                                     @endif

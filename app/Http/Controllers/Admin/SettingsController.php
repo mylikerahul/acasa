@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use Auth;
-use App\User;
-use App\Settings;
-use App\User_permission;
+use App\Models\User;
+use App\Models\Settings;
+use App\Models\User_permission;
 use App\Permission_individual;
 use App\Http\Requests;
 use Illuminate\Http\Request;

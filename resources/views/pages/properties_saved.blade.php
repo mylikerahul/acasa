@@ -144,7 +144,7 @@
             		        $uid = (!empty(Auth::user()->id))? Auth::user()->id : 0;
             		        if($uid !=0){
             		            /* */
-            			        $like = \App\SavedProperty::where(['type'=>'property', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+            			        $like = \App\Models\SavedProperty::where(['type'=>'property', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
             			        $lpid = (!empty($like->property_id))? $like->property_id : 0;
             			        if($lpid == $pp_id){
             			            $cl = 'clicked';

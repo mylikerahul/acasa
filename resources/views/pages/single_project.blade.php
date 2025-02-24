@@ -13,11 +13,11 @@ $url .= (!empty($projects->project_slug))? strtolower($projects->project_slug) :
 <link rel="stylesheet" href="{{ URL::asset('public/assets/css/magnific-popup.css') }}">
 <?php
     $desc_len = 0;
-    $location = \App\Property_locations::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
-    $faci = \App\Facilities::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
-    $units = \App\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNull('listing_ids')->get();
-    $sub_props = \App\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
-    $pricing = \App\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
+    $location = \App\Models\Property_locations::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
+    $faci = \App\Models\Facilities::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
+    $units = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNull('listing_ids')->get();
+    $sub_props = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'project')->whereNotNull('listing_ids')->first();
+    $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>'project'])->first();
 ?>
 @if((!empty($location->longitude)) && (!empty($location->latitude)))
     <script async defer>
@@ -316,7 +316,7 @@ button.mfp-arrow{height: 44px !important;}
 							}
 						}
 						if($uid !=0){
-							$like = \App\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+							$like = \App\Models\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
 							$lpid = (!empty($like->property_id))? $like->property_id : 0;
 							if($lpid == $pp_id){
 								$cl = 'clicked';
@@ -1194,7 +1194,7 @@ button.mfp-arrow{height: 44px !important;}
 				}else{
 				   $pplans[] = $p_ids; 
 				}
-				$property_plans = \App\Payment_plan::whereIn('id',$pplans)->orderby('id', 'DESC')->get(); 
+				$property_plans = \App\Models\Payment_plan::whereIn('id',$pplans)->orderby('id', 'DESC')->get(); 
 			@endphp
 		@endif
 	@endif

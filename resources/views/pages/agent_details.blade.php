@@ -179,7 +179,7 @@
                 			        $pp_id = (!empty($item->id))? $item->id : 0;
                 			        if($uid !=0){
                 			            /* */
-                    			        $like = \App\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
+                    			        $like = \App\Models\SavedProperty::where(['type'=>'project', 'user_id'=>$uid ])->where('property_id', $pp_id)->first();
                     			        $lpid = (!empty($like->property_id))? $like->property_id : 0;
                     			        if($lpid == $pp_id){
                     			            $cl = 'clicked';
@@ -220,7 +220,7 @@
                     			    		    <?php $curr_id = (!empty($item->currency_id))? get_currency_id($item->currency_id) : ''; ?>
             				    {{(!empty($curr_id->code))? $curr_id->code : ''}} {{ (!empty($item->price))? number_format($item->price, 2) : ''}}<br />
                             				    <lable class="label"><div class="icon-c"><img src="{{ URL::asset('public/assets/bed.png')  }}" class="card-icon" alt="bed" /></div> Beds: </lable>{{(!empty($item->bedroom))? str_replace('1 bedrooms', '1 bedroom', $item->bedroom) : ''}}<br>
-                    							<?php $location = \App\Property_locations::where(['property_id'=> $item->id, 'type'=>'property'])->first(); ?>
+                    							<?php $location = \App\Models\Property_locations::where(['property_id'=> $item->id, 'type'=>'property'])->first(); ?>
                     							@if((!empty($location->apartment)) || (!empty($location->villa)) || (!empty($location->user_commercial)) || (!empty($location->land)))
                             					    <lable class="label"><div class="icon-c"><img src="{{ URL::asset('public/assets/building.png')  }}" class="card-icon" alt="unit" /></div> Property Type:</lable>{{(!empty($location->apartment))? str_replace(',', ', ', $location->apartment) : ''}} {{(!empty($location->villa))? str_replace(',', ', ',$location->villa) : ''}} {{(!empty($location->user_commercial))? str_replace(',', ', ',$location->user_commercial) : ''}} {{(!empty($location->land))? str_replace(',', ', ',$location->land) : '' }}
                                                 @endif

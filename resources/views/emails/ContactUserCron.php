@@ -2,8 +2,8 @@
 namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use App\Cron;
-use App\ContactUs;
-use App\Enquire;
+use App\Models\ContactUs;
+use App\Models\Enquire;
 use App\Models\Projects;
 use App\Models\Properties;
 use App\Http\Controllers\Controller;

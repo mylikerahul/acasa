@@ -16,7 +16,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         Schema::defaultStringLength(191);
-		$this->app['request']->server->set('HTTPS', true);
+		// $this->app['request']->server->set('HTTPS', true);
+        ini_set('max_execution_time', 300);
+        set_time_limit(300);
         
 
         Blade::directive('str', function ($expression) {
