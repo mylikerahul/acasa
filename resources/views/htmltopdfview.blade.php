@@ -136,18 +136,21 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
                         $gallerys = \App\Models\Media::whereIn('id',$gallery)->orderBy('media_order')->take(4)->get();
 						$g=1;
                     ?>
-                     @if(!$gallerys->isEmpty())
-                        @foreach($gallerys as $gallery_img)
-							<div style="width:250px; float:left;display:block;">
-								<div style="display:inline-table; float:left;@if($g == 1 || $g == 3) padding-right:16px; @endif @if($g == 2 || $g == 4) padding-left:16px; @endif">
-									<img style="width:250px;height:200px;" src="<?php echo asset('/public/upload/media/'.$gallery_img->path); ?>" alt="Media Image" />
+					@if(!$gallerys->isEmpty())
+						<?php $g = 1; ?> 
+						@foreach($gallerys as $gallery_img)
+							<div style="width:250px; float:left;">
+								<div style="display:inline-block; @if($g == 1 || $g == 3) padding-right:16px; @endif @if($g == 2 || $g == 4) padding-left:16px; @endif">
+									<img style="width:250px;height:200px;" src="{{ public_path('upload/media/'.$gallery_img->path) }}" alt="Media Image" />
 								</div>
 							</div>
-							<?php if($g % 2 == 0){ echo '</div><div class="w_100"></div><div class="w_100" style="padding-top:16px;">';} ?>
+							@if($g % 2 == 0)
+								</div><div class="w_100"></div><div class="w_100" style="padding-top:16px;">
+							@endif
 							<?php $g++; ?>
-							
-                        @endforeach
-                     @else
+						@endforeach
+					@endif
+
 						<!--<div style="width:100%;">
 							<img style="width:100%;" src="{{ URL::asset('public/upload/gallery/default_property.gif') }}" />
 						</div>-->
