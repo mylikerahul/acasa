@@ -27,7 +27,13 @@ use App\Models\Menus;
 use App\Models\MenuItems;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
- 
+
+if (!function_exists('str_slug')) {
+    function str_slug($string, $separator = '-')
+    {
+        return Str::slug($string, $separator);
+    }
+}
 if (!function_exists('str_limit')) {
     function str_limit($string, $limit = 100, $end = '...') {
         return Str::limit($string, $limit, $end);
@@ -270,6 +276,7 @@ if (! function_exists('get_community_id')){
 		return Community::orWhere(['community_id'=>$id,'name'=>$id,'id'=>$id])->where('status', 1)->first();
 	}
 }
+
 if(! function_exists('get_community')){
 	function get_community($id=null){ 
 	    if(!empty($id)){
