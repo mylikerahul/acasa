@@ -71,7 +71,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
                 <h1 class="f-play" style="font-weight:600;font-family: 'Playfair Display', serif !important;font-size:48px;line-height: 60px;margin:0;color: #000000;">{{$pname}}</h1>
 				<span style="width:100%;font-size:14px;color:#545454;font-family:'Inter';padding-bottom:8px;">{{ (!empty($data->city_id))? get_community_data($data->city_id)->name.',' : ''}} {{ (!empty($data->state_id))? get_city_data($data->state_id)->name : ''}}</span>
             </div>
-			<div style="width:100%; float:left; padding-top:8px;padding-bottom:16px;">
+			<div style="width:100%; float:left; padding-top:8px;">
                 <?php $pmg = \App\Models\Media::where('module_id',$data->id)->where('featured', 1)->first(); ?>
                 @if(!empty($pmg->path))
 					<img style="width:100%; float:left; min-height: 294px;" src="{{ url('/')}}/public/upload/media/{{ $pmg->path}}" />
@@ -80,19 +80,19 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
                 @endif
             </div>
 			<div class="w_100"><p>&nbsp;</p></div>
-		<div class="w_100" style="content: ;float:left; display: table; clear: both; padding-top:16px;padding-bottom:8px;">
-			<div style="width:30%; float:left;display:block;padding-top:16px;">
-				<p class="label w_100">UNIT</p>
-				<p class="ament w_100">From <?php if(!empty($data->bedroom)){ echo bedroom($data->bedroom); } ?></p>
+		<div class="w_100" style="float:left;padding-top:8px;padding-bottom:8px;">
+			<div style="width:25%; float:left;">
+				<p class="label">UNIT</p>
+				<p class="ament">From <?php if(!empty($data->bedroom)){ echo bedroom($data->bedroom); } ?></p>
 			</div>
-			<div style="width:35%; float:left;display:block;padding-top:16px;">
-				<p class="label w_100">Price Starts</p>
-				<p class="ament w_100">
+			<div style="width:35%; float:left;">
+				<p class="label">Price Starts</p>
+				<p class="ament">
 					<?php $curr_id = (!empty($data->currency_id))? get_currency_id($data->currency_id) : ''; ?>
 					{{(!empty($curr_id->code))? $curr_id->code : ''}} {{ (!empty($data->price))? number_format($data->price) : ''}}
 				</p>
-				<p class="label w_100" style="padding-top:16px;">Sizes Starts</p>
-				<p class="ament w_100">
+				<p class="label" style="padding-top:16px;">Sizes Starts</p>
+				<p class="ament">
 					<?php 
 						if(!empty($data->area_size)){ 
 							$data->area_size = $data->area_size; 
@@ -104,11 +104,11 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 					{{$data->area}} {{(!empty($asize_id->name))? $asize_id->name : '' }}
 				</p>
 			</div>
-			<div style="width:35%; float:left;display:block;padding-top:16px;">
-				<p class="label w_100">Developer</p>
-				<p class="ament w_100" style="padding-bottom:8px;">{{$developer->name}}</p>
-				<p class="label w_100" style="padding-top:8px;">Type</p>
-				<p class="ament w_100">
+			<div style="width:35%; float:left;">
+				<p class="label">Developer</p>
+				<p class="ament" style="padding-bottom:8px;">{{$developer->name}}</p>
+				<p class="label" style="padding-top:8px;">Type</p>
+				<p class="ament">
 					<?php 
 						$unit = array();
 						if(!empty($location->apartment)){ $unit[] = str_replace(',', ', ', $location->apartment); }
