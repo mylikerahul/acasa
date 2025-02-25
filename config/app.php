@@ -242,6 +242,7 @@ return [
         //'Excel' => Maatwebsite\Excel\Facades\Excel::class,   
         'Socialite' => Laravel\Socialite\Facades\Socialite::class,
 		'PDF' => Barryvdh\DomPDF\Facade::class,
+        'Input' => App\Support\Input::class, // ✅ Add this line
     ],
 
 ];
