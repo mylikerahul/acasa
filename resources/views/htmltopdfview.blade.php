@@ -81,11 +81,11 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
             </div>
 			<div class="w_100"><p>&nbsp;</p></div>
 		<div class="w_100" style="content: ;float:left; display: table; clear: both; padding-top:16px;padding-bottom:8px;">
-			<div style="width:32%; float:left;padding-top:16px;">
+			<div style="width:30%; float:left;display:block;padding-top:16px;">
 				<p class="label w_100">UNIT</p>
 				<p class="ament w_100">From <?php if(!empty($data->bedroom)){ echo bedroom($data->bedroom); } ?></p>
 			</div>
-			<div style="width:30%; float:left;padding-top:16px;">
+			<div style="width:35%; float:left;display:block;padding-top:16px;">
 				<p class="label w_100">Price Starts</p>
 				<p class="ament w_100">
 					<?php $curr_id = (!empty($data->currency_id))? get_currency_id($data->currency_id) : ''; ?>
@@ -104,7 +104,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 					{{$data->area}} {{(!empty($asize_id->name))? $asize_id->name : '' }}
 				</p>
 			</div>
-			<div style="width:30%; float:left;padding-top:16px;">
+			<div style="width:35%; float:left;display:block;padding-top:16px;">
 				<p class="label w_100">Developer</p>
 				<p class="ament w_100" style="padding-bottom:8px;">{{$developer->name}}</p>
 				<p class="label w_100" style="padding-top:8px;">Type</p>
@@ -443,7 +443,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 									if($pp == 10){ $item_payment = '10th';}
 									?>
 										<td align="center">
-											<div class="w_100 box1" style="border-radius:2px;">
+											<div class="w_100 box1" style="border-radius:3px;">
 												<p style="font-style: normal;font-weight: 600;font-size: 12px;line-height: 12px;text-align:center;font-family: 'Inter', sans-serif !important;color: #545454;">{{ $item_payment}} Installment </p>
 												<h2 style="font-style: normal;font-weight: 600;font-size: 36px;line-height: 43px;text-align:center;font-family: 'Inter', sans-serif !important; color: #000000;">{{ str_replace('%', '', $plan->percentage)}} %</h2>
 												<p style="font-style: normal;font-weight: 600;font-size: 12px;line-height: 12px;text-align:center;font-family: 'Inter', sans-serif !important;color: #545454;">{{ $plan->name}} </p>
@@ -463,7 +463,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 			<div class="w_100"><p>&nbsp;</p></div>
 			<img style="width:100%; float:left; min-height: 294px;" src="{{ URL::asset('public/upload/pdf-about.png') }}" />
     		<div class="w_100" style="padding-top:16px;">
-			<div style="width:30%; float:left;background: #F7F7F7;border-radius:2px;padding:8px;">
+			<div style="width:30%; float:left;background: #F7F7F7;border-radius:3px;padding:8px;">
 			    <!--<h2>About Us</h2>-->
 			    <p class="small"><a style="font-family: SF Pro Display;font-style: normal;font-weight: normal;font-size: 12px;line-height: 15px;letter-spacing: 0.04em;color: #000000;" href="tel:{{getcong('contact_us_phone')}}">{{getcong('contact_us_phone')}}</a></p>
 			    <p class="small"><a style="font-family: SF Pro Display;font-style: normal;font-weight: normal;font-size: 12px;line-height: 15px;letter-spacing: 0.04em;color:#000; text-decoration:underline;" href="{{url('/')}}"><?php echo str_replace('/', '', str_replace('https://','', url('/'))); ?></a></p>
