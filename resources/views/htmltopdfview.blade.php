@@ -60,7 +60,15 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
         </header>
         <main>
             <div style="padding-top:238px;">
-                <h1 class="f-play" style="font-weight:600;font-family: 'Playfair Display', serif !important;font-size:48px;line-height: 60px;margin:0;color: #000000;">{{ (!empty($data->property_name))? $data->property_name : '' }}{{(!empty($data->ProjectName))? $data->ProjectName : ''}}</h1>
+			<?php 
+			$pname = '';
+			if(!empty($data->property_name)){ $pname = strtolower($data->property_name); }
+			if(!empty($data->ProjectName)){ $pname = strtolower($data->ProjectName);}
+			if(!empty($pname)){
+			$pname = ucwords($pname);
+			}
+			?>
+                <h1 class="f-play" style="font-weight:600;font-family: 'Playfair Display', serif !important;font-size:48px;line-height: 60px;margin:0;color: #000000;">{{$pname}}</h1>
 				<span style="width:100%;font-size:14px;color:#545454;font-family:'Inter';padding-bottom:8px;">{{ (!empty($data->city_id))? get_community_data($data->city_id)->name.',' : ''}} {{ (!empty($data->state_id))? get_city_data($data->state_id)->name : ''}}</span>
             </div>
 			<div style="width:100%; float:left; padding-top:8px;padding-bottom:16px;">
@@ -71,12 +79,12 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 					<img style="width:100%; float:left; min-height: 294px;" src="{{ URL::asset('public/upload/gallery/default_property.gif') }}" />
                 @endif
             </div>
-		<div style="content: ; display: table; clear: both; padding-top:16px;padding-bottom:8px;">
-			<div style="width:33.33%; float:left;padding-top:16px;">
+		<div class="w_100" style="content: ;float:left; display: table; clear: both; padding-top:16px;padding-bottom:8px;">
+			<div style="width:30%; float:left;padding-top:16px;">
 				<p class="label">UNIT</p>
 				<p class="ament">From <?php if(!empty($data->bedroom)){ echo bedroom($data->bedroom); } ?></p>
 			</div>
-			<div style="width:33.33%; float:left;padding-top:16px;">
+			<div style="width:30%; float:left;padding-top:16px;">
 				<p class="label">Price Starts</p>
 				<p class="ament">
 					<?php $curr_id = (!empty($data->currency_id))? get_currency_id($data->currency_id) : ''; ?>
@@ -95,7 +103,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 					{{$data->area}} {{(!empty($asize_id->name))? $asize_id->name : '' }}
 				</p>
 			</div>
-			<div style="width:33.33%; float:left;padding-top:16px;">
+			<div style="width:30%; float:left;padding-top:16px;">
 				<p class="label">Developer</p>
 				<p class="ament" style="padding-bottom:8px;">{{$developer->name}}</p>
 				<p class="label" style="padding-top:8px;">Type</p>
@@ -123,7 +131,6 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 		</div>
         <div class="page-break"></div>
             <div class="w_100">
-			<div class="w_100"><p>&nbsp;</p></div>
                 <div class="w_100">
                     <?php
                         $g_ids = (!empty($data->gallery_media_ids))? $data->gallery_media_ids : '';
@@ -138,7 +145,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
                     ?>
                      @if(!$gallerys->isEmpty())
                         @foreach($gallerys as $gallery_img)
-						<div style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box;">
+						<div style="width:48%; display: inline-block; vertical-align: top; box-sizing: border-box;">
 							<div style="width: 100%; padding: 8px; box-sizing: border-box;">
 								<div style="display: inline-block; width: 100%;
 									@if($g == 1 || $g == 3) padding-right:16px; @endif 
@@ -148,14 +155,10 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 							</div>
 						</div>
 
-							<?php if($g % 2 == 0){ echo '</div><div class="w_100"></div><div class="w_100" style="padding-top:16px;">';} ?>
+							<?php if($g % 2 == 0){ echo '</div><div class="w_100" style="padding-top:16px;">';} ?>
 							<?php $g++; ?>
 							
                         @endforeach
-                     @else
-						<!--<div style="width:100%;">
-							<img style="width:100%;" src="{{ URL::asset('public/upload/gallery/default_property.gif') }}" />
-						</div>-->
                      @endif
                 </div>
 				<div class="w_100"><p>&nbsp;</p></div>
@@ -346,8 +349,8 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 									echo "<p style='font-size: 12px;line-height: 17px;'>".substr(strip_tags($agent->about),0,150).'..'."</p>"; 
 								} 
 							?>
-    						<a style="font-weight: 600;font-size: 12px;text-decoration-line: underline;color: #333333;font-family: 'Inter', sans-serif !important;width:50%; float:left;" href="mailto:{{$agent->email}}"><span style="padding-top:0px;padding-right:12px;display:block;"><img width="12px" height="13px" style="width:12px; height:13px;" src="{{ URL::asset('public/upload/pdf-icon-email.png') }}" /></span><span style="padding-left:20px;">{{$agent->email}}</span></a>
-    						<a style="font-weight: 600;font-size: 12px;text-decoration-line: underline;color: #333333;font-family: 'Inter', sans-serif !important;width:50%; float:right; " href="tel:{{$agent->phone}}"><span style="padding-top:0px;padding-right:12px;display:block;"><img width="13px" height="13px" style="width:13px; height:13px;" src="{{ URL::asset('public/upload/pdf-icon-phone.png') }}" /></span><span style="padding-left:20px;">{{$agent->mobile_phone}}</span></a>
+    						<a style="font-weight: 600;font-size: 12px;text-decoration-line: underline;color: #333333;font-family: 'Inter', sans-serif !important;width:49%; float:left;" href="mailto:{{$agent->email}}"><span style="padding-top:0px;padding-right:12px;display:block;"><img width="12px" height="13px" style="width:12px; height:13px;" src="{{ URL::asset('public/upload/pdf-icon-email.png') }}" /></span><span style="padding-left:18px;">{{$agent->email}}</span></a>
+    						<a style="font-weight: 600;font-size: 12px;text-decoration-line: underline;color: #333333;font-family: 'Inter', sans-serif !important;width:49%; float:right; " href="tel:{{$agent->phone}}"><span style="padding-top:0px;padding-right:12px;display:block;"><img width="13px" height="13px" style="width:13px; height:13px;" src="{{ URL::asset('public/upload/pdf-icon-phone.png') }}" /></span><span style="padding-left:18px;">{{$agent->mobile_phone}}</span></a>
     					</div>
         			@endif
         		@endif
@@ -389,9 +392,6 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
                             	$loca_name = (!empty($comm->name))? url('/').'/communities/'.str_replace(' ', '-', strtolower($comm->name)) : '#';
                             	?>
                             	</p>
-                            <!--<div class="w_100" style="padding-bottom:5px;">
-                			    <a href="{{$loca_name}}"><div class="button">Other Project In this Location</div></a>
-                            </div>-->
 				        </div>
 				    </div>
 			    @endif
@@ -399,8 +399,6 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 			@if($data->listing_type =='Off plan')
 				@if(!empty($prices->payment_plan_ids))
 					<div class="page-break"></div>
-						<div class="w_100"><p>&nbsp;</p></div>
-						<div class="w_100"><p>&nbsp;</p></div>
 						<div class="w_100">
 							<?php
 								$pids = $prices->payment_plan_ids;
@@ -414,7 +412,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 							?>
 							<div class="w_100" style="margin-top:20px">
 								<h2 class="label" style="padding-bottom:16px; font-family: 'Inter', sans-serif !important;">Payment Plan</h3>
-								<table style="width:100%;" cellspacing="16">
+								<table style="width:100%;" cellpadding="16" cellspacing="16">
 								@if(!$property_plans->isEmpty())
 								 <tr>
 									 <?php $pp= 1; ?>
@@ -433,7 +431,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 									if($pp == 10){ $item_payment = '10th';}
 									?>
 										<td align="center">
-											<div class="w_100 box1" style="border-radius:50%;">
+											<div class="w_100 box1" style="border-radius:1px;">
 												<p style="font-style: normal;font-weight: 600;font-size: 12px;line-height: 12px;text-align:center;font-family: 'Inter', sans-serif !important;color: #545454;">{{ $item_payment}} Installment </p>
 												<h2 style="font-style: normal;font-weight: 600;font-size: 36px;line-height: 43px;text-align:center;font-family: 'Inter', sans-serif !important; color: #000000;">{{ str_replace('%', '', $plan->percentage)}} %</h2>
 												<p style="font-style: normal;font-weight: 600;font-size: 12px;line-height: 12px;text-align:center;font-family: 'Inter', sans-serif !important;color: #545454;">{{ $plan->name}} </p>
@@ -453,7 +451,7 @@ $sub_props = \App\Models\Units::where('module_id', $data->id)->where('module_typ
 			<div class="w_100"><p>&nbsp;</p></div>
 			<img style="width:100%; float:left; min-height: 294px;" src="{{ URL::asset('public/upload/pdf-about.png') }}" />
     		<div class="w_100" style="padding-top:16px;">
-			<div style="width:30%; float:left;background: #F7F7F7;border-radius:100%;padding:8px;">
+			<div style="width:30%; float:left;background: #F7F7F7;border-radius:1px;padding:8px;">
 			    <!--<h2>About Us</h2>-->
 			    <p class="small"><a style="font-family: SF Pro Display;font-style: normal;font-weight: normal;font-size: 12px;line-height: 15px;letter-spacing: 0.04em;color: #000000;" href="tel:{{getcong('contact_us_phone')}}">{{getcong('contact_us_phone')}}</a></p>
 			    <p class="small"><a style="font-family: SF Pro Display;font-style: normal;font-weight: normal;font-size: 12px;line-height: 15px;letter-spacing: 0.04em;color:#000; text-decoration:underline;" href="{{url('/')}}"><?php echo str_replace('/', '', str_replace('https://','', url('/'))); ?></a></p>
