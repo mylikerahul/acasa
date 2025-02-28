@@ -9,7 +9,7 @@ use App\Models\City;
 use App\Models\City_data;
 use App\Models\Community;
 use App\Models\SubCommunity;
-use App\Page_blocks as Blocks;
+use App\Models\Page_blocks as Blocks;
 use App\Models\Properties;
 use App\Models\Projects;
 use Intervention\Image\Facades\Image;
