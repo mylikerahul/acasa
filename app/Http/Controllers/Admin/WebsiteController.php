@@ -4,7 +4,7 @@ use Auth;
 use App\Models\User;
 use App\Models\Properties;
 use App\Models\PropertyGallery;
-use App\Page_blocks as Blocks;
+use App\Models\Page_blocks as Blocks;
 use App\Models\Enquire;
 use App\Models\Types;
 use App\Models\Category;
