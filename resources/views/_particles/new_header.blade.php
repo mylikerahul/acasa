@@ -1,4 +1,4 @@
-<div class="topbar">
+<div class="topbar container-fluid">
     <div class="container p-0">
 	<div class="row">
 		<div class="col" style="text-align: right;padding-top: 7px;padding-bottom: 7px;padding-right: 0;">
@@ -6,7 +6,7 @@
 			<svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.6473 12.22C14.6473 12.46 14.594 12.7067 14.4806 12.9467C14.3673 13.1867 14.2207 13.4133 14.0273 13.6267C13.7007 13.9867 13.3407 14.2467 12.934 14.4133C12.534 14.58 12.1007 14.6667 11.634 14.6667C10.954 14.6667 10.2273 14.5067 9.46065 14.18C8.69398 13.8533 7.92732 13.4133 7.16732 12.86C6.40065 12.3 5.67398 11.68 4.98065 10.9933C4.29398 10.3 3.67398 9.57333 3.12065 8.81333C2.57398 8.05333 2.13398 7.29333 1.81398 6.53999C1.49398 5.77999 1.33398 5.05333 1.33398 4.35999C1.33398 3.90666 1.41398 3.47333 1.57398 3.07333C1.73398 2.66666 1.98732 2.29333 2.34065 1.95999C2.76732 1.53999 3.23398 1.33333 3.72732 1.33333C3.91398 1.33333 4.10065 1.37333 4.26732 1.45333C4.44065 1.53333 4.59398 1.65333 4.71398 1.82666L6.26065 4.00666C6.38065 4.17333 6.46732 4.32666 6.52732 4.47333C6.58732 4.61333 6.62065 4.75333 6.62065 4.87999C6.62065 5.03999 6.57398 5.19999 6.48065 5.35333C6.39398 5.50666 6.26732 5.66666 6.10732 5.82666L5.60065 6.35333C5.52732 6.42666 5.49398 6.51333 5.49398 6.61999C5.49398 6.67333 5.50065 6.71999 5.51398 6.77333C5.53398 6.82666 5.55398 6.86666 5.56732 6.90666C5.68732 7.12666 5.89398 7.41333 6.18732 7.75999C6.48732 8.10666 6.80732 8.45999 7.15398 8.81333C7.51398 9.16666 7.86065 9.49333 8.21398 9.79333C8.56065 10.0867 8.84732 10.2867 9.07398 10.4067C9.10732 10.42 9.14732 10.44 9.19398 10.46C9.24732 10.48 9.30065 10.4867 9.36065 10.4867C9.47398 10.4867 9.56065 10.4467 9.63398 10.3733L10.1407 9.87333C10.3073 9.70666 10.4673 9.57999 10.6207 9.49999C10.774 9.40666 10.9273 9.35999 11.094 9.35999C11.2207 9.35999 11.354 9.38666 11.5007 9.44666C11.6473 9.50666 11.8007 9.59333 11.9673 9.70666L14.174 11.2733C14.3473 11.3933 14.4673 11.5333 14.5406 11.7C14.6073 11.8667 14.6473 12.0333 14.6473 12.22Z" stroke="#97AAA7" stroke-width="1.2" stroke-miterlimit="10"/></svg>
 				Call</a>
 			<span class="lh-12">|</span> 
-			<a class="link" target="_blank" href="https://shorturl.at/IoZ9p"><img src="{{url('/public/assets/svg/whatsapp.svg')}}" /></a> 
+			<a class="link" target="_blank" href="https://shorturl.at/Kjkn9"><img src="{{url('/public/assets/svg/whatsapp.svg')}}" /></a> 
 			<span class="lh-12">|</span> 
 			@if(!empty(Auth::user()->id))
 				<a class="sign-up-btn pull-right" href="{{url('/admin')}}"> Dashboard </a>
@@ -23,7 +23,7 @@
 	</div>
 	</div>
 </div>
-<nav class="yamm navbar navbar-expand-lg navbar-light bg-light fixed-top mmt-0">
+<nav class="yamm navbar navbar-expand-lg navbar-light bg-light fixed-top mmt-0 container-fluid">
     <div class="clearfix"></div>
     <div class="container p-0">
         <a class="navbar-brand mob_logo pt-0 pb-8 mp-0 mm-0" style="min-height:30px;" href="{{ config('app.url') }}"><img style="height: 26px;" class="lazyload mob_logo_img" src="{{ URL::asset('public/assets/logo.svg') }}"></a>
@@ -345,5 +345,5 @@
         </div>
     </div>
 </nav>
-	<div class="w-100 pt-87"></div>
+	<div class="w-100 pt-87 mpt-40"></div>
 @include("_particles.search-global")

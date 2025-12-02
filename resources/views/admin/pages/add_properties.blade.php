@@ -4,6 +4,9 @@
 <link rel="stylesheet" href="{{ URL::asset('public/admin_assets/css/new-scope.css') }}">
 <style>
 .mt-20{margin-top: 20px !important;}
+.cke_notification, .cke_notification_warning {
+    display: none !important;
+  }
 </style>
 <div id="main">
     <h5>Add Property</h5>
@@ -496,7 +499,20 @@
     </div>
   </div>
 </div>
-<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+<script>
+  // Wait until CKEditor is loaded
+  window.addEventListener('load', function () {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .cke_notification, .cke_notification_warning {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+</script>
+<!-- Load CKEditor (must be immediately after the suppression) -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
 <script type="text/javascript">
      CKEDITOR.replace( 'editor1', {
 filebrowserUploadUrl: "{{route('ckeditor.upload', ['_token' => csrf_token() ])}}",

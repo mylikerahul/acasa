@@ -10,6 +10,9 @@
 .save_all{position: absolute;bottom: 33px;right: 10px;padding: 8px 55px;font-size: 15px;border-radius: 24px;background: #03034c !important;}
 .p-5{padding: 2px !important;}
 .u_media_img{margin:0px;}
+.cke_notification, .cke_notification_warning {
+    display: none !important;
+  }
 </style>
 <div id="main" class="relative">
     <?php 
@@ -2334,7 +2337,20 @@
 @endsection
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+<script>
+  // Wait until CKEditor is loaded
+  window.addEventListener('load', function () {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .cke_notification, .cke_notification_warning {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+</script>
+<!-- Load CKEditor (must be immediately after the suppression) -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?sensor=false&libraries=places&key=<?php echo getcong('google_map_key'); ?>"></script>
 <script type="text/javascript">
      CKEDITOR.replace( 'content_description', {

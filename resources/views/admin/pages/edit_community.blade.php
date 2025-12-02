@@ -7,6 +7,9 @@
 .bootstrap-select .btn-default, .dropdown-menu > li > a{color: black;}
 .add_community_frm .form-control{width: 100% !important; float: none !important;}
 .rank-math-editor .field-group{background: transparent;    margin-top: 0;}
+.cke_notification, .cke_notification_warning {
+    display: none !important;
+  }
 </style>
 <div id="main">
 	<div class="container-fluid">
@@ -677,7 +680,21 @@
 </div>
 @endsection
 @push('scripts')
-<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+  // Wait until CKEditor is loaded
+  window.addEventListener('load', function () {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .cke_notification, .cke_notification_warning {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+</script>
+<!-- Load CKEditor (must be immediately after the suppression) -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?sensor=false&libraries=places&key=<?php echo getcong('google_map_key'); ?>"></script>
 <script type="text/javascript">
      CKEDITOR.replace('editor1');

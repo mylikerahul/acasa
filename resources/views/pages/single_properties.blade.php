@@ -53,6 +53,12 @@ $faci = \App\Models\Facilities::where(['property_id'=> $projects->id, 'type'=>'p
 $units = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'property')->whereNull('listing_ids')->get();
 $sub_props = \App\Models\Units::where('module_id', $projects->id)->where('module_type', 'property')->whereNotNull('listing_ids')->first();
 $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, 'type'=>'property'])->first();
+function formatDescription($desc) {
+    if (preg_match('/^[A-Z].*\.$/', $desc)) {
+        return "<p>$desc</p>";
+    }
+    return $desc;
+}
 ?>
 <style>
     /* Optional: Makes the sample page fill the window. */
@@ -162,9 +168,11 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 	.pt-22{padding-top:22px;}
 	.mr-0{margin-right:0px;}
 	.pt-3{padding-top:3px !important;} 
+	.t-heading{font-size: 35px !important; line-height: 48px;}
 	.pb-3{padding-bottom:3px !important;}
 	.lh-44{line-height:44px;}
-	.dev_desc{text-align: left;display: grid;font-style: normal;font-weight: 600 !important;font-size: 36px;line-height: 44px;letter-spacing: -0.02em;color: #141414;padding-top:11px;padding-bottom: 0;}
+	.fs-36{font-size: 32px !important;}
+	.dev_desc{text-align: left;display: grid;font-style: normal;font-weight: 600 !important;font-size: 32px;line-height: 44px;letter-spacing: -0.02em;color: #141414;padding-top:11px;padding-bottom: 0;}
 	button.mfp-arrow{height: 44px !important;}
 	.mfp-arrow-left {background: url({{url('/public/assets/g-arrow-left.png')}}) no-Repeat top left !important;width: 50px;transform: rotate(180deg);height: 25px;}
 	.mfp-arrow-right {background: url({{url('/public/assets/g-arrow-left.png')}}) no-Repeat top right !important;width: 50px;height: 25px;}
@@ -215,6 +223,7 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 	body.noscroll{overflow-y:hidden !important;}
 	.mfp-bg{opacity:1 !important;overflow-y: hidden !important;}
 	.feature_property{min-height: 566px;}
+	#schedule_tour label{font-size: 12px;}
 	}
 	.t-heading{
 		padding-top: 0px !important;
@@ -240,6 +249,7 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 .card-header .btn-group a.clicked .clicked_off{display:none;}
 #valid-msg,#valid-msg1,#valid-msg2,#valid-msg3,#valid-msg4 {color: #00c900;font-size: 12px;}
 #error-msg,#error-msg1,#error-msg2,#error-msg3,#error-msg4 {font-size: 12px;color: #950505;}
+#PropertyDescription table td{text-align: center !important;vertical-align: middle !important;}
 </style>
 <div class="body-wrapper bg-white" style="">
 <div class="container pl-0 pr-0 property_detail_page">
@@ -248,7 +258,16 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
     	    <div class="col-12 col-sm-12 col-md-12 col-lg-8 pr-64 m-pr-0 pl-0">
 				<div class="row m-flex">
 					<div class="col-10 p-0">
-						<p class="address m-0 mpt-48">{{ (!empty($projects->community_id))? get_sub_community_data($projects->community_id)->name.',' : ''}} 
+						<p class="address m-0 mpt-48">
+							<?php 
+							$gscd_name = '';
+							if(!empty($projects->community_id)){ 
+								$gscd = get_sub_community_data($projects->community_id);
+								if(!empty($gscd->name)){
+									echo $gscd_name = $gscd->name.',';
+								}
+							}
+							?>
 						{{ (!empty($projects->city_id))? get_community_data($projects->city_id)->name.',' : ''}} 
 						{{ (!empty($projects->state_id))? get_city_data($projects->state_id)->name : ''}}</p>
 						<h1 class="t-heading text-left pb-8 m-0" style="padding-top: 0px !important;">{{(!empty($projects->property_name))? $projects->property_name : ''}}</h1>
@@ -308,7 +327,8 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 				<div class="w-100" id="PropertyDescription">
                     <div class="text-left">
                     <?php 
-                    $desc = strip_tags($projects->description, '<p><a><em><b><strong>');
+                    //$desc = strip_tags($projects->description, '<p><a><em><b><strong>');
+                    $desc = $projects->description;
                     //$desc =  str_replace('. ', '.</p><p>', $desc); 
                     $desc_len = strlen($desc);
                     $active_read_more = 0;
@@ -329,23 +349,30 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 							<span class="m-hide">
 								<?php 
 								if(!empty($desc)){ 
-									echo substr(strip_tags($desc), 0, 500); 
+									//echo substr(strip_tags($desc), 0, 500); 
 									if($desc_len > 500){ 
-										echo '..';
+										//echo '..';
 										$active_read_more = 1;
 									} 
 								}
 								?>
 							</span>
+							<!--
 							@if($active_read_more == 1)
 							<a href="#PropertyDescription" id="read_more" class="mt-20  mw-full" style="color: black;"><strong>Read More</strong></a>
 							@endif
+							-->
 						</p>
 					</div>
-                    <div id="hide_info" style="display:none;text-align: justify;">
+                    <div id="hide_info" style="text-align: justify;">
 						<p class="pb-16 m-0" style="text-align: justify;">
-							<?php echo $desc; ?>
-							<a href="#PropertyDescription" class=" mt-20" style="display:none; color: black;" id="read_less"><strong>Read Less</strong></a>
+							<?php 
+							if(preg_match('/^[A-Z].*\.\s$/', $desc)){
+								$desc = "<p>" . trim($desc) . "</p>";
+							}
+							echo $desc; ?>
+							<!--<a href="#PropertyDescription" class=" mt-20" style="display:none; color: black;" id="read_less"><strong>Read Less</strong></a>
+						-->
 						</p>
 					</div>
 					</div>
@@ -551,7 +578,7 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 								$whatsapp_text = 'Welcome to ACASA Real Estate! Explore our curated listings and discover your dream home today. Our team is here to guide you through every step of the way.'; 
 							} 
 							?>
-							<a target="_blank" href="https://shorturl.at/IoZ9p" class="link whatsapp_link">
+							<a target="_blank" href="https://shorturl.at/Kjkn9" class="link whatsapp_link">
 								<svg width="37" height="37" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_d_2269_25397)"><rect x="3" y="2" width="34" height="34" rx="17" fill="white" shape-rendering="crispEdges"/><g clip-path="url(#clip0_2269_25397)"><path d="M10.4242 18.8804C10.4237 20.5608 10.8663 22.2016 11.7077 23.6478L10.3438 28.589L15.44 27.2631C16.8496 28.0245 18.4289 28.4235 20.0338 28.4236H20.038C25.336 28.4236 29.6488 24.1458 29.651 18.8879C29.652 16.3401 28.653 13.9443 26.8378 12.1418C25.023 10.3395 22.6093 9.34638 20.0376 9.34521C14.7389 9.34521 10.4265 13.6227 10.4243 18.8804" fill="url(#paint0_linear_2269_25397)"/><path d="M10.0836 18.8772C10.083 20.6181 10.5414 22.3175 11.4128 23.8155L10 28.9339L15.279 27.5605C16.7335 28.3474 18.3712 28.7622 20.0376 28.7629H20.0419C25.53 28.7629 29.9977 24.3312 30 18.8851C30.0009 16.2457 28.9659 13.7638 27.0859 11.8967C25.2057 10.0299 22.7057 9.00109 20.0419 9C14.5528 9 10.0858 13.431 10.0836 18.8772ZM13.2273 23.5575L13.0302 23.2471C12.2016 21.9398 11.7643 20.4291 11.7649 18.8778C11.7667 14.3511 15.4795 10.6682 20.045 10.6682C22.2559 10.6691 24.3337 11.5243 25.8966 13.076C27.4593 14.6278 28.3192 16.6905 28.3187 18.8845C28.3166 23.4112 24.6037 27.0946 20.0419 27.0946H20.0386C18.5532 27.0938 17.0964 26.698 15.8259 25.95L15.5236 25.7721L12.3909 26.5871L13.2273 23.5574V23.5575Z" fill="url(#paint1_linear_2269_25397)"/><path d="M17.5555 14.7478C17.3691 14.3367 17.1729 14.3284 16.9956 14.3212C16.8505 14.315 16.6845 14.3154 16.5187 14.3154C16.3528 14.3154 16.0832 14.3774 15.8553 14.6243C15.6272 14.8714 14.9844 15.4686 14.9844 16.6833C14.9844 17.898 15.876 19.0719 16.0003 19.2368C16.1248 19.4013 17.7216 21.9737 20.2507 22.9633C22.3526 23.7857 22.7803 23.6222 23.2365 23.5809C23.6927 23.5399 24.7087 22.9839 24.9159 22.4074C25.1234 21.8309 25.1234 21.3368 25.0612 21.2336C24.999 21.1307 24.833 21.0689 24.5842 20.9455C24.3353 20.822 23.112 20.2247 22.884 20.1423C22.6559 20.06 22.49 20.0189 22.3241 20.2661C22.1581 20.513 21.6816 21.0689 21.5364 21.2336C21.3913 21.3986 21.2461 21.4192 20.9973 21.2957C20.7484 21.1718 19.947 20.9114 18.9963 20.0704C18.2566 19.416 17.7573 18.6078 17.6121 18.3606C17.467 18.1138 17.5966 17.98 17.7213 17.857C17.8331 17.7464 17.9702 17.5687 18.0948 17.4246C18.2188 17.2804 18.2602 17.1775 18.3432 17.0129C18.4263 16.8481 18.3847 16.7039 18.3226 16.5804C18.2602 16.4569 17.7767 15.2359 17.5555 14.7478Z" fill="white"/></g></g><defs><filter id="filter0_d_2269_25397" x="0" y="0" width="40" height="40" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="1"/><feGaussianBlur stdDeviation="1.5"/><feComposite in2="hardAlpha" operator="out"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2269_25397"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2269_25397" result="shape"/></filter><linearGradient id="paint0_linear_2269_25397" x1="975.707" y1="1933.72" x2="975.707" y2="9.34521" gradientUnits="userSpaceOnUse"><stop stop-color="#1FAF38"/><stop offset="1" stop-color="#60D669"/></linearGradient><linearGradient id="paint1_linear_2269_25397" x1="1010" y1="2002.39" x2="1010" y2="9" gradientUnits="userSpaceOnUse"><stop stop-color="#F9F9F9"/><stop offset="1" stop-color="white"/></linearGradient><clipPath id="clip0_2269_25397"><rect width="20" height="20" fill="white" transform="translate(10 9)"/></clipPath></defs></svg>
 							</a>
 						 <?php
@@ -644,7 +671,8 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 									<div class="col-12 col-lg-4 col-sm-12 col-md-12 p-0">
 									<div class="project_info">
 										<h3 class="t-heading text-start pb-20 lh-48">{{(!empty($projects->property_name))? $projects->property_name : ''}}</h3>
-										<p class="fs-14 lh-20 mb-2 font-captal">{{ (!empty($projects->community_id))? get_sub_community_data($projects->community_id)->name.',' : ''}} 
+										<p class="fs-14 lh-20 mb-2 font-captal">
+										{{$gscd_name}}
 										{{ (!empty($projects->city_id))? get_community_data($projects->city_id)->name.',' : ''}} 
 										{{ (!empty($projects->state_id))? get_city_data($projects->state_id)->name : ''}}</p>
 									</div>
@@ -772,15 +800,16 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 							if(@$faci->concierge_service == 'yes'){ $fac_arr[] = 'Concierge Service'; }
 							if(@$faci->valet_parking == 'yes'){ $fac_arr[] = 'Valet parking'; }
 							if((!empty($faci->swimming_pool)) || (!empty($faci->swimming_pool_private)) || (!empty($faci->swimming_pool_communal)) || (!empty($faci->swimming_pool_overflow)) || (!empty($faci->swimming_pool_heated)) || (!empty($faci->swimming_pool_infinity)) || (!empty($faci->swimming_pool_cooled)) || (!empty($faci->swimming_pool_standard)) || (!empty($faci->swimming_pool_both))){
-								$fac_arr[] = 'Swimming Pool '.
-								(!empty($faci->swimming_pool_private))? ' Private ' : ''.
-								(!empty($faci->swimming_pool_communal))? 'Communal ' : ''.
-								(!empty($faci->swimming_pool_overflow))? 'Overflow ' : ''.
-								(!empty($faci->swimming_pool_heated))? 'Temperature Control ' : ''.
-								(!empty($faci->swimming_pool_infinity))? 'Infinity ' : ''.
-								(!empty($faci->swimming_pool_cooled))? 'Cooled ' : ''.
-								(!empty($faci->swimming_pool_standard))? 'Standard ' : ''.
-								(!empty($faci->swimming_pool_both))? 'Both' : '';
+								$swpool = 'Swimming Pool ';
+								if(!empty($faci->swimming_pool_private)){ $swpool .= ' Private '; }
+								if(!empty($faci->swimming_pool_communal)){ $swpool .= 'Communal '; }
+								if(!empty($faci->swimming_pool_overflow)){ $swpool .='Overflow '; }
+								if(!empty($faci->swimming_pool_heated)){ $swpool .='Temperature Control '; }
+								if(!empty($faci->swimming_pool_infinity)){ $swpool .='Infinity '; }
+								if(!empty($faci->swimming_pool_cooled)){ $swpool .='Cooled '; }
+								if(!empty($faci->swimming_pool_standard)){ $swpool .='Standard '; }
+								if(!empty($faci->swimming_pool_both)){ $swpool .='Both'; }
+								$fac_arr[] = $swpool;
 							}
 							if(@$faci->Jacuzzi == 'yes'){ $fac_arr[] = 'Jacuzzi';}
 							if(@$faci->steam_room == 'yes'){ $fac_arr[] = 'Steam Room';}
@@ -812,7 +841,7 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 									$anyamenties[] = $any_amenties;
 								}
 								foreach($anyamenties as $aaf){
-									$fac_arr[] =$aaf; 
+									$fac_arr[] = $aaf; 
 								}
 							}
 						$i =1;
@@ -910,8 +939,8 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 						</div>
 					</div>
 					@endif
-					<div class="col-12 col-sm-12 col-lg-12 col-md-12 col-xl-12 col-xxl-12 pt-0 pb-20 mpt-8 mpl-0 mpr-0">
-						{!! Form::open(array('role'=>'form', 'id'=>'download_broucher_frm', 'enctype' => 'multipart/form-data')) !!}
+					<div id="downloadBro" class="col-12 col-sm-12 col-lg-12 col-md-12 col-xl-12 col-xxl-12 pt-20 pb-20 mpt-8 mpl-0 mpr-0 zcwf_lblLeft downloadBro">
+						{!! Form::open(array('role'=>'form', 'id'=>'download_broucher_frm', 'name'=>'brochureform_name', 'enctype' => 'multipart/form-data')) !!}
 							<input type="hidden" id="bro_agent_id" name="bro_agent_id" value="{{(!empty($projects->agent_id))? $projects->agent_id : ''}}">
 							<input type="hidden" id="bro_item_type" name="bro_item_type" value="property">
 							<input type="hidden" id="bro_property_id" name="bro_property_id" value="{{(!empty($projects->id))? $projects->id : ''}}">
@@ -1108,18 +1137,21 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 								<div id="show_info3" class="fw-400 lh-28 c-light">
 								<?php 
 								if(!empty($desc)){ 
-									echo substr(strip_tags($desc), 0, 250); 
+									echo $desc; 
+									//echo substr(strip_tags($desc), 0, 250); 
 									if($desc_len > 250){ 
-										echo '..'; 
+										//echo '..'; 
 										$active_read_more = 1; 
 									} 
 								} 
 								?></div>
+								<?php /*
 								<div id="hide_info3" class="fw-400 c-light fs-18 lh-28" style="display:none;"><?php echo $desc; ?></div>
 								@if($active_read_more == 1)
 								<a href="#DeveloperDescripton" class="fw-600 pt-10 c-black lh-28" id="read_more3">Read More</a>
 								@endif
 								<a href="#DeveloperDescripton" class="fw-600 pt-10 c-black lh-28" style="display:none;" id="read_less3">Read Less</a>
+							*/ ?>
 							</div>
 							<a href="{{url('/developers/'.$developer->seo_slug)}}" style="width: fit-content;" class="btn bg-black">View developer properties</a>
 						</div>
@@ -1129,8 +1161,9 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 				<div class="clearfix"></div>
 				<div class="col-12 col-sm-12 col-lg-12 col-md-12 col-xl-12 col-xxl-12 pr-0 pb-20 mpl-0 pt-20">
 					@if(!empty($projects->city_id))
-						@php
-							$projt_name = (!empty($projects->community_id))? get_sub_community_data($projects->community_id)->name.',' : '';
+						
+						@php	
+							$projt_name = $gscd_name;
 							$commu = (!empty($projects->city_id))? get_community_data($projects->city_id) : ''; 
 							$city_ids = (!empty($projects->state_id))? get_city_data($projects->state_id) : '';
 						
@@ -1172,16 +1205,18 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 									$desc_len = strlen($desc);
 									$active_read_more = 0;
 								}
-								?>
-									<div id="show_info2" class="fs-18 lh-28 c-light"><?php if(!empty($desc)){ echo substr(strip_tags($desc), 0, 250); if($desc_len > 250){echo '..'; $active_read_more = 1; } } ?></div>
-									<div id="hide_info2" class="fs-18 lh-28 c-light" style="display:none;"><?php echo $desc; ?></div>
+								/*
+									<div id="show_info2" class="fs-18 lh-28 c-light" style="display:none;"><?php if(!empty($desc)){ echo substr(strip_tags($desc), 0, 250); if($desc_len > 250){echo '..'; $active_read_more = 1; } } ?></div>
+									*/?>
+									<div id="hide_info2" class="fs-18 lh-28 c-light" ><?php echo $desc; ?></div>
+								<?php /*
 								<div class=" m-0 pb-18">    
 									@if($active_read_more == 1)
 									<a href="#location_description" class="pt-10 lh-28 c-black fw-600" id="read_more2">Read More</a>
 									@endif
 									<a href="#location_description" class="pt-10 lh-28 c-black fw-600" style="display:none;" id="read_less2">Read Less</a>
 								</div>
-								<?php 
+								*/
 								$loca_name = (!empty($comm->seo_slug))? url('/').'/dubai/'.$comm->seo_slug : '#';
 								$loca_url = (!empty($comm->seo_slug))? url('/').'/dubai/'.$comm->seo_slug : '#';
 								?>
@@ -1243,11 +1278,11 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 				  @if($g_ids !='')
 					<div class="accordion-item">
 						<p class="accordion-header" id="floor_plan">
-						  <button class="accordion-button collapsed pl-0 pr-0" type="button" data-bs-toggle="collapse" data-bs-target="#floor_accor" aria-expanded="false" aria-controls="floor_accor">
+						  <button class="accordion-button pl-0 pr-0" type="button" data-bs-toggle="collapse" data-bs-target="#floor_accor" aria-expanded="true" aria-controls="floor_accor">
 							Floor Plans
 						  </button>
 						 </p>
-						<div id="floor_accor" class="accordion-collapse collapse" aria-labelledby="floor_plan" data-bs-parent="#accordion_pro">
+						<div id="floor_accor" class="accordion-collapse collapse show" aria-labelledby="floor_plan" data-bs-parent="#accordion_pro">
 							<div class="accordion-body text-center">
 							  <?php
 									$gallery = array();
@@ -1326,24 +1361,30 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 						<input type="hidden" name="agent_id" value="{{(!empty($projects->agent_id))? $projects->agent_id : ''}}">
 						<input type="hidden" name="item_type" value="property">
 						<input type="hidden" name="type" value="request_info">
-						<div class="form-control border-0 pt-20 ml-n10">
-							<label class="label-1">Name <span style="color:#D09125;">*</span></label>
-							<input type="text" class="form-control" name="name" id="name_focus2" value="{{old('name')}}" style="border-radius: 4px !important;" required> 
+						<div class="row p-0 m-0">
+						<div class="col-12 col-md-6 form-control border-0 w-50 mw-100 pr-7 pt-20 ml-n10">
+							<!--<label class="label-1">First Name <span style="color:#D09125;">*</span></label>-->
+							<input type="text" class="form-control" name="name" placeholder="First Name *" id="name_focus2" value="{{old('name')}}" style="border-radius: 4px !important;" required> 
+						</div>
+						<div class="col-12 col-md-6 form-control border-0 w-50 mw-100 pl-7 pt-20 ml-n10">
+							<!--<label class="label-1">Last Name <span style="color:#D09125;">*</span></label>-->
+							<input type="text" class="form-control" name="name" placeholder="Last Name *" id="name_focus2" value="{{old('name')}}" style="border-radius: 4px !important;" required> 
+						</div>
 						</div>
 						<div class="form-control border-0 ml-n10">
-							<label class="label-1">Phone Number <span style="color:#D09125;">*</span></label>
+							<!--<label class="label-1">Phone Number <span style="color:#D09125;">*</span></label>-->
 							<input type="text" class="form-control" id="phone_2" name="phone" value="{{old('phone')}}" style="border-radius: 4px !important;">
 							<span id="valid-msg2" class="hide"></span>
 							<span id="error-msg2" class="hide"></span>
 						</div>
 						<div class="form-control border-0 ml-n10">
-							<label class="label-1">Email address<span style="color:#D09125;">*</span></label>
-							<input type="email" class="form-control" name="email" value="{{old('email')}}" style="border-radius: 4px !important;" required> 
+							<!--<label class="label-1">Email address<span style="color:#D09125;">*</span></label>-->
+							<input type="email" class="form-control" name="email" value="{{old('email')}}" placeholder="Enter your email address *" style="border-radius: 4px !important;" required> 
 						</div>
 						
 						<div class="form-control border-0 ml-n10">
-							<label class="label-1">Your Message <span style="color:#D09125;">*</span></label>
-							<textarea class="form-control" id="message" name="message" style="height: auto;padding: 8px 13px;margin-bottom: 0px;min-height:60px; border-radius: 4px !important;" required><?php echo old('message'); ?></textarea>
+							<!--<label class="label-1">Your Message <span style="color:#D09125;">*</span></label>-->
+							<textarea class="form-control" id="message" name="message" placeholder="Enter your message*" style="height: auto;padding: 8px 13px;margin-bottom: 0px;min-height:60px; border-radius: 4px !important;" required><?php echo old('message'); ?></textarea>
 						</div>
 						<div class="form-control border-0 p-0 ml-4">
 							<div class="form-check pb-20 mpr-16">
@@ -1365,14 +1406,18 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 					$desc =  str_replace('<p>&nbsp;</p>', '', $desc); 
 					$desc_len = strlen($desc);
 					$active_read_more = 0;
+					/*
+					<div id="show_info_9" style="display:none;"><?php if(!empty($desc)){ echo substr($desc, 0, 650); if($desc_len > 650){ echo '..'; $active_read_more = 1; } } ?></div>
+					*/
 					?>
-					<div id="show_info_9"><?php if(!empty($desc)){ echo substr($desc, 0, 650); if($desc_len > 650){ echo '..'; $active_read_more = 1; } } ?></div>
-					<div id="hide_info_9" style="display:none;"><?php echo $desc; ?></div>
+					<div id="hide_info_9"><?php echo $desc; ?></div>
 					</div>
+					<?php /*
 					@if($active_read_more == 1)
 					<a href="#PropertyDescription2" id="read_more_9" class="fw-600 pt-10 c-black mt-20  mw-full">Read More</a>
 					@endif
 					<a href="#PropertyDescription2" class="fw-600 pt-10 c-black mt-20" style="display:none;" id="read_less_9">Read Less</a>
+					*/ ?>
 				</div>
     	    </div>
     	</div>
@@ -1405,7 +1450,7 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header border-0">
-			<p class="modal-title" id="exampleModalLabel"><div class="step_1">Schedule a tour</div><div id="step_1_back" style="display:none"><i style="cursor:pointer;" class="fa fa-arrow-left" aria-hidden="true"></i></div></p>
+			<p class="modal-title" id="exampleModalLabel"><div id="step_1_back" style="display:none"><i style="cursor:pointer;" class="fa fa-arrow-left" aria-hidden="true"></i></div><div class="step_1 pl-20">Schedule a tour</div></p>
 			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 		  </div>
 		  {!! Form::open(array('url'=>'save_tour','method'=>'POST', 'id'=>'send_tour')) !!}
@@ -1428,12 +1473,12 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 			?>
 			<input type="hidden" name="project_name" value="{{$project_name}}" />
 			<input type="hidden" name="refrence" value="{{$project_type}}{{$projects->id}}" />
-			<input type="hidden" name="location" value="{{(!empty($projects->community_id))? get_sub_community_data($projects->community_id)->name.',' : ''}} 
+			<input type="hidden" name="location" value="{{$gscd_name}}
 			{{ (!empty($projects->city_id))? get_community_data($projects->city_id)->name.',' : ''}} 
 			{{ (!empty($projects->state_id))? get_city_data($projects->state_id)->name : ''}}" />
 			<input type="hidden" name="property_id" value="{{(!empty($projects->id))? $projects->id:''}}" />
 			<input type="hidden" name="agent_id" value="{{(!empty($projects->agent_id))? $projects->agent_id : ''}}" />
-			<div class="modal-body">
+			<div class="modal-body pb-0">
 				<div class="row" id="step_1">
 					<div class="col" style="border-right: 1px solid #999;">
 						<div class="mb-3 form-check">
@@ -1471,13 +1516,13 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 							</div>
 						</div>
 						<div class="row">
-							<div class="col pl-0">
+							<div class="col-6 pl-0">
 								<div class="search-fields">
 									<label>Email address *</label>
 									<input type="email" name="email" id="email" required />
 								</div>
 							</div>
-							<div class="col p-0">
+							<div class="col-6 p-0">
 								<div class="search-fields">
 									<label>Phone Number *</label>
 									<input type="text" name="phone" id="phone_4" required />
@@ -1487,14 +1532,14 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 							</div>
 						</div>
 						<div class="row">
-							<div class="col p-0">
+							<div class="col-6 p-0">
 								<div class="search-fields">
 									<label>What Time (GST) *</label>
 									<?php $date = new DateTime(); $dt= $date->format('Y-m-d\T').'08:00:00'; ?>
 									<input type="datetime-local" name="time" value="{{$dt}}" />
 								</div>
 							</div>
-							<div class="col pr-0" id="contact_mode">
+							<div class="col-6 pr-0" id="contact_mode">
 								<div class="search-fields">
 									<label>Mode of Contact *</label>
 									<select name="contact_type" class="form-select">
@@ -1509,7 +1554,7 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
 			</div>
 		  <div class="modal-footer border-0">
 			<button type="button" class="btn btn-primary w-100" id="step_tour" style="background:#000;">Continue</button>
-			<button type="submit" class="btn btn-primary w-100" id="save_ture_request" style="background:#000;display:none;">Send</button>
+			<button type="submit" class="btn btn-primary w-100" id="save_ture_request" style="background: rgb(0, 0, 0);cursor: pointer;z-index: 9999;display:none;">Send</button>
 		  </div>
 		  {!! Form::close() !!}
 		</div>
@@ -1528,7 +1573,7 @@ $pricing = \App\Models\Propertiesprices::where(['property_id'=> $projects->id, '
                 <ul class="list p-0 style-0">
                 <li><span>Project Name :</span> {{$project_name}}</li>
                 <li><span>refrence # :</span> {{$project_type}}{{$projects->id}}</li>
-                <li><span>Location :</span> {{ (!empty($projects->community_id))? get_sub_community_data($projects->community_id)->name.',' : ''}} 
+                <li><span>Location :</span> {{$gscd_name}} 
 				{{ (!empty($projects->city_id))? get_community_data($projects->city_id)->name.',' : ''}} 
 				{{ (!empty($projects->state_id))? get_city_data($projects->state_id)->name : ''}}</li>
                 <li><span>Price :</span> {{(!empty($price))? $price : ''}}</li>
@@ -1879,6 +1924,12 @@ $('#floor_accor').magnificPopup({
 		}
 	}
 });
+$(function(){
+	$(".accordion-button").accordion({
+		collapsible: true,
+		active: true
+	});
+});
 /*
 $('.open_media').magnificPopup({
      items: [<?php echo $items; ?>],
@@ -2147,6 +2198,5 @@ $(function() {
 		input.addEventListener('keyup', reset);
 		
 	});
-
 </script>
 @endpush

@@ -15,6 +15,9 @@
 	.b-1-d9{border: 1px solid #D92D20;}
 	.bb-1-fe{border-bottom:1px solid #FECDCA;}
 	#comments_content{height: 658px;overflow: auto;display: block;}
+  .cke_notification, .cke_notification_warning {
+    display: none !important;
+  }
 </style>
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <link rel="stylesheet" href="{{ URL::asset('public/admin_assets/css/new-scope.css') }}">
@@ -1337,7 +1340,20 @@ $periority ='';
 </div>
 @endsection
 @push('scripts')
-<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+<script>
+  // Wait until CKEditor is loaded
+  window.addEventListener('load', function () {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .cke_notification, .cke_notification_warning {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+</script>
+<!-- Load CKEditor (must be immediately after the suppression) -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 <script>

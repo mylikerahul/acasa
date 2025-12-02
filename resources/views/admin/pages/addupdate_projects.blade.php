@@ -24,6 +24,9 @@ a{text-decoration:none !important; }
 .p-0{padding: 0px;}
 .m-0{margin: 0px;}
 .fs-20{font-size: 20px;}
+.cke_notification, .cke_notification_warning {
+    display: none !important;
+  }
 </style>
 <div id="main" class="relative">
     <?php 
@@ -2649,67 +2652,31 @@ a{text-decoration:none !important; }
 				<div style="padding: 24px 8px 0px 8px;">
 					<table style="width: 100%;padding-left: 24px; padding-right: 24px;" class="fs-inter">
 						<tr>
+						
 							<td style="vertical-align: top; padding-right: 50px; width: 33.333333333%;">
 								<p style="color: #757575;line-height: 19.36px;font-size: 12px; font-weight: 400; margin-bottom: 0; margin-top: 0px;"><span style="color:#CBCBCB;font-size:15px; margin-right:12px;">|</span>Start Price</p>
 								<p style="font-size: 14px; font-weight: 500; padding-left: 17px;margin: 4px 0px 16px 0px;">
 									<?php
-									echo 'AED ';
-									if(!empty($property->price)){
-										$_price = (!empty($property->price))? $property->price : '';
-										if(strpos($_price, ',') !== false) {
-											echo $_price;
-										}else{
-											//echo number_format($_price);
-											echo $_price;
+										echo 'AED ';
+										
+										// Prefer $property->price, fallback to $property->askprice
+										$_price = !empty($property->price) ? $property->price : (!empty($property->askprice) ? $property->askprice : '');
+
+										if (!empty($_price)) {
+											// Remove commas if already present, to avoid double-formatting
+											$_price = str_replace(',', '', $_price);
+
+											// Ensure it's a number before formatting
+											if (is_numeric($_price)) {
+												echo number_format($_price);
+											} else {
+												echo $_price; // Fallback in case it's a non-numeric string
+											}
+										} else {
+											echo 'N/A';
 										}
-									}else{
-										echo (!empty($property->askprice))? $property->askprice : '' == 1;
-									}
 									?>
-								</p>
-							</td>
-							<!--
-							<td style="vertical-align: top; padding-right: 50px; width: 33.333333333%;">
-								<p style="color: #757575;line-height: 19.36px;font-size: 12px; font-weight: 400; margin-bottom: 0; margin-top: 0px;"><span style="color:#CBCBCB;font-size:15px; margin-right:12px;">|</span>Completion Date</p>
-								<p style="font-size: 14px; font-weight: 500; padding-left: 17px;margin: 4px 0px 16px 0px;">
-									<?php 
-										if(!empty($property->completion_date)){
-											$ltype ='';
-											if(!empty($property->listing_type)){
-												if($property->listing_type =='Rental'){
-													$ltype = 'For Rent';
-												}
-												if($property->listing_type =='Resale'){
-													$ltype = 'For Sale';
-												}
-												if($property->listing_type =='Off plan'){
-													$ltype = 'New Development';
-												}
-											} 
-											$c_date = (!empty($property->completion_date))? $property->completion_date : '';
-											$v_date = (!empty($property->vacating_date))? $property->vacating_date : '';
-											$val = '';
-											if($ltype == 'For Rent'){
-												$val .=$v_date.' ';
-											}
-											if($ltype == 'New Development'){
-												$val .=$c_date.' ';
-											}
-										if($val != '' && $val != ' '){
-											echo $val;
-										}else{
-											echo 'Project Completed';
-										}
-									}
-								?>
-								</p>
-							</td>
-							-->
-							<td style="vertical-align: top; padding-right: 25px; width: 33.333333333%;">
-								<p style="color: #757575;line-height: 19.36px;font-size: 12px; font-weight: 400; margin-bottom: 0; margin-top: 0px;"><span style="color:#CBCBCB;font-size:15px;margin-right:12px;">|</span>Size</p>
-								<p style="font-size: 14px; font-weight: 500; padding-left: 17px;margin: 4px 0px 16px 0px;">
-									{{(!empty($property->area))? '' .$property->area. ' Sq.Ft.' : ''}}
-									{{(!empty($property->area_end))? 'To ' .$property->area_end : ''}} <?php $asize_id = get_area_size_id($property->area_size); ?>{{(!empty($asize_id->name))? $asize_id->name : '' }}
+
 								</p>
 							</td>
 							@if(!empty($property->bedroom))
@@ -2718,13 +2685,6 @@ a{text-decoration:none !important; }
 								<p style="font-size: 14px; font-weight: 500; padding-left: 17px;margin: 4px 0px 16px 0px;"><?php echo bedroom($property->bedroom, 0); ?></p>
 							</td>
 							@endif
-						</tr>
-						<tr>	
-							
-							<td style="vertical-align: top; padding-right: 50px; width: 33.333333333%;">
-								<p style="color: #757575;line-height: 19.36px;font-size: 12px; font-weight: 400; margin-bottom: 0; margin-top: 0px;"><span style="color:#CBCBCB;font-size:15px;margin-right:12px;">|</span>Payment Plan</p>
-								<p style="font-size: 14px; font-weight: 500; padding-left: 17px;margin: 4px 0px 16px 0px;" id="emp_plan">{{$emailer_payment_plan}}</p>
-							</td>
 							<td style="vertical-align: top; padding-right: 50px; width: 33.333333333%;">
 								<p style="color: #757575;line-height: 19.36px;font-size: 12px; font-weight: 400; margin-bottom: 0; margin-top: 0px;"><span style="color:#CBCBCB;font-size:15px;margin-right:12px;">|</span>Developer Name</p>
 								<p style="font-size: 14px; line-height: 20px; font-weight: 500; padding-left: 17px;margin: 4px 0px 16px 0px;">{{(!empty($developer->name))? $developer->name: ''}}</p>
@@ -2732,23 +2692,14 @@ a{text-decoration:none !important; }
 							
 						</tr>
 					</table>
-					<center style="padding-top: 24px;padding-bottom: 48px;">
+					<center style="padding-top: 24px;padding-bottom:20px;">
 							<a target="_blank" href="https://shorturl.at/mHUW7" class="whatsapp_link">
 								<img src="https://www.acasa.ae/public/assets/button-2.png" />
 							</a>
 					</center>
 				</div>
-
-				<div>
-					<div class="row">
-						<div class="col-12" style="text-align: center;">
-							<p class="fs-inter" id="emp_desc" style="text-align:center;font-weight:400;font-size:14px;line-height:20px;color: #545454;margin-top: 0px;margin-bottom: 22px;">
-							<?php echo $emailer_desc; ?>
-							</p>
-						</div>
-					</div>
-				</div>
-				<div style="padding-top: 56px;">
+				<?php //echo $emailer_desc; ?>
+				<div style="padding-top:0px;">
 					<div class="row" style="margin-left: 24px; margin-right: 24px; padding-left:24px;padding-right:24px;">
 						<h1 class="f-play" style="font-size: 22px; font-weight: 400; text-align: center;">Amenities</h1>
 						<table style="width: 100%;" class="fs-inter">
@@ -2784,8 +2735,8 @@ a{text-decoration:none !important; }
 					<table style="width: 100%; padding-bottom: 26px;">
 						<tr>
 							<td style="width: 20%;"></td>
-							<td style="width: 30%; vertical-align: top;"><a class="c-54 fs-12" style="float: left !important;text-decoration: none !important;cursor: pointer;" href="mailto:{{getcong('contact_us_email')}}"><span style="float: left;padding-right: 6px;"><img src="https://www.acasa.ae/public/assets/email-icon.png" style="width:20px;height:18px;" /></span> 
-								<span style="color: #545454 !important;">{{getcong('contact_us_email')}}</span></a>
+							<td style="width: 30%; vertical-align: top;"><a class="c-54 fs-12" style="float: left !important;text-decoration: none !important;cursor: pointer;" href="mailto:varsha@acasa.ae"><span style="float: left;padding-right: 6px;"><img src="https://www.acasa.ae/public/assets/email-icon.png" style="width:20px;height:18px;" /></span> 
+								<span style="color: #545454 !important;">varsha@acasa.ae</span></a>
 								<a class="c-54 fs-12" target="_blank" style="float: left !important;text-decoration: none !important;cursor: pointer;line-height: 1;margin-top: 6px;" href="{{url('/')}}"><span style="float: left;padding-right: 6px;"><img src="https://www.acasa.ae/public/assets/web-icon.png" style="width:20px;height:16px;" /></span> 
 								<span style="color: #545454 !important;">www.acasa.ae</span></a>
 							</td>
@@ -2798,7 +2749,7 @@ a{text-decoration:none !important; }
 							</div>
 							<div style="width:100%;">
 							<span style="float: left;padding-right: 6px;"><img src="https://www.acasa.ae/public/assets/phone-icon.png" style="width:20px;height:18px;" /></span>
-							<label style="font-weight: normal;color: #545454 !important; font-size: 12px; text-decoration: none !important;float: left !important;line-height: 17px;width: 62%;"><a style="color: #545454 !important; font-size: 12px; text-decoration: none !important;line-height: 17px;" href="tel:+971 501815580" class="text-black link"> +971 501815580</a></label>
+							<label style="font-weight: normal;color: #545454 !important; font-size: 12px; text-decoration: none !important;float: left !important;line-height: 17px;width: 62%;"><a style="color: #545454 !important; font-size: 12px; text-decoration: none !important;line-height: 17px;" href="tel:+971 50 908 5979" class="text-black link">+971 50 908 5979</a></label>
 							</div>
 							</td>
 						</tr>
@@ -2956,13 +2907,25 @@ a{text-decoration:none !important; }
 @push('scripts')
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-<script src="//cdn.ckeditor.com/4.25.0-lts/standard/ckeditor.js"></script>
+<script>
+  // Wait until CKEditor is loaded
+  window.addEventListener('load', function () {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .cke_notification, .cke_notification_warning {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+</script>
+<!-- Load CKEditor (must be immediately after the suppression) -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
 <script type="text/javascript" src="//maps.googleapis.com/maps/api/js?sensor=false&libraries=places&key=<?php echo getcong('google_map_key'); ?>"></script>
 <script type="text/javascript">
-     CKEDITOR.replace( 'content_description', {
+CKEDITOR.replace('content_description', {
 filebrowserUploadUrl: "{{route('ckeditor.upload', ['_token' => csrf_token() ])}}",
-filebrowserUploadMethod: 'form',
-licenseKey: 'eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3MzQzOTM1OTksImp0aSI6IjRjMjdjNzNjLWRkZTYtNGJkYy1hZWQ0LWM2NmQ1Y2ZkNTc0MyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiLCJzaCJdLCJ3aGl0ZUxhYmVsIjp0cnVlLCJsaWNlbnNlVHlwZSI6InRyaWFsIiwiZmVhdHVyZXMiOlsiKiJdLCJ2YyI6ImZkZGQwNjA1In0.2zPpcV5-1YmBpvoxByxpgSbyWJSPZ1xR2M6Z7GfanhxaCHTp0KfAExZ6c3aRghhOIWoTMPipo_XV9k8G7YTdlg'
+filebrowserUploadMethod: 'form'
 });
 CKEDITOR.replace( 'ea_left');
 CKEDITOR.replace( 'ea_right');
